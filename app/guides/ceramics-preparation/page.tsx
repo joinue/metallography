@@ -3,7 +3,6 @@ import Image from 'next/image'
 import ProductLink from '@/components/ProductLink'
 import GuideSideNav from '@/components/GuideSideNav'
 import Link from 'next/link'
-import AnimateOnScroll from '@/components/AnimateOnScroll'
 import { getGuideMetadata, getGuideStructuredData, getGuideBySlug } from '@/lib/guide-seo'
 
 const guide = getGuideBySlug('ceramics-preparation')!
@@ -75,7 +74,7 @@ export default function CeramicsGuide() {
 
           {/* Content */}
           <div className="prose prose-lg max-w-none">
-            <AnimateOnScroll animation="fadeInUp" delay={0}>
+            <div>
               <section id="introduction" className="scroll-mt-24">
                 <h2>Introduction</h2>
                 <p>
@@ -120,9 +119,9 @@ export default function CeramicsGuide() {
                   the unique challenges ceramics present and how to overcome them.
                 </p>
               </section>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={50}>
+            <div>
               <section id="sectioning" className="scroll-mt-24">
                 <h2>Sectioning</h2>
                 <p>
@@ -130,7 +129,7 @@ export default function CeramicsGuide() {
                   requires diamond blades, and their brittleness demands very slow cutting speeds to prevent 
                   chipping and cracking. Standard abrasive blades will not work for most ceramics.
                 </p>
-                <AnimateOnScroll animation="fadeInUp" delay={100}>
+                <div>
                   <div className="my-6 rounded-lg overflow-hidden max-w-xl mx-auto">
                     <Link 
                       href="https://shop.metallographic.com/collections/diamond-blades"
@@ -150,7 +149,7 @@ export default function CeramicsGuide() {
                     </Link>
                     <p className="text-sm text-gray-600 mt-2 italic text-center">Diamond cut-off blades are essential for sectioning ceramics. Standard abrasive blades will not cut through hard ceramic materials effectively.</p>
                   </div>
-                </AnimateOnScroll>
+                </div>
                 <h3>Cutting Parameters</h3>
                 <ul>
                   <li><strong>Blade Type:</strong> Diamond-impregnated cut-off wheels (required - standard abrasive blades will not work). Use resin-bonded diamond for general ceramic work (alumina, glass-ceramics); metal-bonded or electroplated diamond for the hardest, toughest grades (SiC, B₄C, Si₃N₄, ZrO₂)</li>
@@ -185,9 +184,9 @@ export default function CeramicsGuide() {
                   description="Diamond-impregnated cut-off wheels specifically designed for hard, brittle materials like ceramics"
                 />
               </section>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={50}>
+            <div>
               <section id="mounting" className="scroll-mt-24">
                 <h2>Mounting</h2>
                 <p>
@@ -228,8 +227,8 @@ export default function CeramicsGuide() {
                   <li>Allow to cure at room temperature (4-8 hours, or overnight for best results)</li>
                   <li>Cold mounting completely eliminates thermal stress risk</li>
                 </ol>
-                <div className="bg-blue-50 border-l-4 border-blue-500 p-4 my-6 rounded">
-                  <p className="text-sm text-blue-900">
+                <div className="bg-primary-50 border-l-4 border-primary-500 p-4 my-6 rounded">
+                  <p className="text-sm text-primary-900">
                     <strong>Special Consideration:</strong> For very fragile ceramics or those with existing 
                     cracks, cold mounting is essential to avoid thermal stress that could cause further 
                     damage. Porous ceramics (e.g., some thermal barrier coatings, filters) require vacuum 
@@ -238,9 +237,9 @@ export default function CeramicsGuide() {
                   </p>
                 </div>
               </section>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={50}>
+            <div>
               <section id="grinding" className="scroll-mt-24">
                 <h2>Grinding</h2>
                 <p>
@@ -248,7 +247,7 @@ export default function CeramicsGuide() {
                   SiC papers will not effectively grind most ceramics. The process is slow and requires 
                   extended times at each grit to remove previous scratches completely.
                 </p>
-                <AnimateOnScroll animation="fadeInUp" delay={100}>
+                <div>
                   <div className="my-6 rounded-lg overflow-hidden max-w-xl mx-auto">
                     <Link 
                       href="https://shop.metallographic.com/collections/diamond-grinding"
@@ -268,7 +267,7 @@ export default function CeramicsGuide() {
                     </Link>
                     <p className="text-sm text-gray-600 mt-2 italic text-center">Diamond grinding wheels or diamond-impregnated papers are required for ceramics. Standard SiC papers will not effectively grind hard ceramic materials.</p>
                   </div>
-                </AnimateOnScroll>
+                </div>
                 <h3>Grinding Sequence</h3>
                 <p>
                   Use diamond-impregnated grinding wheels or diamond-impregnated papers. Metal-bonded diamond 
@@ -317,9 +316,9 @@ export default function CeramicsGuide() {
                   description="Diamond-impregnated grinding wheels and papers for hard ceramic materials"
                 />
               </section>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={50}>
+            <div>
               <section id="polishing" className="scroll-mt-24">
                 <h2>Polishing</h2>
                 <p>
@@ -327,7 +326,7 @@ export default function CeramicsGuide() {
                   means extended polishing times are necessary. The goal is to achieve a scratch-free surface 
                   while avoiding pullout of hard phases or grain boundaries.
                 </p>
-                <AnimateOnScroll animation="fadeInUp" delay={100}>
+                <div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6 max-w-2xl mx-auto">
                     <div className="rounded-lg overflow-hidden">
                       <Link 
@@ -368,7 +367,7 @@ export default function CeramicsGuide() {
                       <p className="text-xs text-gray-600 mt-2 italic text-center">Medium to hard polishing pads are recommended for ceramics to maintain flatness and avoid pullout.</p>
                     </div>
                   </div>
-                </AnimateOnScroll>
+                </div>
                 <h3>Diamond Polishing Sequence</h3>
                 <p>
                   Use polycrystalline diamond suspensions for ceramics - they provide more aggressive cutting 
@@ -409,8 +408,8 @@ export default function CeramicsGuide() {
                   <li><strong>Time:</strong> About 5 minutes at 9 μm tapering to 1-2 minutes at the final step; extend each step by 50-100% for the hardest ceramics</li>
                   <li><strong>Direction:</strong> Use consistent polishing direction. For anisotropic ceramics, maintain orientation relative to grain structure</li>
                 </ul>
-                <div className="bg-blue-50 border-l-4 border-blue-500 p-4 my-6 rounded">
-                  <p className="text-sm text-blue-900">
+                <div className="bg-primary-50 border-l-4 border-primary-500 p-4 my-6 rounded">
+                  <p className="text-sm text-primary-900">
                     <strong>Critical Consideration:</strong> The goal is to reveal grain boundaries without pullout. 
                     Use light pressure and extend polishing times. Over-polishing with too much pressure can cause 
                     grain boundary pullout, making it impossible to see the true microstructure. Monitor the surface 
@@ -460,9 +459,9 @@ export default function CeramicsGuide() {
                   description="Premium polishing pads for different polishing stages on hard ceramic materials"
                 />
               </section>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={50}>
+            <div>
               <section id="etching" className="scroll-mt-24">
                 <h2>Etching</h2>
                 <p>
@@ -583,9 +582,9 @@ export default function CeramicsGuide() {
                   Many ceramics will not respond to chemical etching at all.
                 </p>
               </section>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={50}>
+            <div>
               <section id="troubleshooting" className="scroll-mt-24">
                 <h2>Troubleshooting</h2>
                 <h3>Common Issues and Solutions</h3>
@@ -700,10 +699,10 @@ export default function CeramicsGuide() {
                   </div>
                 </div>
               </section>
-            </AnimateOnScroll>
+            </div>
 
             {/* CTA Section */}
-            <AnimateOnScroll animation="fadeInUp" delay={50}>
+            <div>
               <div className="bg-primary-50 border-l-4 border-primary-600 p-6 mt-12 rounded">
               <h2 className="text-2xl font-semibold mb-4">Explore More Procedures</h2>
               <p className="mb-4">
@@ -734,10 +733,10 @@ export default function CeramicsGuide() {
                 </Link>
               </div>
               </div>
-            </AnimateOnScroll>
+            </div>
 
             {/* Related Guides */}
-            <AnimateOnScroll animation="fadeInUp" delay={50}>
+            <div>
               <div className="mt-12 pt-8 border-t border-gray-200">
               <h2 className="text-2xl font-semibold mb-4">Related Guides</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -755,7 +754,7 @@ export default function CeramicsGuide() {
                 </Link>
               </div>
               </div>
-            </AnimateOnScroll>
+            </div>
           </div>
         </div>
       </div>

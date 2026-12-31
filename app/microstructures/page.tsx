@@ -403,7 +403,7 @@ export default function MicrostructuresGalleryPage() {
             {paginatedImages.map((image, index) => (
               <div
                 key={image.filename}
-                className="group relative bg-white border-2 border-gray-200 rounded-lg overflow-hidden hover:border-primary-400 hover:shadow-lg transition-all duration-200 cursor-pointer"
+                className="group relative bg-white border border-gray-200 rounded-lg overflow-hidden hover:border-gray-400 transition-all duration-200 cursor-pointer"
                 onClick={() => openLightbox(image)}
               >
                 <div className="relative aspect-square overflow-hidden bg-gray-100">
@@ -465,7 +465,7 @@ export default function MicrostructuresGalleryPage() {
               className={`px-4 py-2 rounded-lg border transition-colors flex items-center gap-1 ${
                 currentPage === 1
                   ? 'bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed'
-                  : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50 hover:border-primary-400'
+                  : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50 hover:border-gray-400'
               }`}
             >
               <ChevronLeft className="w-4 h-4" />
@@ -520,7 +520,7 @@ export default function MicrostructuresGalleryPage() {
                       className={`px-4 py-2 rounded-lg border transition-colors ${
                         currentPage === page
                           ? 'bg-primary-600 text-white border-primary-600 font-semibold'
-                          : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50 hover:border-primary-400'
+                          : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50 hover:border-gray-400'
                       }`}
                     >
                       {page}
@@ -536,7 +536,7 @@ export default function MicrostructuresGalleryPage() {
               className={`px-4 py-2 rounded-lg border transition-colors flex items-center gap-1 ${
                 currentPage === totalPages
                   ? 'bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed'
-                  : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50 hover:border-primary-400'
+                  : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50 hover:border-gray-400'
               }`}
             >
               <span className="hidden sm:inline">Next</span>

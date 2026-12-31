@@ -2,7 +2,6 @@ import { Metadata } from 'next'
 import Image from 'next/image'
 import GuideSideNav from '@/components/GuideSideNav'
 import Link from 'next/link'
-import AnimateOnScroll from '@/components/AnimateOnScroll'
 import GlossaryTermTooltip from '@/components/GlossaryTermTooltip'
 import { getGuideMetadata, getGuideStructuredData, getGuideBySlug } from '@/lib/guide-seo'
 
@@ -82,7 +81,7 @@ export default function IntroductionToMetallographyGuide() {
 
           {/* Content */}
           <div className="prose prose-lg max-w-none">
-            <AnimateOnScroll animation="fadeInUp" delay={0}>
+            <div>
               <section id="what-is-metallography" className="scroll-mt-24">
                 <h2>What is Metallography?</h2>
               <p>
@@ -93,7 +92,7 @@ export default function IntroductionToMetallographyGuide() {
                   engineers to understand how a material's structure relates to its properties and performance.
                 </p>
                 
-                <AnimateOnScroll animation="fadeInUp" delay={100}>
+                <div>
                   <div className="my-6 rounded-lg overflow-hidden max-w-2xl mx-auto">
                     <Image
                       src="/images/microstructures/Ferrite-Pearlite steel-1.jpg"
@@ -109,7 +108,7 @@ export default function IntroductionToMetallographyGuide() {
                       structure that determines material properties.
                     </p>
                   </div>
-                </AnimateOnScroll>
+                </div>
 
               <p>
                 At its core, metallography involves three main steps:
@@ -129,19 +128,19 @@ export default function IntroductionToMetallographyGuide() {
                 prepare a sample to reveal its true structure, then examine and analyze it to understand the material.
               </p>
 
-                <AnimateOnScroll animation="fadeInUp" delay={200}>
-                  <div className="bg-blue-50 border-l-4 border-blue-600 p-4 my-6 rounded">
+                <div>
+                  <div className="bg-primary-50 border-l-4 border-primary-600 p-4 my-6 rounded">
                     <p className="text-sm text-gray-700 mb-2">
                       <strong>Key Insight:</strong> Metallography bridges the gap between a material's processing 
                       history and its final properties. By examining microstructure, we can understand why a material 
                       behaves the way it does and how to improve it.
                     </p>
                   </div>
-                </AnimateOnScroll>
+                </div>
               </section>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={50}>
+            <div>
               <section id="why-metallography-matters" className="scroll-mt-24">
                 <h2>Why Metallography Matters</h2>
               <p>
@@ -197,7 +196,7 @@ export default function IntroductionToMetallographyGuide() {
                 <li><strong>Failure analysis:</strong> Investigate why materials fail and how to prevent failures</li>
               </ul>
 
-                <AnimateOnScroll animation="fadeInUp" delay={100}>
+                <div>
                   <div className="bg-gray-50 border-l-4 border-primary-600 p-4 my-4 rounded">
                     <p className="text-sm text-gray-700 mb-2">
                       <strong>Real-World Impact:</strong> Metallography is used in industries ranging from aerospace 
@@ -205,11 +204,11 @@ export default function IntroductionToMetallographyGuide() {
                       performance requirements in critical applications.
                     </p>
                   </div>
-                </AnimateOnScroll>
+                </div>
               </section>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={50}>
+            <div>
               <section id="history" className="scroll-mt-24">
                 <h2>A Short History of Metallography</h2>
               <p>
@@ -241,8 +240,8 @@ export default function IntroductionToMetallographyGuide() {
                 spectroscopy (EDS), and automated image analysis provide unprecedented insight into material structure.
               </p>
 
-                <AnimateOnScroll animation="fadeInUp" delay={100}>
-                  <div className="bg-blue-50 border-l-4 border-blue-600 p-4 my-6 rounded">
+                <div>
+                  <div className="bg-primary-50 border-l-4 border-primary-600 p-4 my-6 rounded">
                     <p className="text-sm text-gray-700 mb-2">
                       <strong>Historical Perspective:</strong> From Sorby's first observations to today's advanced analytical 
                       techniques, metallography has evolved from a descriptive science to a quantitative discipline. The 
@@ -250,7 +249,7 @@ export default function IntroductionToMetallographyGuide() {
                       unprecedented insight into material structure.
                     </p>
                   </div>
-                </AnimateOnScroll>
+                </div>
 
                 <p className="text-sm text-gray-600 italic mt-4">
                   This section provides a brief overview of metallography's history. For a comprehensive exploration 
@@ -261,9 +260,9 @@ export default function IntroductionToMetallographyGuide() {
                   </Link>.
                 </p>
               </section>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={50}>
+            <div>
               <section id="basic-concepts" className="scroll-mt-24">
                 <h2>Basic Concepts and Terminology</h2>
               <p>
@@ -304,7 +303,7 @@ export default function IntroductionToMetallographyGuide() {
               </ul>
 
               <h3>Common Microstructural Features</h3>
-                <AnimateOnScroll animation="fadeInUp" delay={100}>
+                <div>
                   <div className="overflow-x-auto my-6">
                     <table className="min-w-full border-collapse border border-gray-300">
                       <thead>
@@ -348,7 +347,7 @@ export default function IntroductionToMetallographyGuide() {
                       </tbody>
                     </table>
                   </div>
-                </AnimateOnScroll>
+                </div>
 
                 <h3>Magnification and Observation</h3>
               <p>
@@ -363,18 +362,18 @@ export default function IntroductionToMetallographyGuide() {
                 analysis. Used in advanced research.</li>
               </ul>
 
-                <AnimateOnScroll animation="fadeInUp" delay={150}>
+                <div>
                   <div className="bg-primary-50 border-l-4 border-primary-600 p-4 my-4 rounded">
                     <p className="text-sm text-gray-700 mb-2">
                       <strong>Learning Tip:</strong> Start with understanding grain structure and phases. These are the 
                       most fundamental microstructural features and appear in virtually all metallographic analysis.
                     </p>
                   </div>
-                </AnimateOnScroll>
+                </div>
               </section>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={50}>
+            <div>
               <section id="phases-and-transformations" className="scroll-mt-24">
                 <h2>Phases and Phase Transformations</h2>
               <p>
@@ -390,7 +389,7 @@ export default function IntroductionToMetallographyGuide() {
                 on composition and heat treatment:
               </p>
 
-                <AnimateOnScroll animation="fadeInUp" delay={100}>
+                <div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
                     <div className="bg-gray-50 p-4 rounded-lg">
                       <h4 className="font-semibold mb-2">Ferrite (α-Fe)</h4>
@@ -458,7 +457,7 @@ export default function IntroductionToMetallographyGuide() {
                   </p>
                 </div>
                   </div>
-                </AnimateOnScroll>
+                </div>
 
               <h3>Grain Boundaries</h3>
               <p>
@@ -504,7 +503,7 @@ export default function IntroductionToMetallographyGuide() {
                 <li><strong>Grain growth:</strong> Increase in average grain size at elevated temperatures</li>
               </ul>
 
-                <AnimateOnScroll animation="fadeInUp" delay={150}>
+                <div>
                   <div className="bg-gray-50 border-l-4 border-primary-600 p-4 my-4 rounded">
                     <p className="text-sm text-gray-700 mb-2">
                       <strong>Key Principle:</strong> The microstructure you observe is a "snapshot" of the material's 
@@ -512,7 +511,7 @@ export default function IntroductionToMetallographyGuide() {
                       a material has undergone and predict its properties.
                     </p>
                   </div>
-                </AnimateOnScroll>
+                </div>
 
                 <h3>Phase Diagrams</h3>
               <p>
@@ -574,7 +573,7 @@ export default function IntroductionToMetallographyGuide() {
               </ul>
 
               <h3>Industry-Specific Applications</h3>
-                <AnimateOnScroll animation="fadeInUp" delay={100}>
+                <div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
                     <div className="bg-gray-50 p-4 rounded-lg">
                       <h4 className="font-semibold mb-2">Aerospace</h4>
@@ -609,17 +608,17 @@ export default function IntroductionToMetallographyGuide() {
                   </ul>
                     </div>
                   </div>
-                </AnimateOnScroll>
+                </div>
 
-                <AnimateOnScroll animation="fadeInUp" delay={150}>
-                  <div className="bg-blue-50 border-l-4 border-blue-600 p-4 my-6 rounded">
+                <div>
+                  <div className="bg-primary-50 border-l-4 border-primary-600 p-4 my-6 rounded">
                     <p className="text-sm text-gray-700 mb-2">
                       <strong>Versatility:</strong> While metallography is often associated with metals, the same 
                       principles apply to ceramics, composites, and other materials. The goal is always to understand 
                       structure-property relationships.
                     </p>
                   </div>
-                </AnimateOnScroll>
+                </div>
             </section>
 
             <section id="standards-practices" className="scroll-mt-24">
@@ -638,7 +637,7 @@ export default function IntroductionToMetallographyGuide() {
                 influenced international standardization efforts. Key standards include:
               </p>
 
-                <AnimateOnScroll animation="fadeInUp" delay={100}>
+                <div>
                   <div className="overflow-x-auto my-6">
                     <table className="min-w-full border-collapse border border-gray-300">
                       <thead>
@@ -682,7 +681,7 @@ export default function IntroductionToMetallographyGuide() {
                       </tbody>
                     </table>
                   </div>
-                </AnimateOnScroll>
+                </div>
 
                 <h3>ISO Standards</h3>
               <p>
@@ -702,7 +701,7 @@ export default function IntroductionToMetallographyGuide() {
                 Safety must always be a priority:
               </p>
 
-                <AnimateOnScroll animation="fadeInUp" delay={150}>
+                <div>
                   <div className="bg-yellow-50 border-l-4 border-yellow-600 p-4 my-4 rounded">
                     <h4 className="font-semibold mb-2">Chemical Safety</h4>
                     <ul className="text-sm space-y-1 text-gray-700">
@@ -714,9 +713,9 @@ export default function IntroductionToMetallographyGuide() {
                       <li>• Never mix chemicals unless you know the reaction products are safe</li>
                     </ul>
                   </div>
-                </AnimateOnScroll>
+                </div>
 
-                <AnimateOnScroll animation="fadeInUp" delay={200}>
+                <div>
                   <div className="bg-yellow-50 border-l-4 border-yellow-600 p-4 my-4 rounded">
                     <h4 className="font-semibold mb-2">Equipment Safety</h4>
                     <ul className="text-sm space-y-1 text-gray-700">
@@ -728,7 +727,7 @@ export default function IntroductionToMetallographyGuide() {
                       <li>• Use appropriate eye protection when operating any equipment</li>
                     </ul>
                   </div>
-                </AnimateOnScroll>
+                </div>
 
               <h3>Best Practices for Quality Results</h3>
               <ul>
@@ -742,7 +741,7 @@ export default function IntroductionToMetallographyGuide() {
                 <li><strong>Quality control:</strong> Establish quality control procedures and checkpoints</li>
               </ul>
 
-                <AnimateOnScroll animation="fadeInUp" delay={150}>
+                <div>
                   <div className="bg-gray-50 border-l-4 border-primary-600 p-4 my-4 rounded">
                     <p className="text-sm text-gray-700 mb-2">
                       <strong>Standards Compliance:</strong> When working to meet specific standards or certifications, 
@@ -750,11 +749,11 @@ export default function IntroductionToMetallographyGuide() {
                       regularly updated, so check for revisions.
                     </p>
                   </div>
-                </AnimateOnScroll>
+                </div>
               </section>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={50}>
+            <div>
               <section id="preparation-process" className="scroll-mt-24">
                 <h2>The Sample Preparation Process</h2>
               <p>
@@ -768,7 +767,7 @@ export default function IntroductionToMetallographyGuide() {
                 The standard metallographic preparation process consists of five main steps:
               </p>
 
-                <AnimateOnScroll animation="fadeInUp" delay={100}>
+                <div>
                   <div className="space-y-6 my-6">
                     <div className="border-l-4 border-primary-600 pl-4">
                       <h4 className="text-lg font-semibold mb-2">1. Sectioning</h4>
@@ -848,7 +847,7 @@ export default function IntroductionToMetallographyGuide() {
                       </Link>
                     </div>
                   </div>
-                </AnimateOnScroll>
+                </div>
 
               <h3>Key Principles</h3>
               <p>
@@ -865,7 +864,7 @@ export default function IntroductionToMetallographyGuide() {
                 reproduce results</li>
               </ul>
 
-                <AnimateOnScroll animation="fadeInUp" delay={150}>
+                <div>
                   <div className="bg-gray-50 border-l-4 border-primary-600 p-4 my-4 rounded">
                     <p className="text-sm text-gray-700 mb-2">
                       <strong>Important:</strong> Sample preparation is both an art and a science. While the steps are 
@@ -873,7 +872,7 @@ export default function IntroductionToMetallographyGuide() {
                       understanding of material-specific requirements. Each material may need slight variations in technique.
                     </p>
                   </div>
-                </AnimateOnScroll>
+                </div>
 
                 <h3>Common Problems and Solutions</h3>
               <p>
@@ -881,7 +880,7 @@ export default function IntroductionToMetallographyGuide() {
                 and their solutions helps you achieve better results:
               </p>
 
-                <AnimateOnScroll animation="fadeInUp" delay={100}>
+                <div>
                   <div className="overflow-x-auto my-6">
                     <table className="min-w-full border-collapse border border-gray-300">
                       <thead>
@@ -1017,7 +1016,7 @@ export default function IntroductionToMetallographyGuide() {
                       </tbody>
                     </table>
                   </div>
-                </AnimateOnScroll>
+                </div>
 
                 <p className="mt-4">
                   These challenges are normal and improve with experience. Our <Link 
@@ -1026,9 +1025,9 @@ export default function IntroductionToMetallographyGuide() {
                 >Troubleshooting Guide</Link> provides more detailed solutions to common problems.
                 </p>
               </section>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={50}>
+            <div>
               <section id="microscopy-techniques" className="scroll-mt-24">
                 <h2>Microscopy Techniques</h2>
               <p>
@@ -1041,7 +1040,7 @@ export default function IntroductionToMetallographyGuide() {
                 detailed microscopy methods, and interpreting common microstructures, see our complete guide on 
                 <Link href="/guides/microstructural-analysis" className="text-primary-600 hover:underline font-semibold"> Microstructural Analysis</Link>.
               </p>
-                <AnimateOnScroll animation="fadeInUp" delay={100}>
+                <div>
                   <div className="bg-primary-50 border-l-4 border-primary-600 p-4 my-4 rounded">
                     <p className="text-sm text-gray-700 mb-2">
                       <strong>Quick Overview:</strong> Most routine metallographic analysis uses optical (metallurgical) 
@@ -1050,11 +1049,11 @@ export default function IntroductionToMetallographyGuide() {
                       provide specialized information for research applications.
                     </p>
                   </div>
-                </AnimateOnScroll>
+                </div>
               </section>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={50}>
+            <div>
               <section id="getting-started" className="scroll-mt-24">
                 <h2>Getting Started</h2>
               <p>
@@ -1135,7 +1134,7 @@ export default function IntroductionToMetallographyGuide() {
                 <li>Compare your results with published microstructures</li>
               </ul>
 
-                <AnimateOnScroll animation="fadeInUp" delay={100}>
+                <div>
                   <div className="bg-primary-50 border-l-4 border-primary-600 p-6 my-6 rounded">
                     <h3 className="text-lg font-semibold mb-3">Recommended Learning Path</h3>
                     <ol className="space-y-2 text-sm">
@@ -1147,7 +1146,7 @@ export default function IntroductionToMetallographyGuide() {
                       <li><strong>Advanced topics:</strong> Explore application-specific guides and advanced techniques</li>
                     </ol>
                   </div>
-                </AnimateOnScroll>
+                </div>
 
               <h3>Next Steps</h3>
               <p>
@@ -1171,9 +1170,9 @@ export default function IntroductionToMetallographyGuide() {
                 and experience, you'll develop the expertise to prepare excellent samples consistently.
               </p>
               </section>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={50}>
+            <div>
               <section id="further-reading" className="scroll-mt-24">
                 <h2>Further Reading and Resources</h2>
               <p>
@@ -1182,7 +1181,7 @@ export default function IntroductionToMetallographyGuide() {
               </p>
 
               <h3>Essential Books</h3>
-                <AnimateOnScroll animation="fadeInUp" delay={100}>
+                <div>
                   <div className="space-y-4 my-6">
                     <div className="bg-gray-50 p-4 rounded-lg">
                       <h4 className="font-semibold mb-2">ASM Handbook, Volume 9: Metallography and Microstructures</h4>
@@ -1219,7 +1218,7 @@ export default function IntroductionToMetallographyGuide() {
                       </p>
                     </div>
                   </div>
-                </AnimateOnScroll>
+                </div>
 
               <h3>Industry Resources</h3>
               <p>
@@ -1274,7 +1273,7 @@ export default function IntroductionToMetallographyGuide() {
                 metallographers</li>
               </ul>
 
-                <AnimateOnScroll animation="fadeInUp" delay={150}>
+                <div>
                   <div className="bg-primary-50 border-l-4 border-primary-600 p-4 my-4 rounded">
                     <p className="text-sm text-gray-700 mb-2">
                       <strong>Building Your Library:</strong> Start with Vander Voort's "Metallography: Principles and 
@@ -1282,12 +1281,12 @@ export default function IntroductionToMetallographyGuide() {
                       specialized references as you work with specific materials or techniques.
                     </p>
                   </div>
-                </AnimateOnScroll>
+                </div>
               </section>
-            </AnimateOnScroll>
+            </div>
 
             {/* CTA Section */}
-            <AnimateOnScroll animation="fadeInUp" delay={50}>
+            <div>
               <div className="bg-primary-50 border-l-4 border-primary-600 p-6 mt-12 rounded">
               <h2 className="text-2xl font-semibold mb-4">Continue Your Learning</h2>
               <p className="mb-4">
@@ -1315,10 +1314,10 @@ export default function IntroductionToMetallographyGuide() {
                 </Link>
               </div>
               </div>
-            </AnimateOnScroll>
+            </div>
 
             {/* Related Guides */}
-            <AnimateOnScroll animation="fadeInUp" delay={50}>
+            <div>
               <div className="mt-12 pt-8 border-t border-gray-200">
               <h2 className="text-2xl font-semibold mb-4">Related Guides</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1348,7 +1347,7 @@ export default function IntroductionToMetallographyGuide() {
                 </Link>
               </div>
               </div>
-            </AnimateOnScroll>
+            </div>
           </div>
         </div>
       </div>

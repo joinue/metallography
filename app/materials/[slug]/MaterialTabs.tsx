@@ -235,7 +235,7 @@ export default function MaterialTabs({ material }: MaterialTabsProps) {
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {material.alternative_names.map((name, index) => (
-                  <span key={index} className="px-2 py-0.5 bg-blue-50 text-blue-700 rounded text-xs font-medium">
+                  <span key={index} className="px-2 py-0.5 bg-primary-50 text-primary-700 rounded text-xs font-medium">
                     {name}
                   </span>
                 ))}
@@ -380,7 +380,7 @@ export default function MaterialTabs({ material }: MaterialTabsProps) {
             value={
               material.magnetic !== null ? (
                 <span className={`px-2 py-0.5 rounded text-xs font-medium ${
-                  material.magnetic ? 'bg-blue-50 text-blue-700' : 'bg-gray-100 text-gray-700'
+                  material.magnetic ? 'bg-primary-50 text-primary-700' : 'bg-gray-100 text-gray-700'
                 }`}>
                   {material.magnetic ? 'Yes' : 'No'}
                 </span>
@@ -744,7 +744,7 @@ export default function MaterialTabs({ material }: MaterialTabsProps) {
               <div className="bg-gray-50 rounded-lg p-4">
                 <div className="flex flex-wrap gap-1.5">
                   {material.astm_standards.map((standard, index) => (
-                    <span key={index} className="px-2 py-0.5 bg-blue-50 text-blue-700 rounded text-xs font-medium">
+                    <span key={index} className="px-2 py-0.5 bg-primary-50 text-primary-700 rounded text-xs font-medium">
                       {standard}
                     </span>
                   ))}

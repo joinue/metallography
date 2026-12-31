@@ -44,8 +44,8 @@ export default function FailureAnalysisPage() {
           <div className="prose prose-lg max-w-none">
             <h1 className="text-4xl font-bold mb-6">Failure Analysis in Metallography</h1>
             
-            <div className="bg-blue-50 border-l-4 border-blue-500 p-4 mb-8">
-              <p className="text-blue-800">
+            <div className="bg-primary-50 border-l-4 border-primary-500 p-4 mb-8">
+              <p className="text-primary-800">
                 <strong>Overview:</strong> Failure analysis is a critical application of metallography that helps identify the root causes of material failures, enabling engineers to prevent future occurrences and improve material design.
               </p>
             </div>
@@ -167,7 +167,7 @@ export default function FailureAnalysisPage() {
             </ul>
           </div>
           <p className="mb-4">
-            Refer to our <Link href="/guides/sectioning" className="text-blue-600 hover:underline">sectioning</Link>, <Link href="/guides/grinding-techniques" className="text-blue-600 hover:underline">grinding</Link>, <Link href="/guides/polishing-methods" className="text-blue-600 hover:underline">polishing</Link>, and <Link href="/guides/metallographic-mounting" className="text-blue-600 hover:underline">mounting</Link> guides for proper sample preparation.
+            Refer to our <Link href="/guides/sectioning" className="text-primary-600 hover:underline">sectioning</Link>, <Link href="/guides/grinding-techniques" className="text-primary-600 hover:underline">grinding</Link>, <Link href="/guides/polishing-methods" className="text-primary-600 hover:underline">polishing</Link>, and <Link href="/guides/metallographic-mounting" className="text-primary-600 hover:underline">mounting</Link> guides for proper sample preparation.
           </p>
 
           <h3 className="text-2xl font-semibold mb-3 mt-6">Step 4: Microscopic Examination</h3>
@@ -275,7 +275,7 @@ export default function FailureAnalysisPage() {
           
           <h3 className="text-2xl font-semibold mb-3 mt-6">Case Study 1: Fatigue Failure of a Shaft</h3>
           <p className="mb-4">
-            A rotating shaft (typically <Link href="/guides/carbon-steel-preparation" className="text-blue-600 hover:underline">4140 or 4340 carbon/low-alloy steel</Link> in the Q&amp;T condition, or fully hardened <Link href="/guides/tool-steel-preparation" className="text-blue-600 hover:underline">tool steel</Link>) failed after extended service. Analysis revealed:
+            A rotating shaft (typically <Link href="/guides/carbon-steel-preparation" className="text-primary-600 hover:underline">4140 or 4340 carbon/low-alloy steel</Link> in the Q&amp;T condition, or fully hardened <Link href="/guides/tool-steel-preparation" className="text-primary-600 hover:underline">tool steel</Link>) failed after extended service. Analysis revealed:
           </p>
           <ul className="list-disc pl-6 mb-4">
             <li>Multiple fatigue crack initiation sites at keyway corners</li>
@@ -298,7 +298,7 @@ export default function FailureAnalysisPage() {
           </ul>
           <p className="mb-4 text-sm">
             For the prep workflow specific to weld cross-sections — fusion zone, HAZ, and base metal each
-            requiring its own etch — see the <Link href="/guides/welding-analysis" className="text-blue-600 hover:underline">welding analysis guide</Link>.
+            requiring its own etch — see the <Link href="/guides/welding-analysis" className="text-primary-600 hover:underline">welding analysis guide</Link>.
             Weld defect investigation per <strong>ASTM E340</strong> uses macroetching to expose fusion-zone
             penetration, HAZ extent, and weld-line discontinuities at the macroscopic scale before
             microstructural work.
@@ -306,7 +306,7 @@ export default function FailureAnalysisPage() {
 
           <h3 className="text-2xl font-semibold mb-3 mt-6">Case Study 3: Stress Corrosion Cracking</h3>
           <p className="mb-4">
-            <Link href="/guides/stainless-steel-preparation" className="text-blue-600 hover:underline">Stainless steel</Link> component failed in service. Analysis identified:
+            <Link href="/guides/stainless-steel-preparation" className="text-primary-600 hover:underline">Stainless steel</Link> component failed in service. Analysis identified:
           </p>
           <ul className="list-disc pl-6 mb-4">
             <li>Intergranular crack propagation</li>
@@ -317,10 +317,10 @@ export default function FailureAnalysisPage() {
           </ul>
           <p className="mb-4">
             <strong>Diagnostic etch that catches this pre-failure:</strong> <strong>10% oxalic acid electrolytic at 6 V for 90 s</strong> — the canonical sensitization detection per <strong>ASTM A262 Practice A</strong>.
-            The etch reveals the &quot;ditched&quot; structure characteristic of continuous chromium-carbide precipitation along grain boundaries in sensitized 304/316. Any stainless component that has been welded and is destined for hot-water, chloride, or general corrosive service should pass A262 Practice A before commissioning. See the <Link href="/guides/stainless-steel-preparation" className="text-blue-600 hover:underline">stainless steel preparation guide</Link> for the full electrolytic-etch workflow.
+            The etch reveals the &quot;ditched&quot; structure characteristic of continuous chromium-carbide precipitation along grain boundaries in sensitized 304/316. Any stainless component that has been welded and is destined for hot-water, chloride, or general corrosive service should pass A262 Practice A before commissioning. See the <Link href="/guides/stainless-steel-preparation" className="text-primary-600 hover:underline">stainless steel preparation guide</Link> for the full electrolytic-etch workflow.
           </p>
           <p className="mb-4">
-            <strong>Cross-references for the other case studies:</strong> Case Study 1 (fatigue shaft) prep workflow lives in the <Link href="/guides/carbon-steel-preparation" className="text-blue-600 hover:underline">carbon and low-alloy steel guide</Link> for through-hardened 4140/4340-class shafts, and the <Link href="/guides/tool-steel-preparation" className="text-blue-600 hover:underline">tool steel guide</Link> if the shaft is fully hardened. Case Study 2 (welded structure brittle fracture) prep workflow lives in the <Link href="/guides/welding-analysis" className="text-blue-600 hover:underline">welding analysis guide</Link>.
+            <strong>Cross-references for the other case studies:</strong> Case Study 1 (fatigue shaft) prep workflow lives in the <Link href="/guides/carbon-steel-preparation" className="text-primary-600 hover:underline">carbon and low-alloy steel guide</Link> for through-hardened 4140/4340-class shafts, and the <Link href="/guides/tool-steel-preparation" className="text-primary-600 hover:underline">tool steel guide</Link> if the shaft is fully hardened. Case Study 2 (welded structure brittle fracture) prep workflow lives in the <Link href="/guides/welding-analysis" className="text-primary-600 hover:underline">welding analysis guide</Link>.
           </p>
         </section>
 
@@ -336,31 +336,31 @@ export default function FailureAnalysisPage() {
               </p>
               <ul className="list-disc pl-6 mb-4">
                 <li>
-                  <Link href="/blog/edge-rounding-mount-fix" className="text-blue-600 hover:underline font-semibold">Edge rounding</Link> —
+                  <Link href="/blog/edge-rounding-mount-fix" className="text-primary-600 hover:underline font-semibold">Edge rounding</Link> —
                   the coating disappears as the field of view approaches the mount; thickness measurements
                   drift between operators. Almost always a mount-material problem (phenolic instead of
                   glass-filled epoxy), not a polishing problem.
                 </li>
                 <li>
-                  <Link href="/blog/smearing-soft-metals-no-etch" className="text-blue-600 hover:underline font-semibold">Mirror finish that won&apos;t etch (smearing)</Link> —
+                  <Link href="/blog/smearing-soft-metals-no-etch" className="text-primary-600 hover:underline font-semibold">Mirror finish that won&apos;t etch (smearing)</Link> —
                   mechanical polishing has homogenized the surface so chemical etchants find no boundaries
                   to attack. Common on Cu, Al, Mg, and pure Ni. Fix: chemo-mechanical final polish with
                   H₂O₂ in colloidal silica.
                 </li>
                 <li>
-                  <Link href="/blog/comet-tails-hard-particle-drag" className="text-blue-600 hover:underline font-semibold">Comet tails behind hard particles</Link> —
+                  <Link href="/blog/comet-tails-hard-particle-drag" className="text-primary-600 hover:underline font-semibold">Comet tails behind hard particles</Link> —
                   unidirectional scratches trailing carbides, slag inclusions, MMC reinforcement, or
                   cast-iron graphite. Fix: lower polishing force, harder pad, 90° rotation between
                   intervals.
                 </li>
                 <li>
-                  <Link href="/blog/sic-embedment-soft-metals" className="text-blue-600 hover:underline font-semibold">Embedded SiC dark specks on soft metals</Link> —
+                  <Link href="/blog/sic-embedment-soft-metals" className="text-primary-600 hover:underline font-semibold">Embedded SiC dark specks on soft metals</Link> —
                   random dots scattered across a polished Al, Mg, Pb, or Sn sample. Liberated SiC grit
                   pressed into the soft matrix during grinding. Fix: switch to alumina papers
                   instead of SiC for soft non-ferrous.
                 </li>
                 <li>
-                  <Link href="/blog/pullout-versus-real-porosity" className="text-blue-600 hover:underline font-semibold">Pull-out vs. real porosity</Link> —
+                  <Link href="/blog/pullout-versus-real-porosity" className="text-primary-600 hover:underline font-semibold">Pull-out vs. real porosity</Link> —
                   the diagnostic that determines whether you reject a casting or reprep your sample. Smooth,
                   rounded pit walls = real porosity. Irregular, fresh-fracture walls = pull-out artifact.
                   Examine unetched first.
@@ -422,7 +422,7 @@ export default function FailureAnalysisPage() {
             <li><strong>Chemical analysis:</strong> EDS, XRF, or wet chemistry methods</li>
           </ul>
           <p className="mb-4">
-            See our <Link href="/guides/equipment-overview" className="text-blue-600 hover:underline">equipment overview</Link> guide for more information on metallographic equipment.
+            See our <Link href="/guides/equipment-overview" className="text-primary-600 hover:underline">equipment overview</Link> guide for more information on metallographic equipment.
           </p>
         </section>
 
@@ -460,7 +460,7 @@ export default function FailureAnalysisPage() {
             <li>ASM Handbook Volume 9 — Metallography and Microstructures (recipe reference for etchants and prep ladders)</li>
           </ul>
           <p className="mb-4">
-            Refer to our <Link href="/resources/astm-standards-reference" className="text-blue-600 hover:underline">ASTM standards reference</Link> for the full list with descriptions.
+            Refer to our <Link href="/resources/astm-standards-reference" className="text-primary-600 hover:underline">ASTM standards reference</Link> for the full list with descriptions.
           </p>
         </section>
 
@@ -480,7 +480,7 @@ export default function FailureAnalysisPage() {
             <li>Clear communication of findings and recommendations</li>
           </ul>
           <p className="mb-4">
-            For more information on metallographic techniques, see our guides on <Link href="/guides/sectioning" className="text-blue-600 hover:underline">sectioning</Link>, <Link href="/guides/grinding-techniques" className="text-blue-600 hover:underline">grinding</Link>, <Link href="/guides/polishing-methods" className="text-blue-600 hover:underline">polishing</Link>, and <Link href="/guides/microstructural-analysis" className="text-blue-600 hover:underline">microstructural analysis</Link>.
+            For more information on metallographic techniques, see our guides on <Link href="/guides/sectioning" className="text-primary-600 hover:underline">sectioning</Link>, <Link href="/guides/grinding-techniques" className="text-primary-600 hover:underline">grinding</Link>, <Link href="/guides/polishing-methods" className="text-primary-600 hover:underline">polishing</Link>, and <Link href="/guides/microstructural-analysis" className="text-primary-600 hover:underline">microstructural analysis</Link>.
           </p>
         </section>
 

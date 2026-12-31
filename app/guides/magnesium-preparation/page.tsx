@@ -3,7 +3,6 @@ import Image from 'next/image'
 import ProductLink from '@/components/ProductLink'
 import GuideSideNav from '@/components/GuideSideNav'
 import Link from 'next/link'
-import AnimateOnScroll from '@/components/AnimateOnScroll'
 import MaterialTooltip from '@/components/MaterialTooltip'
 import { getGuideMetadata, getGuideStructuredData, getGuideBySlug } from '@/lib/guide-seo'
 
@@ -75,7 +74,7 @@ export default function MagnesiumGuide() {
 
           {/* Content */}
           <div className="prose prose-lg max-w-none">
-            <AnimateOnScroll animation="fadeInUp" delay={0}>
+            <div>
               <section id="introduction" className="scroll-mt-24">
                 <h2>Introduction</h2>
                 <p>
@@ -101,17 +100,17 @@ export default function MagnesiumGuide() {
                     with moisture also evolves hydrogen gas.
                   </p>
                 </div>
-                <div className="bg-blue-50 border-l-4 border-blue-500 p-4 my-6 rounded">
-                  <p className="text-sm text-blue-900">
+                <div className="bg-primary-50 border-l-4 border-primary-500 p-4 my-6 rounded">
+                  <p className="text-sm text-primary-900">
                     <strong>Key Challenge:</strong> Magnesium oxidizes rapidly in the presence of water or oxygen. 
                     The entire preparation process must be designed to minimize exposure to moisture and prevent 
                     oxidation artifacts that can obscure the true microstructure.
                   </p>
                 </div>
               </section>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={50}>
+            <div>
               <section id="sectioning" className="scroll-mt-24">
                 <h2>Sectioning</h2>
                 <p>
@@ -152,9 +151,9 @@ export default function MagnesiumGuide() {
                   <li>Keep samples in a desiccator or ethanol when not actively working on them</li>
                 </ul>
               </section>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={100}>
+            <div>
               <section id="mounting" className="scroll-mt-24">
                 <h2>Mounting</h2>
                 <p>
@@ -189,17 +188,17 @@ export default function MagnesiumGuide() {
                   <li>Store mounted sample in desiccator if not proceeding immediately to grinding</li>
                 </ol>
 
-                <div className="bg-blue-50 border-l-4 border-blue-500 p-4 my-6 rounded">
-                  <p className="text-sm text-blue-900">
+                <div className="bg-primary-50 border-l-4 border-primary-500 p-4 my-6 rounded">
+                  <p className="text-sm text-primary-900">
                     <strong>Tip:</strong> Consider mounting multiple samples at once to minimize handling and 
                     reduce total air exposure time. Work efficiently and have all materials ready before 
                     removing samples from protective storage.
                   </p>
                 </div>
               </section>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={150}>
+            <div>
               <section id="grinding" className="scroll-mt-24">
                 <h2>Grinding</h2>
                 <p>
@@ -254,9 +253,9 @@ export default function MagnesiumGuide() {
                   <li>Ensure all scratches from previous grit are removed before proceeding</li>
                 </ul>
               </section>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={200}>
+            <div>
               <section id="polishing" className="scroll-mt-24">
                 <h2>Polishing</h2>
                 <p>
@@ -298,8 +297,8 @@ export default function MagnesiumGuide() {
                   be kept wet with ethanol throughout the polishing process and immediately transferred to
                   ethanol storage after polishing.
                 </p>
-                <div className="bg-blue-50 border-l-4 border-blue-500 p-4 my-6 rounded">
-                  <p className="text-sm text-blue-900">
+                <div className="bg-primary-50 border-l-4 border-primary-500 p-4 my-6 rounded">
+                  <p className="text-sm text-primary-900">
                     <strong>Vibratory polish for pure Mg.</strong> Pure magnesium is one of the materials where
                     <strong> mechanical polishing alone often won't produce a clean surface</strong> — the metal is
                     soft enough that diamond polishing keeps re-introducing the deformation layer it's trying to
@@ -320,9 +319,9 @@ export default function MagnesiumGuide() {
                   <li>If examining unetched, do so quickly to minimize oxidation</li>
                 </ul>
               </section>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={250}>
+            <div>
               <section id="etching" className="scroll-mt-24">
                 <h2>Etching</h2>
                 <p>
@@ -419,9 +418,9 @@ export default function MagnesiumGuide() {
                   must be delayed, store in a desiccator.
                 </p>
               </section>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={300}>
+            <div>
               <section id="troubleshooting" className="scroll-mt-24">
                 <h2>Troubleshooting</h2>
                 
@@ -508,7 +507,7 @@ export default function MagnesiumGuide() {
                   <li>Ensure all equipment is clean and dry before use</li>
                 </ul>
               </section>
-            </AnimateOnScroll>
+            </div>
 
             {/* CTA Section */}
             <div className="mt-12 p-6 bg-gray-50 rounded-lg">

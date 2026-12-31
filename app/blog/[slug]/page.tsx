@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
-import { Calendar, Clock, ArrowLeft, Share2, Twitter, Facebook, Linkedin, Mail } from 'lucide-react'
 import { getAllPosts, getPostBySlug, getRelatedPosts } from '@/lib/blog'
+import { formatPostDate } from '@/lib/format-date'
 import RelatedPosts from '@/components/RelatedPosts'
 
 export function generateStaticParams() {
@@ -73,11 +73,14 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   const relatedPosts = getRelatedPosts(post, 3)
 
-  const formatDate = (dateString: string | null | undefined) => {
-    if (!dateString) return new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
-    const date = new Date(dateString)
-    return date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
-  }
+  const postUrl = encodeURIComponent(`https://metallography.org/blog/${post.slug}`)
+  const postTitle = encodeURIComponent(post.title)
+  const shareLinks = [
+    { label: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${postUrl}` },
+    { label: 'Facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${postUrl}` },
+    { label: 'X', href: `https://twitter.com/intent/tweet?text=${postTitle}&url=${postUrl}` },
+    { label: 'Email', href: `mailto:?subject=${postTitle}&body=${encodeURIComponent('Check out this article: ')}${postUrl}` },
+  ]
 
   // Article structured data
   const articleStructuredData = {
@@ -143,128 +146,86 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbStructuredData) }}
       />
-      <article className="min-h-screen bg-white">
-        <div className="container-custom py-6 md:py-16">
-          {/* Back Button */}
-          <Link
-            href="/blog"
-            className="inline-flex items-center gap-2 text-gray-600 hover:text-primary-600 mb-4 md:mb-12 transition-colors text-sm md:text-base font-medium"
-          >
-            <ArrowLeft className="w-4 h-4 md:w-5 md:h-5" />
-            Back to Blog
-          </Link>
-
-            {/* Header */}
-            <header className="mb-6 md:mb-12">
-              <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 md:mb-6 text-gray-900 leading-tight">
-                {post.title}
-              </h1>
-              <div className="flex flex-wrap items-center gap-2 md:gap-6 text-xs md:text-base text-gray-500">
-                <span className="px-2.5 py-1 bg-primary-50 text-primary-700 rounded-full text-xs md:text-sm font-semibold border border-primary-100">
-                  {post.category}
-                </span>
-                <div className="flex items-center gap-1">
-                  <Calendar className="w-3.5 h-3.5 md:w-5 md:h-5" />
-                  <time dateTime={post.published_at} className="font-medium">
-                    {formatDate(post.published_at)}
-                  </time>
-                </div>
-                <div className="flex items-center gap-1">
-                  <Clock className="w-3.5 h-3.5 md:w-5 md:h-5" />
-                  <span className="font-medium">{post.read_time || '2 min read'}</span>
-                </div>
-                {post.author && (
-                  <span className="font-medium text-xs md:text-base">by {post.author}</span>
-                )}
-              </div>
-            </header>
-
-            {/* Featured Image */}
-            {post.image && (
-              <div className="relative h-48 md:h-96 lg:h-[32rem] w-full mb-6 md:mb-12 rounded-xl md:rounded-2xl overflow-hidden shadow-lg bg-gray-100 -mx-4 sm:mx-0">
-                <Image
-                  src={post.image}
-                  alt={post.title}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 896px"
-                  priority
-                />
-              </div>
-            )}
-
-            {/* Content */}
-            <div
-              className="markdown-content prose max-w-none mb-8 md:mb-16"
-              dangerouslySetInnerHTML={{ __html: post.content }}
-            />
-
-            {/* Social Sharing */}
-            <div className="mb-8 md:mb-16 pt-6 md:pt-8 border-t border-gray-200">
-              <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
-                <span className="text-xs md:text-sm font-semibold text-gray-700 flex items-center gap-2">
-                  <Share2 className="w-3.5 h-3.5 md:w-4 md:h-4" />
-                  Share:
-                </span>
-                <div className="flex gap-2 flex-wrap">
-                  <a
-                    href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(post.title)}&url=${encodeURIComponent(`https://metallography.org/blog/${post.slug}`)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 px-3 py-1.5 md:px-4 md:py-2 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-100 transition-colors text-xs md:text-sm font-medium"
-                    aria-label="Share on Twitter"
-                  >
-                    <Twitter className="w-3.5 h-3.5 md:w-4 md:h-4" />
-                    <span className="hidden sm:inline">Twitter</span>
-                  </a>
-                  <a
-                    href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`https://metallography.org/blog/${post.slug}`)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 px-3 py-1.5 md:px-4 md:py-2 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-100 transition-colors text-xs md:text-sm font-medium"
-                    aria-label="Share on Facebook"
-                  >
-                    <Facebook className="w-3.5 h-3.5 md:w-4 md:h-4" />
-                    <span className="hidden sm:inline">Facebook</span>
-                  </a>
-                  <a
-                    href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`https://metallography.org/blog/${post.slug}`)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 px-3 py-1.5 md:px-4 md:py-2 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-100 transition-colors text-xs md:text-sm font-medium"
-                    aria-label="Share on LinkedIn"
-                  >
-                    <Linkedin className="w-3.5 h-3.5 md:w-4 md:h-4" />
-                    <span className="hidden sm:inline">LinkedIn</span>
-                  </a>
-                  <a
-                    href={`mailto:?subject=${encodeURIComponent(post.title)}&body=${encodeURIComponent(`Check out this article: https://metallography.org/blog/${post.slug}`)}`}
-                    className="flex items-center gap-1.5 px-3 py-1.5 md:px-4 md:py-2 bg-gray-50 text-gray-600 rounded-lg hover:bg-gray-100 transition-colors text-xs md:text-sm font-medium"
-                    aria-label="Share via Email"
-                  >
-                    <Mail className="w-3.5 h-3.5 md:w-4 md:h-4" />
-                    <span className="hidden sm:inline">Email</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-
-          {/* CTA */}
-          <div className="mt-8 md:mt-20 p-5 md:p-10 bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl md:rounded-2xl border border-gray-200">
-            <h3 className="text-xl md:text-3xl font-bold mb-2 md:mb-3 text-gray-900">Want to Learn More?</h3>
-            <p className="text-base md:text-xl text-gray-600 mb-4 md:mb-6 leading-relaxed">
-              Explore our comprehensive guides for detailed step-by-step instructions on sample preparation techniques.
+      <div className="container-custom py-8 md:py-14">
+        <article className="max-w-[46rem] mx-auto">
+          <header className="mb-8 md:mb-10">
+            <p className="text-sm text-gray-500 mb-4">
+              <Link href="/blog" className="text-gray-600 hover:text-primary-600">
+                Blog
+              </Link>
+              {' / '}
+              <Link href={`/blog?category=${encodeURIComponent(post.category)}`} className="text-gray-600 hover:text-primary-600">
+                {post.category}
+              </Link>
             </p>
-            <Link href="/guides" className="btn-primary text-sm md:text-base px-6 md:px-8 py-2.5 md:py-3.5">
-              Browse Guides
-            </Link>
-          </div>
+            <h1 className="text-3xl md:text-[2.625rem] font-bold mb-4 text-gray-900 leading-tight">{post.title}</h1>
+            <p className="text-sm md:text-base text-gray-500 mb-0">
+              {post.author && <>{post.author} · </>}
+              <time dateTime={post.published_at}>{formatPostDate(post.published_at)}</time>
+              {' · '}
+              {post.read_time || '2 min read'}
+            </p>
+          </header>
 
-          {/* Related Posts */}
+          {post.image && (
+            <div className="relative aspect-[16/9] mb-8 md:mb-10 rounded overflow-hidden bg-gray-100">
+              <Image
+                src={post.image}
+                alt={post.title}
+                fill
+                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 736px"
+                priority
+              />
+            </div>
+          )}
+
+          <div
+            className="markdown-content blog-content prose max-w-none"
+            dangerouslySetInnerHTML={{ __html: post.content }}
+          />
+
+          <footer className="mt-10 md:mt-12 pt-6 border-t border-gray-200 text-sm text-gray-600 space-y-3">
+            {post.tags.length > 0 && (
+              <p className="mb-0">
+                Filed under{' '}
+                {post.tags.map((tag, index) => (
+                  <span key={tag}>
+                    {index > 0 && ', '}
+                    <Link href={`/blog?tag=${encodeURIComponent(tag)}`} className="text-primary-600 hover:text-primary-700">
+                      {tag}
+                    </Link>
+                  </span>
+                ))}
+              </p>
+            )}
+            <p className="mb-0">
+              Share:{' '}
+              {shareLinks.map((link, index) => (
+                <span key={link.label}>
+                  {index > 0 && ', '}
+                  <a
+                    href={link.href}
+                    {...(link.label === 'Email' ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
+                    className="text-primary-600 hover:text-primary-700"
+                  >
+                    {link.label}
+                  </a>
+                </span>
+              ))}
+            </p>
+            <p className="mb-0">
+              For full step-by-step procedures, see the{' '}
+              <Link href="/guides" className="text-primary-600 hover:text-primary-700">
+                preparation guides
+              </Link>
+              .
+            </p>
+          </footer>
+
           <RelatedPosts posts={relatedPosts} />
-        </div>
-      </article>
+        </article>
+      </div>
     </>
   )
 }
-

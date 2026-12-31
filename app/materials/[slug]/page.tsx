@@ -101,7 +101,7 @@ export default async function MaterialPage({ params }: MaterialPageProps) {
         </header>
 
         {/* Tabbed Content */}
-        <div className="bg-white border-2 border-gray-200 rounded-lg p-6">
+        <div className="bg-white border border-gray-200 rounded-lg p-6">
           <MaterialTabs material={material} />
         </div>
 

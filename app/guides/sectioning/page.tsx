@@ -117,7 +117,7 @@ export default function SectioningGuide() {
                 Understanding when and how to use each technique is essential for successful sample preparation.
               </p>
               
-              <div className="bg-blue-50 border-l-4 border-blue-600 p-4 my-6 rounded">
+              <div className="bg-primary-50 border-l-4 border-primary-600 p-4 my-6 rounded">
                 <p className="text-sm text-gray-700 mb-2">
                   <strong>Guide Structure:</strong> This guide follows a logical flow: First, learn about each 
                   sectioning method (<a href="#abrasive-sectioning" className="text-primary-600 hover:underline font-semibold">Abrasive Sectioning</a> and 
@@ -907,7 +907,7 @@ export default function SectioningGuide() {
                 </table>
               </div>
 
-              <div className="bg-blue-50 border-l-4 border-blue-600 p-4 my-6 rounded">
+              <div className="bg-primary-50 border-l-4 border-primary-600 p-4 my-6 rounded">
                 <p className="text-sm text-gray-700 mb-2">
                   <strong>Quick Reference:</strong> Most sectioning problems can be resolved by adjusting 
                   cutting speed, pressure, or blade selection. Always ensure adequate cooling and proper 

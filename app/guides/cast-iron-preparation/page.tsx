@@ -93,8 +93,8 @@ export default function CastIronGuide() {
                   etch second.
                 </p>
               </div>
-              <div className="bg-blue-50 border-l-4 border-blue-500 p-4 my-6 rounded">
-                <p className="text-sm text-blue-900">
+              <div className="bg-primary-50 border-l-4 border-primary-500 p-4 my-6 rounded">
+                <p className="text-sm text-primary-900">
                   <strong>Critical Principle:</strong> Graphite preservation is the most important aspect of 
                   cast iron preparation. Graphite is soft and can be easily removed or damaged during grinding 
                   and polishing. Gentle techniques and careful monitoring are essential.
@@ -294,8 +294,8 @@ export default function CastIronGuide() {
                 The goal is to achieve a mirror-like surface that reveals the graphite structure clearly while 
                 preparing the matrix for etching. Use gentle polishing techniques to avoid removing graphite.
               </p>
-              <div className="bg-blue-50 border-l-4 border-blue-500 p-4 my-6 rounded">
-                <p className="text-sm text-blue-900">
+              <div className="bg-primary-50 border-l-4 border-primary-500 p-4 my-6 rounded">
+                <p className="text-sm text-primary-900">
                   <strong>Key Principle:</strong> Graphite is revealed by proper polishing. Etching reveals the 
                   matrix structure (ferrite, pearlite, bainite), but the graphite itself is visible in the 
                   polished state. Avoid over-polishing that could remove graphite.

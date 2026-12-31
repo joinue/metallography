@@ -178,7 +178,7 @@ export default function BuilderStepInputs({
   // Step 2: Sample Specifications
   if (step === 2) {
     return (
-      <div className="bg-white rounded-lg shadow-lg p-4 sm:p-6 border border-gray-200">
+      <div className="bg-white rounded-lg p-4 sm:p-6 border border-gray-200">
         <h2 className="text-lg sm:text-xl font-bold mb-4">Sample Specifications</h2>
         
         <div className="space-y-4">
@@ -422,7 +422,7 @@ export default function BuilderStepInputs({
                 }
               }, 100)
             }}
-            className="px-6 py-3 sm:px-4 sm:py-2 text-sm rounded-full font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all duration-200 flex items-center justify-center gap-2 min-h-[44px] touch-manipulation active:scale-95 order-1"
+            className="px-6 py-3 sm:px-4 sm:py-2 text-sm rounded-md font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all duration-200 flex items-center justify-center gap-2 min-h-[44px] touch-manipulation order-1"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back</span>
@@ -445,9 +445,9 @@ export default function BuilderStepInputs({
               }
             }}
             disabled={!canProceedToStep3()}
-            className={`px-6 py-3 sm:px-4 sm:py-2 text-sm rounded-full font-semibold transition-all duration-200 flex items-center justify-center gap-2 min-h-[44px] touch-manipulation order-1 sm:order-2 ${
+            className={`px-6 py-3 sm:px-4 sm:py-2 text-sm rounded-md font-semibold transition-all duration-200 flex items-center justify-center gap-2 min-h-[44px] touch-manipulation order-1 sm:order-2 ${
               canProceedToStep3()
-                ? 'bg-primary-600 text-white hover:bg-primary-700 shadow-md hover:shadow-lg active:scale-95'
+                ? 'bg-primary-600 text-white hover:bg-primary-700'
                 : 'bg-gray-300 text-gray-500 cursor-not-allowed'
             }`}
           >
@@ -462,7 +462,7 @@ export default function BuilderStepInputs({
 
   // Step 3: Workflow Requirements + Stage-Specific Questions
   return (
-    <div className="bg-white rounded-lg shadow-lg p-4 sm:p-6 border border-gray-200">
+    <div className="bg-white rounded-lg p-4 sm:p-6 border border-gray-200">
       <h2 className="text-lg sm:text-xl font-bold mb-4">Workflow Requirements</h2>
       
       <div className="space-y-6">
@@ -575,7 +575,7 @@ export default function BuilderStepInputs({
               }
             }, 100)
           }}
-          className="px-6 py-3 sm:px-4 sm:py-2 text-sm rounded-full font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all duration-200 flex items-center justify-center gap-2 min-h-[44px] touch-manipulation active:scale-95 order-1"
+          className="px-6 py-3 sm:px-4 sm:py-2 text-sm rounded-md font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all duration-200 flex items-center justify-center gap-2 min-h-[44px] touch-manipulation order-1"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back</span>
@@ -594,9 +594,9 @@ export default function BuilderStepInputs({
               }
             }}
             disabled={!canGenerateRecommendations() || isGenerating}
-          className={`px-6 py-3 sm:px-4 sm:py-2 text-sm rounded-full font-semibold transition-all duration-200 flex items-center justify-center gap-2 min-h-[44px] touch-manipulation order-3 ${
+          className={`px-6 py-3 sm:px-4 sm:py-2 text-sm rounded-md font-semibold transition-all duration-200 flex items-center justify-center gap-2 min-h-[44px] touch-manipulation order-3 ${
             canGenerateRecommendations() && !isGenerating
-              ? 'bg-primary-600 text-white hover:bg-primary-700 shadow-md hover:shadow-lg active:scale-95'
+              ? 'bg-primary-600 text-white hover:bg-primary-700'
               : 'bg-gray-300 text-gray-500 cursor-not-allowed'
           }`}
         >

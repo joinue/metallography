@@ -413,9 +413,7 @@ export default function AerospaceApplicationsGuide() {
               <h3>Sample Preparation for Coating Analysis</h3>
               <p>
                 Coating analysis requires specialized techniques to preserve coating integrity and 
-                reveal the coating-substrate interface clearly. For comprehensive coating preparation 
-                techniques, refer to our 
-                <Link href="/guides/coating-surface-treatment-analysis" className="text-primary-600 hover:underline"> Coating and Surface Treatment Analysis Guide</Link>.
+                reveal the coating-substrate interface clearly.
               </p>
               <div className="my-6 rounded-lg overflow-hidden max-w-xl mx-auto">
                 <Image
@@ -747,9 +745,6 @@ export default function AerospaceApplicationsGuide() {
                 </Link>
                 <Link href="/guides/failure-analysis" className="text-primary-600 hover:underline font-semibold">
                   → Failure Analysis
-                </Link>
-                <Link href="/guides/coating-surface-treatment-analysis" className="text-primary-600 hover:underline font-semibold">
-                  → Coating and Surface Treatment Analysis
                 </Link>
                 <Link href="/guides/quality-control-inspection" className="text-primary-600 hover:underline font-semibold">
                   → Quality Control and Inspection

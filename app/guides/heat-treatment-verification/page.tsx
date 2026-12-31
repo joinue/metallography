@@ -107,7 +107,7 @@ export default function HeatTreatmentVerificationGuide() {
                   This demonstrates the characteristic needle-like structure of martensite formed through proper heat treatment.
                 </p>
               </div>
-              <div className="bg-blue-50 border-l-4 border-blue-600 p-4 my-6 rounded">
+              <div className="bg-primary-50 border-l-4 border-primary-600 p-4 my-6 rounded">
                 <p className="text-sm text-gray-700 mb-2">
                   <strong>Key Principle:</strong> Heat treatment verification requires careful sample preparation 
                   that preserves the true microstructure and avoids artifacts that could be mistaken for heat 
@@ -728,7 +728,7 @@ export default function HeatTreatmentVerificationGuide() {
                 confirm absence of <GlossaryTermTooltip term="Martensite">martensite</GlossaryTermTooltip> or <GlossaryTermTooltip term="Pearlite">pearlite</GlossaryTermTooltip>.
               </p>
 
-              <div className="bg-blue-50 border-l-4 border-blue-600 p-4 my-6 rounded">
+              <div className="bg-primary-50 border-l-4 border-primary-600 p-4 my-6 rounded">
                 <p className="text-sm text-gray-700 mb-2">
                   <strong>Key Principle:</strong> Always compare observed microstructure with expected 
                   microstructure for the specific heat treatment. Reference samples and microstructural 

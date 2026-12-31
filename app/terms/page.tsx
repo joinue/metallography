@@ -403,7 +403,7 @@ export default function TermsPage() {
         </div>
 
         {/* Final Notice */}
-        <div className="mt-12 bg-gray-100 border-2 border-gray-300 p-8 rounded-lg">
+        <div className="mt-12 bg-gray-100 border border-gray-200 p-8 rounded-lg">
           <h3 className="text-xl font-bold text-gray-900 mb-4">Acknowledgment</h3>
           <p className="text-gray-700 leading-relaxed mb-4">
             By using this Website, you acknowledge that you have read, understood, and agree to be bound by these 

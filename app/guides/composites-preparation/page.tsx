@@ -3,7 +3,6 @@ import Image from 'next/image'
 import ProductLink from '@/components/ProductLink'
 import GuideSideNav from '@/components/GuideSideNav'
 import Link from 'next/link'
-import AnimateOnScroll from '@/components/AnimateOnScroll'
 import MaterialTooltip from '@/components/MaterialTooltip'
 import { getGuideMetadata, getGuideStructuredData, getGuideBySlug } from '@/lib/guide-seo'
 
@@ -76,7 +75,7 @@ export default function CompositesGuide() {
 
           {/* Content */}
           <div className="prose prose-lg max-w-none">
-            <AnimateOnScroll animation="fadeInUp" delay={0}>
+            <div>
               <section id="introduction" className="scroll-mt-24">
                 <h2>Introduction</h2>
                 <p>
@@ -86,7 +85,7 @@ export default function CompositesGuide() {
                   or ceramic). The heterogeneous nature of composites requires specialized techniques to preserve 
                   the integrity of both phases and reveal the true microstructure.
                 </p>
-                <AnimateOnScroll animation="fadeInUp" delay={100}>
+                <div>
                   <div className="my-6 rounded-lg overflow-hidden max-w-2xl mx-auto">
                     <Image
                       src="/images/microstructures/Polymer-graphite composite , 200X.JPG"
@@ -99,9 +98,9 @@ export default function CompositesGuide() {
                     />
                     <p className="text-sm text-gray-600 mt-2 italic text-center">Polymer-graphite composite, 200X magnification. This image demonstrates proper composite preparation with intact fibers, clear matrix-fiber interfaces, and minimal pullout artifacts.</p>
                   </div>
-                </AnimateOnScroll>
-                <div className="bg-blue-50 border-l-4 border-blue-500 p-4 my-6 rounded">
-                  <p className="text-sm text-blue-900">
+                </div>
+                <div className="bg-primary-50 border-l-4 border-primary-500 p-4 my-6 rounded">
+                  <p className="text-sm text-primary-900">
                     <strong>Key Challenge:</strong> Composites are particularly susceptible to fiber pullout, 
                     delamination, and interface damage during preparation. The matrix and fiber phases often have 
                     vastly different mechanical properties, making uniform preparation difficult. Careful attention 
@@ -133,9 +132,9 @@ export default function CompositesGuide() {
                   </ul>
                 </div>
               </section>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={50}>
+            <div>
               <section id="sectioning" className="scroll-mt-24">
                 <h2>Sectioning</h2>
                 <p>
@@ -152,7 +151,7 @@ export default function CompositesGuide() {
                   <li><strong>Feed Rate:</strong> Slow, steady feed (0.5-1.0 mm/min on a precision saw) to avoid excessive pressure and delamination</li>
                   <li><strong>Cutting Direction:</strong> Consider fiber orientation - cut perpendicular to fiber direction when possible to minimize pullout</li>
                 </ul>
-                <AnimateOnScroll animation="fadeInUp" delay={100}>
+                <div>
                   <div className="my-6 rounded-lg overflow-hidden max-w-xl mx-auto">
                     <Link 
                       href="https://shop.metallographic.com/collections/abrasive-blades"
@@ -172,7 +171,7 @@ export default function CompositesGuide() {
                     </Link>
                     <p className="text-sm text-gray-600 mt-2 italic text-center">Thin abrasive cut-off blades (0.5-1.0 mm) minimize kerf loss and reduce the risk of delamination in composite materials. Choose a blade rated for soft to medium-hard materials with minimal heat generation.</p>
                   </div>
-                </AnimateOnScroll>
+                </div>
                 <h3>Composite-Specific Sectioning Considerations</h3>
                 <div className="bg-gray-50 p-4 my-6 rounded">
                   <h4 className="font-semibold mb-2">By Composite Type</h4>
@@ -223,9 +222,9 @@ export default function CompositesGuide() {
                   description="Thin abrasive blades (0.5-1.0 mm) designed for cutting fiber-reinforced composite materials with minimal heat generation and delamination"
                 />
               </section>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={50}>
+            <div>
               <section id="mounting" className="scroll-mt-24">
                 <h2>Mounting</h2>
                 <p>
@@ -262,7 +261,7 @@ export default function CompositesGuide() {
                   avoid thermal exposure. This method is essential for temperature-sensitive materials and eliminates 
                   the risk of matrix degradation, fiber-matrix interface damage, or delamination from thermal cycling.
                 </p>
-                <AnimateOnScroll animation="fadeInUp" delay={100}>
+                <div>
                   <div className="my-6 rounded-lg overflow-hidden max-w-xl mx-auto">
                     <Link 
                       href="https://shop.metallographic.com/collections/mounting"
@@ -282,7 +281,7 @@ export default function CompositesGuide() {
                     </Link>
                     <p className="text-sm text-gray-600 mt-2 italic text-center">Cold mounting epoxy resins cure at room temperature, eliminating thermal damage risk for polymer matrix composites. These resins provide excellent edge retention and support for composite samples.</p>
                   </div>
-                </AnimateOnScroll>
+                </div>
                 <ol>
                   <li>Clean and dry the sample thoroughly - ensure no cutting fluid remains</li>
                   <li>Place in mounting cup with a two-part castable epoxy resin</li>
@@ -291,8 +290,8 @@ export default function CompositesGuide() {
                   <li>Allow to cure at room temperature (typically 6-12 hours, or overnight for best results)</li>
                   <li>Cold mounting eliminates risk of thermal damage to polymer matrices and interfaces</li>
                 </ol>
-                <div className="bg-blue-50 border-l-4 border-blue-500 p-4 my-6 rounded">
-                  <p className="text-sm text-blue-900">
+                <div className="bg-primary-50 border-l-4 border-primary-500 p-4 my-6 rounded">
+                  <p className="text-sm text-primary-900">
                     <strong>Special Consideration:</strong> For composites with soft matrices, use mounting
                     materials with similar hardness to prevent relief during polishing. For composites with
                     high fiber volume fractions, choose mounting materials with good edge retention properties.
@@ -311,9 +310,9 @@ export default function CompositesGuide() {
                   </p>
                 </div>
               </section>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={50}>
+            <div>
               <section id="grinding" className="scroll-mt-24">
                 <h2>Grinding</h2>
                 <p>
@@ -337,7 +336,7 @@ export default function CompositesGuide() {
                     pathology.
                   </p>
                 </div>
-                <AnimateOnScroll animation="fadeInUp" delay={100}>
+                <div>
                   <div className="my-6 rounded-lg overflow-hidden max-w-xl mx-auto">
                     <Link 
                       href="https://shop.metallographic.com/collections/sic-grinding"
@@ -357,7 +356,7 @@ export default function CompositesGuide() {
                     </Link>
                     <p className="text-sm text-gray-600 mt-2 italic text-center">Silicon carbide (SiC) grinding papers in various grit sizes for progressive grinding. Use light pressure and rotate sample 90° between each grit to prevent fiber pullout.</p>
                   </div>
-                </AnimateOnScroll>
+                </div>
                 <h3>Grinding Sequence</h3>
                 <ol>
                   <li><strong>120 grit:</strong> Remove sectioning damage (30-60 seconds per step) - use very light pressure. <em>Skip this step for CFRP/GFRP and start at 240 grit</em> - 120 grit fractures fibers and creates deep subsurface damage that takes many more steps to remove</li>
@@ -391,9 +390,9 @@ export default function CompositesGuide() {
                   description="Premium SiC papers in all grit sizes for consistent grinding of composite materials"
                 />
               </section>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={50}>
+            <div>
               <section id="polishing" className="scroll-mt-24">
                 <h2>Polishing</h2>
                 <p>
@@ -402,7 +401,7 @@ export default function CompositesGuide() {
                   goal is to achieve a flat surface with good contrast between phases, often relying on 
                   polishing-induced contrast rather than etching.
                 </p>
-                <AnimateOnScroll animation="fadeInUp" delay={100}>
+                <div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6 max-w-2xl mx-auto">
                     <div className="rounded-lg overflow-hidden">
                       <Link 
@@ -443,7 +442,7 @@ export default function CompositesGuide() {
                       <p className="text-xs text-gray-600 mt-2 italic text-center"><strong>Hard pads</strong> (hard woven and hard non-woven types) are the canonical choice for composite polishing through 1 µm. Soft napped cloths conform around fibers and cause the pullout they appear to prevent.</p>
                     </div>
                   </div>
-                </AnimateOnScroll>
+                </div>
                 <div className="bg-red-50 border-l-4 border-red-500 p-4 my-6 rounded">
                   <p className="text-sm text-red-900">
                     <strong>Pad hardness — this is the lever for fiber pullout, and it is the opposite of what intuition suggests.</strong>
@@ -487,8 +486,8 @@ export default function CompositesGuide() {
                   <li><strong>Direction:</strong> Consider fiber orientation — polish perpendicular to fiber direction when possible. For random fiber orientations, use gentle circular motions.</li>
                   <li><strong>Time:</strong> Monitor frequently. Shorter times per step are often better than extended polishing which causes relief at the matrix-fiber interface.</li>
                 </ul>
-                <div className="bg-blue-50 border-l-4 border-blue-500 p-4 my-6 rounded">
-                  <p className="text-sm text-blue-900">
+                <div className="bg-primary-50 border-l-4 border-primary-500 p-4 my-6 rounded">
+                  <p className="text-sm text-primary-900">
                     <strong>Critical Consideration:</strong> Fiber pullout is the most common problem in composite
                     polishing. Use very light pressure on hard pads, and monitor the surface frequently. If
                     pullout occurs, return to a previous polishing step and use even lighter pressure — not a
@@ -508,9 +507,9 @@ export default function CompositesGuide() {
                   description="0.05 μm colloidal silica for final polishing to create natural contrast between matrix and fiber phases"
                 />
               </section>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={50}>
+            <div>
               <section id="etching" className="scroll-mt-24">
                 <h2>Etching</h2>
                 <p>
@@ -548,7 +547,7 @@ export default function CompositesGuide() {
                   content. Slightly larger relief aids brightfield viewing, but excessive relief is a defect,
                   not a contrast technique.
                 </p>
-                <AnimateOnScroll animation="fadeInUp" delay={100}>
+                <div>
                   <div className="my-6 rounded-lg overflow-hidden max-w-2xl mx-auto">
                     <Image
                       src="/images/microstructures/Polymergraphite composite, as-polished, 200X.JPG"
@@ -561,7 +560,7 @@ export default function CompositesGuide() {
                     />
                     <p className="text-sm text-gray-600 mt-2 italic text-center">Polymer-graphite composite, as-polished (no etching), 200X magnification. This image demonstrates excellent contrast achieved through careful polishing alone, with clear distinction between matrix and fiber phases.</p>
                   </div>
-                </AnimateOnScroll>
+                </div>
                 <h3>Limited Etching Options</h3>
                 <p>
                   When etching is attempted for metal matrix composites, use standard etchants for the matrix 
@@ -588,9 +587,9 @@ export default function CompositesGuide() {
                   </p>
                 </div>
               </section>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={50}>
+            <div>
               <section id="troubleshooting" className="scroll-mt-24">
                 <h2>Troubleshooting</h2>
                 <h3>Common Issues and Solutions</h3>
@@ -701,10 +700,10 @@ export default function CompositesGuide() {
                   </div>
                 </div>
               </section>
-            </AnimateOnScroll>
+            </div>
 
             {/* CTA Section */}
-            <AnimateOnScroll animation="fadeInUp" delay={50}>
+            <div>
               <div className="bg-primary-50 border-l-4 border-primary-600 p-6 mt-12 rounded">
               <h2 className="text-2xl font-semibold mb-4">Explore More Procedures</h2>
               <p className="mb-4">
@@ -735,10 +734,10 @@ export default function CompositesGuide() {
                 </Link>
               </div>
               </div>
-            </AnimateOnScroll>
+            </div>
 
             {/* Related Guides */}
-            <AnimateOnScroll animation="fadeInUp" delay={50}>
+            <div>
               <div className="mt-12 pt-8 border-t border-gray-200">
               <h2 className="text-2xl font-semibold mb-4">Related Guides</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -756,7 +755,7 @@ export default function CompositesGuide() {
                 </Link>
               </div>
               </div>
-            </AnimateOnScroll>
+            </div>
           </div>
         </div>
       </div>

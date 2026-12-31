@@ -47,8 +47,8 @@ export default function CastingsFoundryAnalysisPage() {
           <div className="prose prose-lg max-w-none">
             <h1 className="text-4xl font-bold mb-6">Castings and Foundry Analysis in Metallography</h1>
             
-            <div className="bg-blue-50 border-l-4 border-blue-500 p-4 mb-8">
-              <p className="text-blue-800">
+            <div className="bg-primary-50 border-l-4 border-primary-500 p-4 mb-8">
+              <p className="text-primary-800">
                 <strong>Overview:</strong> Metallographic analysis of cast materials requires specialized techniques to evaluate solidification structures, measure dendrite arm spacing, identify casting defects, and assess grain size control. This guide covers the essential methods for analyzing foundry products.
               </p>
             </div>
@@ -249,8 +249,8 @@ export default function CastingsFoundryAnalysisPage() {
             <li>Document measurement conditions and locations</li>
             <li>Report both mean and standard deviation values</li>
           </ul>
-          <div className="bg-blue-50 border-l-4 border-blue-500 p-4 my-4 rounded">
-            <p className="text-sm text-blue-900">
+          <div className="bg-primary-50 border-l-4 border-primary-500 p-4 my-4 rounded">
+            <p className="text-sm text-primary-900">
               <strong>Tip:</strong> Accurate DAS measurement requires excellent <GlossaryTermTooltip term="Sample Preparation">sample preparation</GlossaryTermTooltip> and proper <GlossaryTermTooltip term="Etching">etching</GlossaryTermTooltip> to clearly reveal dendrite boundaries. Use high-quality <GlossaryTermTooltip term="Polishing">polishing</GlossaryTermTooltip> to avoid artifacts that could interfere with measurements.
             </p>
           </div>
@@ -530,7 +530,7 @@ export default function CastingsFoundryAnalysisPage() {
             <li>Report average and standard deviation</li>
           </ol>
           <p className="mb-4">
-            See our <Link href="/tools/grain-size-calculator" className="text-blue-600 hover:underline">grain size calculator</Link> tool for assistance with these calculations.
+            See our <Link href="/tools/grain-size-calculator" className="text-primary-600 hover:underline">grain size calculator</Link> tool for assistance with these calculations.
           </p>
 
           <h4 className="text-xl font-semibold mb-2 mt-4">2. Planimetric Method</h4>
@@ -566,8 +566,8 @@ export default function CastingsFoundryAnalysisPage() {
             <li>Control mold preheat temperature</li>
             <li>Optimize gating and riser design</li>
           </ul>
-          <div className="bg-blue-50 border-l-4 border-blue-500 p-4 my-4 rounded">
-            <p className="text-sm text-blue-900">
+          <div className="bg-primary-50 border-l-4 border-primary-500 p-4 my-4 rounded">
+            <p className="text-sm text-primary-900">
               <strong>Tip:</strong> The relationship between cooling rate and <GlossaryTermTooltip term="Grain Size">grain size</GlossaryTermTooltip> follows the Hall-Petch relationship, where finer grains generally provide improved mechanical properties. Controlling the casting process parameters directly affects the final grain structure.
             </p>
           </div>
@@ -657,7 +657,7 @@ export default function CastingsFoundryAnalysisPage() {
             <p className="text-sm text-gray-600 mt-2 italic text-center">Sectioning equipment and consumables. Proper sectioning is critical for preserving casting features and defects during sample preparation.</p>
           </div>
           <p className="mb-4">
-            Refer to our <Link href="/guides/sectioning" className="text-blue-600 hover:underline">sectioning guide</Link> for detailed techniques.
+            Refer to our <Link href="/guides/sectioning" className="text-primary-600 hover:underline">sectioning guide</Link> for detailed techniques.
           </p>
 
           <h3 className="text-2xl font-semibold mb-3 mt-6">Mounting</h3>
@@ -692,7 +692,7 @@ export default function CastingsFoundryAnalysisPage() {
             <p className="text-sm text-gray-600 mt-2 italic text-center">Mounting materials for cast samples. Vacuum impregnation may be necessary for porous castings to preserve defect structure.</p>
           </div>
           <p className="mb-4">
-            See our <Link href="/guides/mounting" className="text-blue-600 hover:underline">mounting guide</Link> for more information.
+            See our <Link href="/guides/mounting" className="text-primary-600 hover:underline">mounting guide</Link> for more information.
           </p>
           <ProductLink 
             productName="Mounting Materials"
@@ -733,7 +733,7 @@ export default function CastingsFoundryAnalysisPage() {
             <p className="text-sm text-gray-600 mt-2 italic text-center">Grinding and lapping consumables. Progressive grinding removes sectioning damage while preserving casting features like dendrites and defects.</p>
           </div>
           <p className="mb-4">
-            See our <Link href="/guides/grinding-techniques" className="text-blue-600 hover:underline">grinding</Link> and <Link href="/guides/polishing-methods" className="text-blue-600 hover:underline">polishing</Link> guides for detailed procedures.
+            See our <Link href="/guides/grinding-techniques" className="text-primary-600 hover:underline">grinding</Link> and <Link href="/guides/polishing-methods" className="text-primary-600 hover:underline">polishing</Link> guides for detailed procedures.
           </p>
 
           <h3 className="text-2xl font-semibold mb-3 mt-6">Preserving Casting Features</h3>
@@ -892,7 +892,7 @@ export default function CastingsFoundryAnalysisPage() {
           </ul>
 
           <p className="mb-4">
-            See our <Link href="/guides/etching-procedures" className="text-blue-600 hover:underline">etching procedures guide</Link> and <Link href="/etchants" className="text-blue-600 hover:underline">etchant database</Link> for more information on specific etchants.
+            See our <Link href="/guides/etching-procedures" className="text-primary-600 hover:underline">etching procedures guide</Link> and <Link href="/etchants" className="text-primary-600 hover:underline">etchant database</Link> for more information on specific etchants.
           </p>
         </section>
 
@@ -914,7 +914,7 @@ export default function CastingsFoundryAnalysisPage() {
             <li>ISO 11971 - Steel and Iron Castings - Visual Examination of Surface Quality</li>
           </ul>
           <p className="mb-4">
-            Refer to our <Link href="/resources/astm-standards-reference" className="text-blue-600 hover:underline">ASTM standards reference</Link> for more information.
+            Refer to our <Link href="/resources/astm-standards-reference" className="text-primary-600 hover:underline">ASTM standards reference</Link> for more information.
           </p>
         </section>
 
@@ -935,7 +935,7 @@ export default function CastingsFoundryAnalysisPage() {
             <li>Documentation of all observations and measurements</li>
           </ul>
           <p className="mb-4">
-            For more information on metallographic techniques, see our guides on <Link href="/guides/sectioning" className="text-blue-600 hover:underline">sectioning</Link>, <Link href="/guides/grinding-techniques" className="text-blue-600 hover:underline">grinding</Link>, <Link href="/guides/polishing-methods" className="text-blue-600 hover:underline">polishing</Link>, <Link href="/guides/etching-procedures" className="text-blue-600 hover:underline">etching</Link>, and <Link href="/guides/microstructural-analysis" className="text-blue-600 hover:underline">microstructural analysis</Link>.
+            For more information on metallographic techniques, see our guides on <Link href="/guides/sectioning" className="text-primary-600 hover:underline">sectioning</Link>, <Link href="/guides/grinding-techniques" className="text-primary-600 hover:underline">grinding</Link>, <Link href="/guides/polishing-methods" className="text-primary-600 hover:underline">polishing</Link>, <Link href="/guides/etching-procedures" className="text-primary-600 hover:underline">etching</Link>, and <Link href="/guides/microstructural-analysis" className="text-primary-600 hover:underline">microstructural analysis</Link>.
           </p>
         </section>
 

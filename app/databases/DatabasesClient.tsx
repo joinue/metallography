@@ -2,8 +2,7 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
-import { Database, Package, FlaskConical, FileText, Image as ImageIcon, ChevronRight, Search } from 'lucide-react'
-import AnimatedCard from '@/components/AnimatedCard'
+import { Database, Package, FlaskConical, FileText, Image as ImageIcon, Search } from 'lucide-react'
 
 const databases = [
   {
@@ -93,10 +92,9 @@ export default function DatabasesClient({ materialCount, standardCount }: Databa
         {/* Active Databases Section */}
         {activeDatabases.length > 0 && (
           <section className="mb-12 scroll-mt-24">
-            <div className="flex items-center gap-3 mb-6">
-              <Database className="w-6 h-6 text-primary-600" />
-              <h2 className="text-2xl font-bold text-gray-900">Available Databases</h2>
-              <span className="text-sm text-gray-500">({activeDatabases.length} {activeDatabases.length === 1 ? 'database' : 'databases'})</span>
+            <div className="flex items-baseline gap-3 mb-1">
+              <h2 className="text-2xl font-bold m-0 text-gray-900">Available Databases</h2>
+              <span className="text-sm text-gray-500">{activeDatabases.length} {activeDatabases.length === 1 ? 'database' : 'databases'}</span>
             </div>
             <p className="text-gray-600 mb-6 max-w-3xl">
               Searchable references for your metallographic work.
@@ -105,37 +103,25 @@ export default function DatabasesClient({ materialCount, standardCount }: Databa
               {activeDatabases.map((database, index) => {
                 const count = getCount(database.slug)
                 return (
-                  <AnimatedCard key={database.slug} index={index} animation="fadeInUp" duration={500}>
-                    <Link 
+                  <Link key={database.slug} 
                       href={`/${database.slug}`}
-                      className="card hover:border-gray-300 group h-full flex flex-col"
+                      className="card group h-full"
                     >
-                      <div className="flex items-start justify-between mb-4">
-                        <div className="flex items-center gap-3">
-                          <div className="p-3 rounded-lg bg-primary-50">
-                            <database.icon className="w-6 h-6 text-primary-600" />
-                          </div>
-                          <div>
-                            <h3 className="text-xl font-semibold text-gray-900 group-hover:text-primary-600 transition-colors">
-                              {database.title}
-                            </h3>
-                            {count !== null && (
-                              <p className="text-sm text-gray-500 mt-1">
-                                {count.toLocaleString()} {count === 1 ? 'entry' : 'entries'}
-                              </p>
-                            )}
-                          </div>
+                      <div className="flex gap-4">
+                        <database.icon className="w-5 h-5 mt-1 text-gray-500 flex-shrink-0" aria-hidden="true" />
+                        <div>
+                          <h3 className="text-lg font-semibold mb-1 text-gray-900 group-hover:text-primary-600 transition-colors">
+                            {database.title}
+                          </h3>
+                          <p className="text-gray-600 text-sm leading-relaxed mb-0">{database.description}</p>
+                          {count !== null && (
+                            <p className="text-xs text-gray-500 mt-3 mb-0">
+                              {count.toLocaleString()} {count === 1 ? 'entry' : 'entries'}
+                            </p>
+                          )}
                         </div>
                       </div>
-                      <p className="text-gray-600 text-sm leading-relaxed mb-4 flex-grow">
-                        {database.description}
-                      </p>
-                      <span className="text-primary-600 font-semibold text-sm inline-flex items-center gap-1 group-hover:gap-2 transition-all">
-                        Browse Database
-                        <ChevronRight className="w-4 h-4" />
-                      </span>
                     </Link>
-                  </AnimatedCard>
                 )
               })}
             </div>
@@ -153,8 +139,7 @@ export default function DatabasesClient({ materialCount, standardCount }: Databa
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {comingSoonDatabases.map((database, index) => (
-                <AnimatedCard key={database.slug} index={index} animation="fadeInUp" duration={500}>
-                  <div className="card border-gray-200 opacity-75 h-full flex flex-col">
+                <div key={database.slug} className="card border-gray-200 opacity-75 h-full flex flex-col">
                     <div className="flex items-start justify-between mb-4">
                       <div className="flex items-center gap-3">
                         <div className="p-3 rounded-lg bg-gray-50">
@@ -177,7 +162,6 @@ export default function DatabasesClient({ materialCount, standardCount }: Databa
                       Available Soon
                     </span>
                   </div>
-                </AnimatedCard>
               ))}
             </div>
           </section>
@@ -190,7 +174,7 @@ export default function DatabasesClient({ materialCount, standardCount }: Databa
         )}
 
         {/* CTA Section */}
-        <div className="mt-16 bg-gradient-to-br from-primary-50 to-primary-100 rounded-lg p-8 text-center">
+        <div className="mt-16 bg-gray-50 rounded-lg p-8 text-center">
           <h2 className="text-2xl font-bold mb-4">Need Help Finding Information?</h2>
           <p className="text-gray-700 mb-6">
             Use our search tool or browse our guides and resources for more information.

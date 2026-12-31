@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { Suspense } from 'react'
 import { getAllPosts } from '@/lib/blog'
 import BlogClient from '@/components/BlogClient'
@@ -101,14 +100,14 @@ export default function BlogPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbStructuredData) }}
       />
-      <div className="py-4 sm:py-6 md:py-12">
+      <div className="py-8 md:py-12">
         <div className="container-custom">
           {/* Header Section */}
-          <div className="mb-3 sm:mb-4 md:mb-6">
-            <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-1.5 sm:mb-2 text-gray-900">
+          <div className="mb-6 md:mb-8">
+            <h1 className="text-3xl md:text-4xl font-bold mb-2 text-gray-900">
               Metallography Blog
             </h1>
-            <p className="text-xs sm:text-sm md:text-base text-gray-600 mt-1 sm:mt-2">
+            <p className="text-base md:text-lg text-gray-600 mb-0">
               Expert tips, techniques, case studies, and industry news.
             </p>
           </div>
@@ -118,23 +117,6 @@ export default function BlogPage() {
             <BlogClient initialPosts={blogPosts} />
           </Suspense>
 
-          {/* CTA Section */}
-          <div className="mt-8 sm:mt-12 md:mt-20">
-            <div className="text-center">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4 text-gray-900">Want to Contribute?</h2>
-              <p className="text-base sm:text-lg md:text-xl mb-3 sm:mb-4 text-gray-600 leading-relaxed px-2 sm:px-0">
-                Have a metallography tip, case study, or technique to share? We'd love to feature your expertise.
-              </p>
-              <p className="text-sm sm:text-base mb-6 sm:mb-8 text-gray-500 px-2 sm:px-0">
-                Share your knowledge with the metallography community
-              </p>
-              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center px-4 sm:px-0">
-                <Link href="/contact" className="btn-primary w-full sm:w-auto">
-                  Contact Us
-                </Link>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </>

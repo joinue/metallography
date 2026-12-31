@@ -322,7 +322,7 @@ export default function PolishingTimeCalculator() {
                 Calculate optimal polishing times for each step in your polishing sequence. These times are for polishing with a specific grit size 
                 after the sample has been prepared through previous grinding and polishing steps.
               </p>
-              <div className="bg-blue-50 border-l-4 border-blue-500 p-4 rounded mb-6">
+              <div className="bg-primary-50 border-l-4 border-primary-500 p-4 rounded mb-6">
                 <p className="text-sm text-gray-700">
                   <strong>Important:</strong> These times are for <strong>one polishing step</strong> in a sequence (e.g., polishing with 3 μm diamond 
                   after completing 9 μm and 6 μm steps). The sample should already be polished through coarser grits before using these recommendations.
@@ -460,7 +460,7 @@ export default function PolishingTimeCalculator() {
               </div>
 
               <div className="mt-6 bg-primary-600 text-white rounded-lg p-6 text-center">
-                <h3 className="text-lg font-semibold mb-2">Shop Polishing Consumables</h3>
+                <h3 className="text-lg font-semibold mb-2 text-white">Shop Polishing Consumables</h3>
                 <p className="text-primary-100 text-sm mb-4">
                   Purchase the recommended polishing pads, diamond abrasives, and final polishing suspensions from our online shop.
                 </p>
@@ -468,7 +468,7 @@ export default function PolishingTimeCalculator() {
                   href="https://shop.metallographic.com/collections/polishing"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-white text-primary-600 px-6 py-2.5 rounded-full font-semibold hover:bg-gray-100 transition-all duration-200 inline-block text-sm shadow-lg hover:shadow-xl hover:scale-105"
+                  className="bg-white text-primary-600 px-6 py-2.5 rounded-md font-semibold hover:bg-gray-100 transition-all duration-200 inline-block text-sm hover:scale-105"
                 >
                   Shop Polishing Products →
                 </a>

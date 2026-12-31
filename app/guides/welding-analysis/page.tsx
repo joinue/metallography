@@ -101,7 +101,7 @@ export default function WeldingAnalysisGuide() {
                 <li>Optimizing welding parameters</li>
                 <li>Failure analysis of welded components</li>
               </ul>
-              <div className="bg-blue-50 border-l-4 border-blue-600 p-4 my-6 rounded">
+              <div className="bg-primary-50 border-l-4 border-primary-600 p-4 my-6 rounded">
                 <p className="text-sm text-gray-700 mb-2">
                   <strong>Key Challenge:</strong> Weld samples often contain multiple materials with different 
                   hardnesses and microstructures. This requires careful preparation to avoid relief, maintain 
@@ -669,7 +669,7 @@ export default function WeldingAnalysisGuide() {
                 <li><strong>Document:</strong> Record etchant and etching time for reproducibility</li>
               </ul>
 
-              <div className="bg-blue-50 border-l-4 border-blue-600 p-4 my-6 rounded">
+              <div className="bg-primary-50 border-l-4 border-primary-600 p-4 my-6 rounded">
                 <p className="text-sm text-gray-700 mb-2">
                   <strong>Etching Tip:</strong> If one zone is over-etched while another is under-etched, 
                   try using a gentler etchant or shorter time, then selectively re-etch specific zones if 
@@ -1050,7 +1050,7 @@ export default function WeldingAnalysisGuide() {
                     </p>
                   </div>
                 </div>
-                <div className="mt-4 text-xs text-gray-600 bg-blue-50 p-3 rounded">
+                <div className="mt-4 text-xs text-gray-600 bg-primary-50 p-3 rounded">
                   <p>
                     <strong>Note:</strong> Actual microstructures will vary based on welding method, material composition, process parameters, and heat treatment. Always compare observed microstructures with expected structures for the specific material and welding process. Document all observations with photographs at appropriate magnifications.
                   </p>

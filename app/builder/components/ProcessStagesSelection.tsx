@@ -49,7 +49,7 @@ export default function ProcessStagesSelection({
   const canProceed = selectedStages.length > 0
 
   return (
-    <div className="bg-white rounded-lg shadow-lg p-4 sm:p-6 border border-gray-200">
+    <div className="bg-white rounded-lg p-4 sm:p-6 border border-gray-200">
       <h2 className="text-lg sm:text-xl font-bold mb-4">Process Stages Selection</h2>
       <p className="text-sm text-gray-600 mb-6">
         Select which process stages you need equipment recommendations for. You can select one or more stages.
@@ -129,9 +129,9 @@ export default function ProcessStagesSelection({
             }
           }}
           disabled={!canProceed}
-          className={`px-6 py-3 sm:px-4 sm:py-2 text-sm rounded-full font-semibold transition-all duration-200 flex items-center justify-center gap-2 min-h-[44px] touch-manipulation order-1 sm:order-2 ${
+          className={`px-6 py-3 sm:px-4 sm:py-2 text-sm rounded-md font-semibold transition-all duration-200 flex items-center justify-center gap-2 min-h-[44px] touch-manipulation order-1 sm:order-2 ${
             canProceed
-              ? 'bg-primary-600 text-white hover:bg-primary-700 shadow-md hover:shadow-lg active:scale-95'
+              ? 'bg-primary-600 text-white hover:bg-primary-700'
               : 'bg-gray-300 text-gray-500 cursor-not-allowed'
           }`}
         >

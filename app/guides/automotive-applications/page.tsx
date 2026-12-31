@@ -2,7 +2,6 @@ import { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import GuideSideNav from '@/components/GuideSideNav';
-import AnimateOnScroll from '@/components/AnimateOnScroll';
 import GlossaryTermTooltip from '@/components/GlossaryTermTooltip';
 import MaterialTooltip from '@/components/MaterialTooltip';
 import ProductLink from '@/components/ProductLink';
@@ -76,7 +75,7 @@ export default function AutomotiveApplicationsPage() {
 
           {/* Content */}
           <div className="prose prose-lg max-w-none">
-            <AnimateOnScroll animation="fadeInUp" delay={0}>
+            <div>
               <section id="introduction" className="scroll-mt-24 mb-12">
                 <h2>Introduction to Automotive Metallography</h2>
                 <p>
@@ -92,17 +91,17 @@ export default function AutomotiveApplicationsPage() {
                   critical processes (heat treatment and welding), and industry-specific quality requirements 
                   that ensure components meet automotive standards.
                 </p>
-                <div className="bg-blue-50 border-l-4 border-blue-500 p-4 my-6">
-                  <p className="text-blue-800">
+                <div className="bg-primary-50 border-l-4 border-primary-500 p-4 my-6">
+                  <p className="text-primary-800">
                     <strong>Key Applications:</strong> Quality control in manufacturing, process validation, 
                     failure analysis, material certification, and compliance with automotive industry standards 
                     such as ISO/TS 16949 and ASTM specifications.
                   </p>
                 </div>
               </section>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={100}>
+            <div>
               <section id="steel-aluminum-verification" className="scroll-mt-24 mb-12">
                 <h2>Steel and Aluminum Processing Verification</h2>
                 
@@ -119,7 +118,7 @@ export default function AutomotiveApplicationsPage() {
                   measurement and verify that grain sizes meet specification requirements (typically ASTM 
                   grain size numbers 5-8 for most automotive applications).
                 </p>
-                <AnimateOnScroll animation="fadeInUp" delay={150}>
+                <div>
                   <div className="my-6 rounded-lg overflow-hidden max-w-2xl mx-auto">
                     <Image
                       src="/images/microstructures/Ferrite-Pearlite steel.JPG"
@@ -132,7 +131,7 @@ export default function AutomotiveApplicationsPage() {
                     />
                     <p className="text-sm text-gray-600 mt-2 italic text-center">Carbon steel microstructure showing ferrite and pearlite. Proper grain size control is critical for automotive component performance.</p>
                   </div>
-                </AnimateOnScroll>
+                </div>
                 <ul>
                   <li>Measure grain size at multiple locations to ensure uniformity</li>
                   <li>Document any grain size gradients from surface to interior</li>
@@ -174,7 +173,7 @@ export default function AutomotiveApplicationsPage() {
                   Common automotive alloys include <MaterialTooltip materialName="6061 Aluminum">6061</MaterialTooltip> and <MaterialTooltip materialName="7075 Aluminum">7075</MaterialTooltip>. 
                   Verification focuses on:
                 </p>
-                <AnimateOnScroll animation="fadeInUp" delay={150}>
+                <div>
                   <div className="my-6 rounded-lg overflow-hidden max-w-2xl mx-auto">
                     <Image
                       src="/images/microstructures/Aluminum-silicon, Kellers, 400X.JPG"
@@ -187,7 +186,7 @@ export default function AutomotiveApplicationsPage() {
                     />
                     <p className="text-sm text-gray-600 mt-2 italic text-center">Aluminum-silicon alloy, Keller's reagent, 400X magnification. Proper grain structure is essential for automotive aluminum components.</p>
                   </div>
-                </AnimateOnScroll>
+                </div>
 
                 <h4>Grain Structure Analysis</h4>
                 <p>
@@ -235,9 +234,9 @@ export default function AutomotiveApplicationsPage() {
                   <li>Texture effects from rolling or extrusion</li>
                 </ul>
               </section>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={200}>
+            <div>
               <section id="heat-treatment-validation" className="scroll-mt-24 mb-12">
                 <h2>Heat Treatment Validation for Automotive Components</h2>
                 <p>
@@ -313,7 +312,7 @@ export default function AutomotiveApplicationsPage() {
                   <li>Verify absence of overtempering (excessive carbide coarsening)</li>
                   <li>Check for temper embrittlement in susceptible alloys</li>
                 </ul>
-                <AnimateOnScroll animation="fadeInUp" delay={150}>
+                <div>
                   <div className="my-6 rounded-lg overflow-hidden max-w-xl mx-auto">
                     <Link 
                       href="https://www.metallographic.com/metallographic-equipment/hardness-testing/microhardness-tester.html"
@@ -333,7 +332,7 @@ export default function AutomotiveApplicationsPage() {
                     </Link>
                     <p className="text-sm text-gray-600 mt-2 italic text-center">Microhardness tester for case depth measurement. Essential equipment for validating heat treatment in automotive components.</p>
                   </div>
-                </AnimateOnScroll>
+                </div>
                 <ProductLink 
                   productName="Microhardness Testers"
                   href="https://www.metallographic.com/metallographic-equipment/hardness-testing"
@@ -364,9 +363,9 @@ export default function AutomotiveApplicationsPage() {
                   <li><strong>Distortion:</strong> Assess through dimensional measurements and microstructure uniformity</li>
                 </ul>
               </section>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={300}>
+            <div>
               <section id="weld-quality-assessment" className="scroll-mt-24 mb-12">
                 <h2>Weld Quality Assessment in Automotive Manufacturing</h2>
                 <p>
@@ -462,9 +461,9 @@ export default function AutomotiveApplicationsPage() {
                   certification and traceability.
                 </p>
               </section>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={400}>
+            <div>
               <section id="industry-requirements" className="scroll-mt-24 mb-12">
                 <h2>Industry-Specific Quality Requirements</h2>
                 <p>
@@ -561,9 +560,9 @@ export default function AutomotiveApplicationsPage() {
                   clear communication throughout the process.
                 </p>
               </section>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={500}>
+            <div>
               <section id="sample-preparation" className="scroll-mt-24 mb-12">
                 <h2>Sample Preparation Considerations</h2>
                 <p>
@@ -581,7 +580,7 @@ export default function AutomotiveApplicationsPage() {
                   <li>For welds, section perpendicular to weld direction</li>
                   <li>Document sectioning location and orientation</li>
                 </ul>
-                <AnimateOnScroll animation="fadeInUp" delay={150}>
+                <div>
                   <div className="my-6 rounded-lg overflow-hidden max-w-xl mx-auto">
                     <Link 
                       href="https://shop.metallographic.com/collections/abrasive-blades"
@@ -601,7 +600,7 @@ export default function AutomotiveApplicationsPage() {
                     </Link>
                     <p className="text-sm text-gray-600 mt-2 italic text-center">Medium resin-bonded Al₂O₃ abrasive blades for sectioning general automotive steels; step up to a hard-bond Al₂O₃ blade for hardened or case-hardened components (HRC &gt; 45). Proper blade selection minimizes damage and preserves microstructure.</p>
                   </div>
-                </AnimateOnScroll>
+                </div>
 
                 <h3>Mounting</h3>
                 <p>
@@ -613,7 +612,7 @@ export default function AutomotiveApplicationsPage() {
                   <li>Ensure mounting preserves edges for case depth or coating analysis</li>
                   <li>Use appropriate mounting materials (conductive for SEM work, glass-filled epoxy for the best edge retention, transparent when sample orientation must stay visible)</li>
                 </ul>
-                <AnimateOnScroll animation="fadeInUp" delay={150}>
+                <div>
                   <div className="my-6 rounded-lg overflow-hidden max-w-xl mx-auto">
                     <Link 
                       href="https://shop.metallographic.com/collections/mounting"
@@ -633,7 +632,7 @@ export default function AutomotiveApplicationsPage() {
                     </Link>
                     <p className="text-sm text-gray-600 mt-2 italic text-center">Phenolic mounting resin is an economical general-purpose choice for automotive samples. For critical case-depth and near-edge work, glass-filled epoxy compression mounts give the best edge retention.</p>
                   </div>
-                </AnimateOnScroll>
+                </div>
                 <ProductLink 
                   productName="Mounting Resins"
                   href="https://shop.metallographic.com/collections/mounting"
@@ -651,7 +650,7 @@ export default function AutomotiveApplicationsPage() {
                   <li>For case-hardened samples, ensure flat surfaces for accurate depth measurement</li>
                   <li>Maintain consistent preparation across all samples in a batch</li>
                 </ul>
-                <AnimateOnScroll animation="fadeInUp" delay={150}>
+                <div>
                   <div className="my-6 rounded-lg overflow-hidden max-w-xl mx-auto">
                     <Link 
                       href="https://shop.metallographic.com/collections/grinding-lapping"
@@ -671,8 +670,8 @@ export default function AutomotiveApplicationsPage() {
                     </Link>
                     <p className="text-sm text-gray-600 mt-2 italic text-center">Silicon carbide grinding papers for progressive grinding. Essential for removing sectioning damage in automotive samples.</p>
                   </div>
-                </AnimateOnScroll>
-                <AnimateOnScroll animation="fadeInUp" delay={200}>
+                </div>
+                <div>
                   <div className="my-6 rounded-lg overflow-hidden max-w-xl mx-auto">
                     <Link
                       href="https://shop.metallographic.com/collections/polishing"
@@ -692,7 +691,7 @@ export default function AutomotiveApplicationsPage() {
                     </Link>
                     <p className="text-sm text-gray-600 mt-2 italic text-center">Diamond polishing compounds for fine polishing. Essential for achieving scratch-free surfaces in automotive metallography.</p>
                   </div>
-                </AnimateOnScroll>
+                </div>
 
                 <h3>Etching</h3>
                 <p>
@@ -711,9 +710,9 @@ export default function AutomotiveApplicationsPage() {
                   description="Chemical etchants for revealing microstructures in automotive materials"
                 />
               </section>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={600}>
+            <div>
               <section id="standards-references" className="scroll-mt-24 mb-12">
                 <h2>Standards and References</h2>
                 
@@ -749,9 +748,9 @@ export default function AutomotiveApplicationsPage() {
                   <li>Industry best practices and technical papers</li>
                 </ul>
               </section>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={700}>
+            <div>
               <section id="conclusion" className="scroll-mt-24 mb-12">
                 <h2>Conclusion</h2>
                 <p>
@@ -775,7 +774,7 @@ export default function AutomotiveApplicationsPage() {
                   </p>
                 </div>
               </section>
-            </AnimateOnScroll>
+            </div>
           </div>
         </div>
       </div>

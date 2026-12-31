@@ -670,7 +670,7 @@ export default function MicrostructuralAnalysisGuide() {
                 </div>
               </div>
 
-              <div className="bg-blue-50 border-l-4 border-blue-600 p-4 my-6 rounded">
+              <div className="bg-primary-50 border-l-4 border-primary-600 p-4 my-6 rounded">
                 <p className="text-sm text-gray-700 mb-2">
                   <strong>Learning to Interpret Microstructures:</strong> Start by identifying the phases present, 
                   then consider grain size and distribution, and finally relate these to processing history and 

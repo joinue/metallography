@@ -3,8 +3,7 @@
 import Link from 'next/link'
 import { useState, useEffect, Suspense } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
-import { Search, Calculator, FlaskConical, Workflow, Layers, Clock, Ruler, Hourglass, Square, ClipboardList, Box, Gauge, BookOpen, NotebookPen } from 'lucide-react'
-import AnimatedCard from '@/components/AnimatedCard'
+import { Search, Calculator, Workflow, Layers, Clock, Ruler, Hourglass, Square, ClipboardList, Box, Gauge, BookOpen, NotebookPen } from 'lucide-react'
 
 // Tool categories in order
 const categoryOrder = ['Calculators', 'Reference', 'Workflow']
@@ -91,6 +90,25 @@ const tools = [
     href: '/materials-prep',
   },
 ]
+
+function ToolCard({ tool }: { tool: (typeof tools)[number] }) {
+  const Icon = tool.icon
+  return (
+    <Link
+      href={tool.href || `/tools/${tool.slug}`}
+      {...(tool.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      className="card group p-4 sm:p-5 flex gap-4"
+    >
+      <Icon className="w-5 h-5 mt-1 text-gray-500 flex-shrink-0" aria-hidden="true" />
+      <div>
+        <h3 className="text-lg font-semibold mt-0 mb-1 text-gray-900 group-hover:text-primary-600 transition-colors">
+          {tool.title}
+        </h3>
+        <p className="text-gray-600 text-sm leading-relaxed mb-0">{tool.description}</p>
+      </div>
+    </Link>
+  )
+}
 
 function ToolsPageContent() {
   const categories = ['All', ...categoryOrder]
@@ -183,10 +201,10 @@ function ToolsPageContent() {
               <button
                 key={category}
                 onClick={() => handleCategoryChange(category)}
-                className={`px-4 sm:px-5 py-2 sm:py-2.5 rounded-full font-semibold text-xs sm:text-sm transition-colors duration-200 whitespace-nowrap flex-shrink-0 ${
+                className={`px-3 sm:px-4 py-2 rounded-md font-medium text-sm transition-colors duration-200 whitespace-nowrap flex-shrink-0 ${
                   selectedCategory === category
-                    ? 'bg-primary-600 text-white'
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                    ? 'bg-gray-900 text-white'
+                    : 'text-gray-700 hover:bg-gray-100'
                 }`}
               >
                 {category}
@@ -205,12 +223,9 @@ function ToolsPageContent() {
               
               return (
                 <section key={category} className="scroll-mt-24">
-                  <div className="flex items-center gap-2 sm:gap-3 mb-2 sm:mb-3 md:mb-4">
-                    {category === 'Calculators' && <Calculator className="w-5 h-5 sm:w-6 sm:h-6 text-primary-600" />}
-                    {category === 'Reference' && <FlaskConical className="w-5 h-5 sm:w-6 sm:h-6 text-primary-600" />}
-                    {category === 'Workflow' && <Workflow className="w-5 h-5 sm:w-6 sm:h-6 text-primary-600" />}
-                    <h2 className="text-xl sm:text-2xl font-bold text-gray-900">{category}</h2>
-                    <span className="text-xs sm:text-sm text-gray-500">({categoryTools.length} {categoryTools.length === 1 ? 'tool' : 'tools'})</span>
+                  <div className="flex items-baseline gap-3 mt-10 mb-1">
+                    <h2 className="text-xl sm:text-2xl font-bold text-gray-900 m-0">{category}</h2>
+                    <span className="text-xs sm:text-sm text-gray-500">{categoryTools.length} {categoryTools.length === 1 ? 'tool' : 'tools'}</span>
                   </div>
                   {category === 'Calculators' && (
                     <p className="text-xs sm:text-sm text-gray-600 mb-3 sm:mb-4 md:mb-5 max-w-3xl">
@@ -228,43 +243,9 @@ function ToolsPageContent() {
                     </p>
                   )}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-                    {categoryTools.map((tool, index) => {
-                      const IconComponent = tool.icon
-                      return (
-                        <AnimatedCard key={tool.slug} index={index} animation="fadeInUp" duration={500}>
-                          <div className="card hover:border-gray-300 group text-center p-4 sm:p-6">
-                            <div className="flex justify-center mb-3 sm:mb-4">
-                              <div className="w-14 h-14 sm:w-16 sm:h-16 bg-primary-100 rounded-full flex items-center justify-center">
-                                <IconComponent className="w-7 h-7 sm:w-8 sm:h-8 text-primary-600" />
-                              </div>
-                            </div>
-                            <h3 className="text-lg sm:text-xl font-semibold mb-2 sm:mb-3 text-gray-900 group-hover:text-primary-600 transition-colors">
-                              {tool.title}
-                            </h3>
-                            <p className="text-gray-600 text-sm leading-relaxed mb-3 sm:mb-4">
-                              {tool.description}
-                            </p>
-                            {tool.external ? (
-                              <Link 
-                                href={tool.href || '#'}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="btn-primary inline-block w-full sm:w-auto"
-                              >
-                                Use Tool →
-                              </Link>
-                            ) : (
-                              <Link
-                                href={tool.href || `/tools/${tool.slug}`}
-                                className="btn-primary inline-block w-full sm:w-auto"
-                              >
-                                Use Tool →
-                              </Link>
-                            )}
-                          </div>
-                        </AnimatedCard>
-                      )
-                    })}
+                    {categoryTools.map(tool => (
+                      <ToolCard key={tool.slug} tool={tool} />
+                    ))}
                   </div>
                 </section>
               )
@@ -273,43 +254,9 @@ function ToolsPageContent() {
         ) : (
           // Show filtered tools in grid when a specific category is selected
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mb-4 sm:mb-8 md:mb-12">
-            {filteredTools.map((tool, index) => {
-              const IconComponent = tool.icon
-              return (
-                <AnimatedCard key={tool.slug} index={index} animation="fadeInUp" duration={500}>
-                  <div className="card hover:border-gray-300 group text-center p-4 sm:p-6">
-                    <div className="flex justify-center mb-3 sm:mb-4">
-                      <div className="w-14 h-14 sm:w-16 sm:h-16 bg-primary-100 rounded-full flex items-center justify-center">
-                        <IconComponent className="w-7 h-7 sm:w-8 sm:h-8 text-primary-600" />
-                      </div>
-                    </div>
-                    <h3 className="text-lg sm:text-xl font-semibold mb-2 sm:mb-3 text-gray-900 group-hover:text-primary-600 transition-colors">
-                      {tool.title}
-                    </h3>
-                    <p className="text-gray-600 text-sm leading-relaxed mb-3 sm:mb-4">
-                      {tool.description}
-                    </p>
-                    {tool.external ? (
-                      <Link 
-                        href={tool.href || '#'}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn-primary inline-block w-full sm:w-auto"
-                      >
-                        Use Tool →
-                      </Link>
-                    ) : (
-                      <Link
-                        href={tool.href || `/tools/${tool.slug}`}
-                        className="btn-primary inline-block w-full sm:w-auto"
-                      >
-                        Use Tool →
-                      </Link>
-                    )}
-                  </div>
-                </AnimatedCard>
-              )
-            })}
+            {filteredTools.map(tool => (
+              <ToolCard key={tool.slug} tool={tool} />
+            ))}
           </div>
         )}
 
@@ -320,31 +267,26 @@ function ToolsPageContent() {
         )}
 
         {/* Featured Tool */}
-        <div className="mt-8 sm:mt-12 md:mt-16 bg-primary-600 text-white rounded-lg p-6 sm:p-8">
-          <div className="flex flex-col md:flex-row items-center gap-4 sm:gap-6">
-            <div className="w-16 h-16 sm:w-20 sm:h-20 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0">
-              <ClipboardList className="w-8 h-8 sm:w-10 sm:h-10 text-white" />
-            </div>
-            <div className="flex-1 text-center md:text-left">
-              <h2 className="text-xl sm:text-2xl font-bold mb-2 sm:mb-3 text-white">Procedure Guides</h2>
-              <p className="text-sm sm:text-base text-primary-100 mb-3 sm:mb-4">
+        <div className="mt-8 sm:mt-12 md:mt-16 border-t border-gray-200 pt-8">
+          <div className="max-w-2xl">
+              <h2 className="text-xl sm:text-2xl font-bold mt-0 mb-2 text-gray-900">Procedure Guides</h2>
+              <p className="text-sm sm:text-base text-gray-600 mb-4">
                 Browse our comprehensive collection of material-specific procedure guides. Get 
                 personalized recommendations for your preparation methods, track procedures, 
                 and optimize your workflow.
               </p>
               <Link 
                 href="/guides?category=Material-Specific"
-                className="bg-white text-primary-600 px-5 sm:px-6 py-2 sm:py-2.5 rounded-full font-semibold hover:bg-gray-100 transition-all duration-200 inline-block text-xs sm:text-sm shadow-lg hover:shadow-xl hover:scale-105 w-full sm:w-auto"
+                className="btn-primary"
               >
-                Browse Procedure Guides →
+                Browse Procedure Guides
               </Link>
-            </div>
           </div>
         </div>
 
         {/* CTA Section */}
         <div className="mt-8 sm:mt-12 bg-gray-50 rounded-lg p-6 sm:p-8 text-center">
-          <h2 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">Looking for More Resources?</h2>
+          <h2 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4 mt-0">Looking for More Resources?</h2>
           <p className="text-sm sm:text-base text-gray-700 mb-4 sm:mb-6 px-2 sm:px-0">
             Check out our comprehensive guides and downloadable resources.
           </p>

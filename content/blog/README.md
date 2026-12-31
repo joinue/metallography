@@ -23,7 +23,7 @@ tags:
 image: "/images/blog/cutoff-blade.jpg"   # optional — omit if no image
 author: "Metallography.org Team"
 date: "2026-06-12"
-featured: false                          # optional — true pins it to the Featured row
+featured: false                          # optional — true can place it at the top of the blog
 draft: false                             # optional — true hides it from production
 ---
 ```
@@ -37,7 +37,7 @@ draft: false                             # optional — true hides it from produ
 | `image` | no | Path under `/public`, e.g. `/images/blog/my-image.jpg`. Omit the field entirely if there's no image — the site falls back gracefully. |
 | `author` | yes | Usually `Metallography.org Team`. A personal byline is fine for guest posts. |
 | `date` | yes | `YYYY-MM-DD`. Controls sort order (newest first) and the date shown on the post. |
-| `featured` | no | `true` highlights the post. Defaults to false. |
+| `featured` | no | `true` makes the post eligible for the top of the blog page (newest four; the newest one with an image leads). Defaults to false. |
 | `draft` | no | `true` keeps the post out of the production site. Drafts still render on local dev servers so you can preview them. Defaults to false. |
 
 Below the frontmatter, write standard markdown: `##`/`###` headings, short paragraphs,

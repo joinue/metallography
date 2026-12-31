@@ -2,7 +2,6 @@
 
 import Script from 'next/script'
 import { FileText, Package, Wrench } from 'lucide-react'
-import AnimateOnScroll from '@/components/AnimateOnScroll'
 
 export default function QuotePage() {
   return (
@@ -14,17 +13,17 @@ export default function QuotePage() {
       <div className="py-12">
         <div className="container-custom">
           {/* Header Section */}
-          <AnimateOnScroll animation="fadeInUp" duration={700} className="text-center mb-8">
+          <div className="text-center mb-8">
             <h1 className="text-4xl md:text-5xl font-bold mb-4 text-gray-900">Request a Quote</h1>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
               Get personalized pricing for metallographic equipment and consumables tailored to your laboratory's specific needs.
             </p>
-          </AnimateOnScroll>
+          </div>
 
           {/* Main Content: Form and Info Side by Side */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
             {/* Quote Form - More Prominent */}
-            <AnimateOnScroll animation="fadeInUp" delay={100} duration={600} className="lg:col-span-2">
+            <div className="lg:col-span-2">
               <div className="card sticky top-24">
                 <h2 className="text-2xl font-bold mb-4 text-gray-900">Request Your Quote</h2>
                 <p className="text-gray-600 mb-6 text-sm">
@@ -34,12 +33,12 @@ export default function QuotePage() {
                 {/* HubSpot Form */}
                 <div className="hs-form-frame" data-region="na1" data-form-id="5c2cc19c-3560-433a-9b41-67818a1379ca" data-portal-id="21334047"></div>
               </div>
-            </AnimateOnScroll>
+            </div>
 
             {/* Information Section - Sidebar */}
-            <AnimateOnScroll animation="fadeInUp" delay={200} duration={600} className="lg:col-span-1">
+            <div className="lg:col-span-1">
               <div className="space-y-6">
-                <div className="bg-gradient-to-br from-primary-50 to-primary-100 rounded-lg p-6 border border-primary-200">
+                <div className="bg-gray-50 rounded-lg p-6 border border-gray-200">
                   <h2 className="text-xl font-bold mb-4 text-gray-900">What's Included</h2>
                   <div className="space-y-4">
                     <div className="flex items-start gap-3">
@@ -95,7 +94,7 @@ export default function QuotePage() {
                   </p>
                 </div>
               </div>
-            </AnimateOnScroll>
+            </div>
           </div>
         </div>
       </div>

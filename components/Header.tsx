@@ -32,9 +32,9 @@ export default function Header({ blogSearchItems = [] }: HeaderProps) {
   }, [])
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-transparent">
-      <nav className="container-custom max-w-[1536px] py-4">
-        <div className="flex items-center h-16 px-6 rounded-full bg-white/85 backdrop-blur-sm border border-gray-200/80 shadow-lg shadow-gray-900/5">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-gray-200">
+      <nav className="container-custom">
+        <div className="flex items-center h-16">
           {/* Logo */}
           <div className="flex items-center">
             <Link href="/" className="flex items-center space-x-3">
@@ -44,12 +44,12 @@ export default function Header({ blogSearchItems = [] }: HeaderProps) {
                   alt="Metallography.org" 
                   width={50} 
                   height={50}
-                  className="h-10 w-auto"
+                  className="h-9 w-auto"
                   priority
                   fetchPriority="high"
                 />
               </div>
-              <span className="hidden xl:block text-2xl font-bold tracking-tight text-gray-900">
+              <span className="block lg:hidden xl:block text-xl font-bold tracking-tight text-gray-900">
                 Metallography.org
               </span>
             </Link>
@@ -73,36 +73,33 @@ export default function Header({ blogSearchItems = [] }: HeaderProps) {
                   <>
                     {/* Invisible bridge to prevent gap */}
                     <div className="absolute top-full left-0 w-full h-2"></div>
-                    <div className="absolute top-full left-0 mt-2 w-72 bg-white rounded-2xl shadow-xl border border-gray-200 py-3 z-50">
-                      <Link href="/guides" className="block px-5 py-2.5 text-sm font-semibold text-primary-600 hover:bg-primary-50/50 rounded-lg transition-all duration-200 mx-2">
+                    <div className="absolute top-full left-0 mt-2 w-72 bg-white rounded-md shadow-lg border border-gray-200 py-2 z-50">
+                      <Link href="/guides" className="block px-5 py-2.5 text-sm font-semibold text-primary-600 hover:bg-gray-50 rounded transition-colors mx-2">
                         All Guides
                       </Link>
                       <div className="border-t border-gray-200 my-2 mx-2"></div>
                       <div className="px-2">
                         <p className="px-3 py-1.5 text-xs font-semibold text-gray-500 uppercase tracking-wider">Categories</p>
-                        <Link href="/guides?category=Basics" className="block px-5 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-primary-50/50 rounded-lg transition-all duration-200">
+                        <Link href="/guides?category=Basics" className="block px-5 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50 rounded transition-colors">
                           Basics
                         </Link>
-                        <Link href="/guides?category=Process" className="block px-5 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-primary-50/50 rounded-lg transition-all duration-200">
+                        <Link href="/guides?category=Process" className="block px-5 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50 rounded transition-colors">
                           Process
                         </Link>
-                        <Link href="/guides?category=Material-Specific" className="block px-5 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-primary-50/50 rounded-lg transition-all duration-200">
+                        <Link href="/guides?category=Material-Specific" className="block px-5 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50 rounded transition-colors">
                           Material-Specific
                         </Link>
-                        <Link href="/guides?category=Application-Specific" className="block px-5 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-primary-50/50 rounded-lg transition-all duration-200">
+                        <Link href="/guides?category=Application-Specific" className="block px-5 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50 rounded transition-colors">
                           Application-Specific
                         </Link>
-                        <Link href="/guides?category=Troubleshooting" className="block px-5 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-primary-50/50 rounded-lg transition-all duration-200">
+                        <Link href="/guides?category=Troubleshooting" className="block px-5 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50 rounded transition-colors">
                           Troubleshooting
                         </Link>
                       </div>
                     </div>
                   </>
                 )}
-              </div>
-              
-              <span className="text-gray-300 mx-1">|</span>
-              
+              </div>              
               <div 
                 className="relative"
                 onMouseEnter={() => setActiveDropdown('resources')}
@@ -119,52 +116,49 @@ export default function Header({ blogSearchItems = [] }: HeaderProps) {
                   <>
                     {/* Invisible bridge to prevent gap */}
                     <div className="absolute top-full left-0 w-full h-2"></div>
-                    <div className="absolute top-full left-0 mt-2 w-80 bg-white rounded-2xl shadow-xl border border-gray-200 py-3 z-50">
-                      <Link href="/resources" className="block px-5 py-2.5 text-sm font-semibold text-primary-600 hover:bg-primary-50/50 rounded-lg transition-all duration-200 mx-2">
+                    <div className="absolute top-full left-0 mt-2 w-80 bg-white rounded-md shadow-lg border border-gray-200 py-2 z-50">
+                      <Link href="/resources" className="block px-5 py-2.5 text-sm font-semibold text-primary-600 hover:bg-gray-50 rounded transition-colors mx-2">
                         All Resources
                       </Link>
                       <div className="border-t border-gray-200 my-2 mx-2"></div>
                       <div className="px-2">
                         <p className="px-3 py-1.5 text-xs font-semibold text-gray-500 uppercase tracking-wider">Categories</p>
-                        <Link href="/resources?category=Checklists%20%26%20Quick%20References" className="block px-5 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-primary-50/50 rounded-lg transition-all duration-200">
+                        <Link href="/resources?category=Checklists%20%26%20Quick%20References" className="block px-5 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50 rounded transition-colors">
                           Checklists & Quick References
                         </Link>
-                        <Link href="/resources?category=Reference Charts" className="block px-5 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-primary-50/50 rounded-lg transition-all duration-200">
+                        <Link href="/resources?category=Reference Charts" className="block px-5 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50 rounded transition-colors">
                           Reference Charts
                         </Link>
-                        <Link href="/resources?category=Preparation Guides" className="block px-5 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-primary-50/50 rounded-lg transition-all duration-200">
+                        <Link href="/resources?category=Preparation Guides" className="block px-5 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50 rounded transition-colors">
                           Preparation Guides
                         </Link>
-                        <Link href="/resources?category=Video Resources" className="block px-5 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-primary-50/50 rounded-lg transition-all duration-200">
+                        <Link href="/resources?category=Video Resources" className="block px-5 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50 rounded transition-colors">
                           Video Resources
                         </Link>
-                        <Link href="/resources?category=Troubleshooting" className="block px-5 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-primary-50/50 rounded-lg transition-all duration-200">
+                        <Link href="/resources?category=Troubleshooting" className="block px-5 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50 rounded transition-colors">
                           Troubleshooting
                         </Link>
                       </div>
                       <div className="border-t border-gray-200 my-2 mx-2"></div>
                       <div className="px-2">
                         <p className="px-3 py-1.5 text-xs font-semibold text-gray-500 uppercase tracking-wider">Popular</p>
-                        <Link href="/glossary" className="block px-5 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-primary-50/50 rounded-lg transition-all duration-200">
+                        <Link href="/glossary" className="block px-5 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50 rounded transition-colors">
                           Glossary
                         </Link>
-                        <Link href="/resources/checklist" className="block px-5 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-primary-50/50 rounded-lg transition-all duration-200">
+                        <Link href="/resources/checklist" className="block px-5 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50 rounded transition-colors">
                           Sample Prep Checklist
                         </Link>
-                        <Link href="/resources/grit-size-chart" className="block px-5 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-primary-50/50 rounded-lg transition-all duration-200">
+                        <Link href="/resources/grit-size-chart" className="block px-5 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50 rounded transition-colors">
                           Grit Size Chart
                         </Link>
-                        <Link href="/resources/common-etchants-guide" className="block px-5 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-primary-50/50 rounded-lg transition-all duration-200">
+                        <Link href="/resources/common-etchants-guide" className="block px-5 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50 rounded transition-colors">
                           Common Etchants
                         </Link>
                       </div>
                     </div>
                   </>
                 )}
-              </div>
-              
-              <span className="text-gray-300 mx-1">|</span>
-              
+              </div>              
               <div 
                 className="relative"
                 onMouseEnter={() => setActiveDropdown('tools')}
@@ -181,43 +175,40 @@ export default function Header({ blogSearchItems = [] }: HeaderProps) {
                   <>
                     {/* Invisible bridge to prevent gap */}
                     <div className="absolute top-full left-0 w-full h-2"></div>
-                    <div className="absolute top-full left-0 mt-2 w-72 bg-white rounded-2xl shadow-xl border border-gray-200 py-3 z-50">
-                      <Link href="/tools" className="block px-5 py-2.5 text-sm font-semibold text-primary-600 hover:bg-primary-50/50 rounded-lg transition-all duration-200 mx-2">
+                    <div className="absolute top-full left-0 mt-2 w-72 bg-white rounded-md shadow-lg border border-gray-200 py-2 z-50">
+                      <Link href="/tools" className="block px-5 py-2.5 text-sm font-semibold text-primary-600 hover:bg-gray-50 rounded transition-colors mx-2">
                         All Tools
                       </Link>
                       <div className="border-t border-gray-200 my-2 mx-2"></div>
                       <div className="px-2">
                         <p className="px-3 py-1.5 text-xs font-semibold text-gray-500 uppercase tracking-wider">Categories</p>
-                        <Link href="/tools?category=Calculators" className="block px-5 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-primary-50/50 rounded-lg transition-all duration-200">
+                        <Link href="/tools?category=Calculators" className="block px-5 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50 rounded transition-colors">
                           Calculators
                         </Link>
-                        <Link href="/tools?category=Reference" className="block px-5 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-primary-50/50 rounded-lg transition-all duration-200">
+                        <Link href="/tools?category=Reference" className="block px-5 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50 rounded transition-colors">
                           Reference
                         </Link>
-                        <Link href="/tools?category=Workflow" className="block px-5 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-primary-50/50 rounded-lg transition-all duration-200">
+                        <Link href="/tools?category=Workflow" className="block px-5 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50 rounded transition-colors">
                           Workflow
                         </Link>
                       </div>
                       <div className="border-t border-gray-200 my-2 mx-2"></div>
                       <div className="px-2">
                         <p className="px-3 py-1.5 text-xs font-semibold text-gray-500 uppercase tracking-wider">Popular</p>
-                        <Link href="/tools/grit-size-converter" className="block px-5 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-primary-50/50 rounded-lg transition-all duration-200">
+                        <Link href="/tools/grit-size-converter" className="block px-5 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50 rounded transition-colors">
                           Grit Size Converter
                         </Link>
-                        <Link href="/tools/polishing-time-calculator" className="block px-5 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-primary-50/50 rounded-lg transition-all duration-200">
+                        <Link href="/tools/polishing-time-calculator" className="block px-5 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50 rounded transition-colors">
                           Polishing Time Calculator
                         </Link>
-                        <Link href="/guides?category=Material-Specific" className="block px-5 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-primary-50/50 rounded-lg transition-all duration-200">
+                        <Link href="/guides?category=Material-Specific" className="block px-5 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50 rounded transition-colors">
                           Procedure Guides →
                         </Link>
                       </div>
                     </div>
                   </>
                 )}
-              </div>
-              
-              <span className="text-gray-300 mx-1">|</span>
-              
+              </div>              
               <div
                 className="relative"
                 onMouseEnter={() => setActiveDropdown('data-library')}
@@ -234,30 +225,27 @@ export default function Header({ blogSearchItems = [] }: HeaderProps) {
                   <>
                     {/* Invisible bridge to prevent gap */}
                     <div className="absolute top-full left-0 w-full h-2"></div>
-                    <div className="absolute top-full left-0 mt-2 w-72 bg-white rounded-2xl shadow-xl border border-gray-200 py-3 z-50">
-                      <Link href="/databases" className="block px-5 py-2.5 text-sm font-semibold text-primary-600 hover:bg-primary-50/50 rounded-lg transition-all duration-200 mx-2">
+                    <div className="absolute top-full left-0 mt-2 w-72 bg-white rounded-md shadow-lg border border-gray-200 py-2 z-50">
+                      <Link href="/databases" className="block px-5 py-2.5 text-sm font-semibold text-primary-600 hover:bg-gray-50 rounded transition-colors mx-2">
                         All Databases
                       </Link>
                       <div className="border-t border-gray-200 my-2 mx-2"></div>
                       <div className="px-2">
                         <p className="px-3 py-1.5 text-xs font-semibold text-gray-500 uppercase tracking-wider">Libraries</p>
-                        <Link href="/materials" className="block px-5 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-primary-50/50 rounded-lg transition-all duration-200">
+                        <Link href="/materials" className="block px-5 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50 rounded transition-colors">
                           Materials Database
                         </Link>
-                        <Link href="/etchants" className="block px-5 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-primary-50/50 rounded-lg transition-all duration-200">
+                        <Link href="/etchants" className="block px-5 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50 rounded transition-colors">
                           Etchants
                         </Link>
-                        <Link href="/standards" className="block px-5 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-primary-50/50 rounded-lg transition-all duration-200">
+                        <Link href="/standards" className="block px-5 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50 rounded transition-colors">
                           Standards Database
                         </Link>
                       </div>
                     </div>
                   </>
                 )}
-              </div>
-              
-              <span className="text-gray-300 mx-1">|</span>
-              
+              </div>              
               <Link 
                 href="/blog" 
                 className="px-4 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 transition-colors duration-200"
@@ -270,30 +258,27 @@ export default function Header({ blogSearchItems = [] }: HeaderProps) {
           <div className="hidden lg:flex items-center space-x-3">
             <button
               onClick={() => setSearchOpen(true)}
-              className="p-2.5 text-gray-700 hover:text-primary-600 hover:bg-gray-50 rounded-full transition-all duration-200 relative group"
+              className="p-2.5 text-gray-700 hover:text-primary-600 hover:bg-gray-50 rounded-md transition-colors"
               aria-label="Search"
               title="Search (Ctrl+K or Cmd+K)"
             >
               <Search className="w-5 h-5" />
-              <span className="absolute -bottom-1 -right-1 w-2 h-2 bg-primary-600 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></span>
             </button>
-              <>
                 <Link 
                   href="https://shop.metallographic.com" 
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-5 py-2 bg-white text-gray-900 rounded-full font-semibold hover:bg-gray-50 transition-all duration-200 border border-gray-200 text-sm shadow-sm hover:shadow-md"
+                  className="px-4 py-2 bg-white text-gray-900 rounded-md font-medium hover:bg-gray-50 transition-colors border border-gray-200 text-sm"
                 >
                   Stock Your Lab
                 </Link>
                 <Link 
                   href="/builder" 
-                  className="px-5 py-2 bg-gray-900 text-white hover:text-white rounded-full font-semibold hover:bg-gray-800 transition-all duration-200 flex items-center space-x-2 text-sm shadow-md hover:shadow-lg"
+                  className="px-4 py-2 bg-gray-900 text-white hover:text-white rounded-md font-medium hover:bg-gray-800 transition-colors flex items-center space-x-2 text-sm"
                 >
                   <span>Build Your Lab</span>
                   <ChevronRight className="w-4 h-4" />
                 </Link>
-              </>
           </div>
 
           {/* Mobile menu button */}
@@ -313,7 +298,7 @@ export default function Header({ blogSearchItems = [] }: HeaderProps) {
 
         {/* Mobile Navigation */}
         {mobileMenuOpen && (
-          <div className="lg:hidden py-4 px-6 rounded-2xl mt-3 shadow-xl backdrop-blur-xl transition-all duration-300 bg-white border border-gray-200 max-h-[calc(100vh-120px)] overflow-y-auto">
+          <div className="lg:hidden py-4 -mx-4 sm:-mx-6 px-4 sm:px-6 bg-white border-t border-gray-200 max-h-[calc(100vh-4rem)] overflow-y-auto">
             {/* Guides Section */}
             <div className="mb-2">
               <div className="flex items-center justify-between py-2.5 border-b border-gray-200">
@@ -456,30 +441,28 @@ export default function Header({ blogSearchItems = [] }: HeaderProps) {
                   setMobileMenuOpen(false)
                   setSearchOpen(true)
                 }}
-                className="px-5 py-2 bg-gray-100 text-gray-900 rounded-full font-semibold hover:bg-gray-200 transition-all duration-200 border border-gray-200 text-center text-sm shadow-sm hover:shadow-md flex items-center justify-center gap-2"
+                className="px-4 py-2 bg-gray-100 text-gray-900 rounded-md font-medium hover:bg-gray-200 transition-colors border border-gray-200 text-center text-sm flex items-center justify-center gap-2"
               >
                 <Search className="w-4 h-4" />
                 Search
               </button>
-                <>
                   <Link 
                     href="https://shop.metallographic.com" 
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-5 py-2 bg-white text-gray-900 rounded-full font-semibold hover:bg-gray-50 transition-all duration-200 border border-gray-200 text-center text-sm shadow-sm hover:shadow-md"
+                    className="px-4 py-2 bg-white text-gray-900 rounded-md font-medium hover:bg-gray-50 transition-colors border border-gray-200 text-center text-sm"
                     onClick={() => setMobileMenuOpen(false)}
                   >
                     Stock Your Lab
                   </Link>
                   <Link 
                     href="/builder" 
-                    className="px-5 py-2 bg-gray-900 text-white hover:text-white rounded-full font-semibold hover:bg-gray-800 transition-all duration-200 flex items-center justify-center space-x-2 text-sm shadow-md hover:shadow-lg"
+                    className="px-4 py-2 bg-gray-900 text-white hover:text-white rounded-md font-medium hover:bg-gray-800 transition-colors flex items-center justify-center space-x-2 text-sm"
                     onClick={() => setMobileMenuOpen(false)}
                   >
                     <span>Build Your Lab</span>
                     <ChevronRight className="w-4 h-4" />
                   </Link>
-                </>
             </div>
           </div>
         )}

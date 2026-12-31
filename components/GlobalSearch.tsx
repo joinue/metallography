@@ -640,7 +640,7 @@ export default function GlobalSearch({ isOpen, onClose, blogPosts = [] }: Global
   const getTypeColor = (type: SearchItem['type']) => {
     switch (type) {
       case 'guide':
-        return 'bg-blue-100 text-blue-700 border-blue-200'
+        return 'bg-primary-100 text-primary-700 border-primary-200'
       case 'guide-section':
         return 'bg-purple-100 text-purple-700 border-purple-200'
       case 'resource':
@@ -702,7 +702,7 @@ export default function GlobalSearch({ isOpen, onClose, blogPosts = [] }: Global
       {/* Search Modal - Pill Shaped */}
       <div className="fixed top-4 sm:top-1/2 left-1/2 -translate-x-1/2 sm:-translate-y-1/2 z-50 w-[calc(100%-2rem)] sm:w-[600px]">
         <div 
-          className="bg-white rounded-2xl sm:rounded-[2rem] shadow-2xl border border-gray-200 overflow-hidden flex flex-col transition-all duration-300 ease-out"
+          className="bg-white rounded-lg shadow-xl border border-gray-200 overflow-hidden flex flex-col transition-all duration-300 ease-out"
           style={{
             height: hasContent ? '600px' : 'auto',
             minHeight: hasContent ? '600px' : 'auto',
@@ -725,7 +725,7 @@ export default function GlobalSearch({ isOpen, onClose, blogPosts = [] }: Global
             {query && (
               <button
                 onClick={() => setQuery('')}
-                className="ml-3 p-1 rounded-full hover:bg-gray-100 transition-colors"
+                className="ml-3 p-1 rounded hover:bg-gray-100 transition-colors"
                 aria-label="Clear search"
               >
                 <X className="w-4 h-4 text-gray-400" />
@@ -823,12 +823,12 @@ export default function GlobalSearch({ isOpen, onClose, blogPosts = [] }: Global
             <div className="border-t border-gray-200 px-4 sm:px-6 py-4 sm:py-6 text-center overflow-visible">
               <p className="text-sm text-gray-500 mb-3 sm:mb-4">Start typing to search...</p>
               <div className="flex flex-wrap gap-2 justify-center px-2">
-                <span className="text-xs text-gray-400 bg-gray-100 px-3 py-1.5 rounded-full whitespace-nowrap">Guides</span>
-                <span className="text-xs text-gray-400 bg-gray-100 px-3 py-1.5 rounded-full whitespace-nowrap">Blog</span>
-                <span className="text-xs text-gray-400 bg-gray-100 px-3 py-1.5 rounded-full whitespace-nowrap">Resources</span>
-                <span className="text-xs text-gray-400 bg-gray-100 px-3 py-1.5 rounded-full whitespace-nowrap">Tools</span>
-                <span className="text-xs text-gray-400 bg-gray-100 px-3 py-1.5 rounded-full whitespace-nowrap">Materials</span>
-                <span className="text-xs text-gray-400 bg-gray-100 px-3 py-1.5 rounded-full whitespace-nowrap">Sections</span>
+                <span className="text-xs text-gray-400 bg-gray-100 px-3 py-1.5 rounded whitespace-nowrap">Guides</span>
+                <span className="text-xs text-gray-400 bg-gray-100 px-3 py-1.5 rounded whitespace-nowrap">Blog</span>
+                <span className="text-xs text-gray-400 bg-gray-100 px-3 py-1.5 rounded whitespace-nowrap">Resources</span>
+                <span className="text-xs text-gray-400 bg-gray-100 px-3 py-1.5 rounded whitespace-nowrap">Tools</span>
+                <span className="text-xs text-gray-400 bg-gray-100 px-3 py-1.5 rounded whitespace-nowrap">Materials</span>
+                <span className="text-xs text-gray-400 bg-gray-100 px-3 py-1.5 rounded whitespace-nowrap">Sections</span>
               </div>
             </div>
           )}

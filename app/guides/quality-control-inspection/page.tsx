@@ -91,7 +91,7 @@ export default function QualityControlInspectionGuide() {
                 procedures, standards compliance, documentation, and best practices. Implementing robust quality control 
                 systems protects against errors, ensures consistency, and provides confidence in your results.
               </p>
-              <div className="bg-blue-50 border-l-4 border-blue-600 p-4 my-6 rounded">
+              <div className="bg-primary-50 border-l-4 border-primary-600 p-4 my-6 rounded">
                 <p className="text-sm text-gray-700 mb-2">
                   <strong>Why Quality Control Matters:</strong> In metallography, quality control is not optional; it's 
                   essential. Poor quality control can lead to incorrect material assessments, failed components, safety 
@@ -860,7 +860,7 @@ export default function QualityControlInspectionGuide() {
                 </ul>
               </div>
 
-              <div className="bg-blue-50 border-l-4 border-blue-600 p-4 my-4 rounded">
+              <div className="bg-primary-50 border-l-4 border-primary-600 p-4 my-4 rounded">
                 <p className="text-sm text-gray-700 mb-2">
                   <strong>Checkpoint Benefits:</strong> Quality control checkpoints prevent problems from propagating 
                   through the process. Catching issues early saves time and ensures quality. Don't skip checkpoints; they 
@@ -986,7 +986,7 @@ export default function QualityControlInspectionGuide() {
                 <li><strong>Risk reduction:</strong> Reduces risk of errors and problems</li>
               </ul>
 
-              <div className="bg-blue-50 border-l-4 border-blue-600 p-4 my-4 rounded">
+              <div className="bg-primary-50 border-l-4 border-primary-600 p-4 my-4 rounded">
                 <p className="text-sm text-gray-700 mb-2">
                   <strong>Investment in Quality:</strong> Certification and accreditation require investment of time and 
                   resources, but they provide significant benefits. They demonstrate commitment to quality and provide 

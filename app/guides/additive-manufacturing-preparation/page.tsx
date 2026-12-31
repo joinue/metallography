@@ -97,8 +97,8 @@ export default function AdditiveManufacturingGuide() {
                 The layer-by-layer build process results in directional solidification, thermal gradients, and 
                 potential <GlossaryTermTooltip term="Defect">defects</GlossaryTermTooltip> that must be carefully preserved and revealed during <GlossaryTermTooltip term="Sample Preparation">sample preparation</GlossaryTermTooltip>.
               </p>
-              <div className="bg-blue-50 border-l-4 border-blue-500 p-4 my-6 rounded">
-                <p className="text-blue-800">
+              <div className="bg-primary-50 border-l-4 border-primary-500 p-4 my-6 rounded">
+                <p className="text-primary-800">
                   <strong>Key Consideration:</strong> Unlike conventional materials, AM samples require careful
                   orientation planning to reveal both the build direction (Z-axis) and layer interfaces (XY plane).
                   Multiple samples may be needed to fully characterize the <GlossaryTermTooltip term="Microstructure">microstructure</GlossaryTermTooltip>.

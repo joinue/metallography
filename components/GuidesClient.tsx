@@ -4,20 +4,8 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useState, useEffect } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
-import { ChevronRight, Scissors, Layers, Gem, FlaskConical, Box, Search, BookOpen, AlertCircle } from 'lucide-react'
-import AnimatedCard from '@/components/AnimatedCard'
+import { Search } from 'lucide-react'
 import { guides, categoryOrder, type Guide } from '@/data/guides'
-
-// Icon mapping for client component
-const iconMap: Record<string, any> = {
-  BookOpen,
-  Scissors,
-  Layers,
-  Gem,
-  FlaskConical,
-  Box,
-  AlertCircle,
-}
 
 interface GuidesClientProps {
   initialCategory?: string | null
@@ -108,10 +96,10 @@ export default function GuidesClient({ initialCategory }: GuidesClientProps) {
             <button
               key={category}
               onClick={() => handleCategoryChange(category)}
-              className={`px-4 sm:px-5 py-2 sm:py-2.5 rounded-full font-semibold text-xs sm:text-sm transition-colors duration-200 whitespace-nowrap flex-shrink-0 ${
+              className={`px-3 sm:px-4 py-2 rounded-md font-medium text-sm transition-colors duration-200 whitespace-nowrap flex-shrink-0 ${
                 selectedCategory === category
-                  ? 'bg-primary-600 text-white'
-                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                  ? 'bg-gray-900 text-white'
+                  : 'text-gray-700 hover:bg-gray-100'
               }`}
             >
               {category}
@@ -130,9 +118,9 @@ export default function GuidesClient({ initialCategory }: GuidesClientProps) {
             
             return (
               <section key={category} className="scroll-mt-24">
-                <div className="flex items-center gap-2 sm:gap-3 mb-2 sm:mb-3 md:mb-4">
-                  <h2 className="text-xl sm:text-2xl font-bold text-gray-900">{category}</h2>
-                  <span className="text-xs sm:text-sm text-gray-500">({categoryGuides.length} {categoryGuides.length === 1 ? 'guide' : 'guides'})</span>
+                <div className="flex items-baseline gap-3 mt-10 mb-1">
+                  <h2 className="text-xl sm:text-2xl font-bold text-gray-900 m-0">{category}</h2>
+                  <span className="text-xs sm:text-sm text-gray-500">{categoryGuides.length} {categoryGuides.length === 1 ? 'guide' : 'guides'}</span>
                 </div>
                 {category === 'Basics' && (
                   <p className="text-xs sm:text-sm text-gray-600 mb-3 sm:mb-4 md:mb-5 max-w-3xl">
@@ -160,8 +148,8 @@ export default function GuidesClient({ initialCategory }: GuidesClientProps) {
                   </p>
                 )}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-                  {categoryGuides.map((guide, index) => (
-                    <GuideCard key={guide.slug} guide={guide} index={index} />
+                  {categoryGuides.map((guide) => (
+                    <GuideCard key={guide.slug} guide={guide} />
                   ))}
                 </div>
               </section>
@@ -171,8 +159,8 @@ export default function GuidesClient({ initialCategory }: GuidesClientProps) {
       ) : (
         // Show filtered guides in grid when a specific category is selected
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-4 sm:mb-8 md:mb-12">
-          {filteredGuides.map((guide, index) => (
-            <GuideCard key={guide.slug} guide={guide} index={index} />
+          {filteredGuides.map((guide) => (
+            <GuideCard key={guide.slug} guide={guide} />
           ))}
         </div>
       )}
@@ -186,62 +174,33 @@ export default function GuidesClient({ initialCategory }: GuidesClientProps) {
   )
 }
 
-function GuideCard({ guide, index }: { guide: Guide; index: number }) {
-  const IconComponent = guide.icon ? iconMap[guide.icon] : null
-  const ProcessIconComponent = guide.processIcon ? iconMap[guide.processIcon] : null
-
+function GuideCard({ guide }: { guide: Guide }) {
   return (
-    <AnimatedCard index={index} animation="fadeInUp" duration={500}>
-      <Link 
-        href={guide.slug === 'troubleshooting-common-issues' ? '/resources/troubleshooting-guide' : `/guides/${guide.slug}`}
-        className="card hover:border-gray-300 group p-4 sm:p-6"
-      >
-        <div className="flex items-start justify-between mb-2 sm:mb-3">
-          <div className="flex items-center gap-2 flex-wrap">
-            {guide.category === 'Material-Specific' && guide.microstructureImage && (
-              <div className="relative w-7 h-7 sm:w-8 sm:h-8 flex-shrink-0" style={{ clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)' }}>
-                <Image
-                  src={guide.microstructureImage}
-                  alt={`${guide.title} microstructure`}
-                  fill
-                  className="object-cover"
-                  loading="lazy"
-                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                />
-              </div>
-            )}
-            {(guide.category === 'Process' && ProcessIconComponent) && (
-              <ProcessIconComponent className="w-4 h-4 sm:w-5 sm:h-5 text-primary-600 flex-shrink-0" />
-            )}
-            {(guide.category === 'Basics' || guide.category === 'Troubleshooting') && IconComponent && (
-              <IconComponent className="w-4 h-4 sm:w-5 sm:h-5 text-primary-600 flex-shrink-0" />
-            )}
-            {guide.difficulty && (
-              <span className={`text-xs font-semibold px-2 py-0.5 rounded ${
-                guide.difficulty === 'Beginner' ? 'bg-green-100 text-green-700' :
-                guide.difficulty === 'Intermediate' ? 'bg-blue-100 text-blue-700' :
-                'bg-purple-100 text-purple-700'
-              }`}>
-                {guide.difficulty}
-              </span>
-            )}
-          </div>
-          {guide.readTime && (
-            <span className="text-xs text-gray-500">{guide.readTime}</span>
-          )}
+    <Link
+      href={guide.slug === 'troubleshooting-common-issues' ? '/resources/troubleshooting-guide' : `/guides/${guide.slug}`}
+      className="card group p-4 sm:p-5 flex gap-4"
+    >
+      {guide.category === 'Material-Specific' && guide.microstructureImage && (
+        <div className="relative w-12 h-12 flex-shrink-0 rounded overflow-hidden bg-gray-100">
+          <Image
+            src={guide.microstructureImage}
+            alt={`${guide.title} microstructure`}
+            fill
+            className="object-cover"
+            loading="lazy"
+            sizes="48px"
+          />
         </div>
-        <h3 className="text-lg sm:text-xl font-semibold mb-2 sm:mb-3 text-gray-900 group-hover:text-primary-600 transition-colors">
+      )}
+      <div className="min-w-0">
+        <h3 className="text-lg font-semibold mt-0 mb-1 text-gray-900 group-hover:text-primary-600 transition-colors">
           {guide.title}
         </h3>
-        <p className="text-gray-600 text-sm leading-relaxed mb-3 sm:mb-4">
-          {guide.description}
+        <p className="text-gray-600 text-sm leading-relaxed mb-3">{guide.description}</p>
+        <p className="text-xs text-gray-500 mb-0">
+          {[guide.difficulty, guide.readTime].filter(Boolean).join(' · ')}
         </p>
-        <span className="text-primary-600 font-semibold text-xs sm:text-sm inline-flex items-center gap-1 group-hover:gap-2 transition-all">
-          Read Guide
-          <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4" />
-        </span>
-      </Link>
-    </AnimatedCard>
+      </div>
+    </Link>
   )
 }
-

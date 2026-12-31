@@ -10,7 +10,6 @@ const inter = Inter({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-inter',
-  weight: ['400', '600', '700'],
 })
 
 export const metadata: Metadata = {
@@ -113,27 +112,14 @@ export default function RootLayout({
         <link rel="icon" href="/logo.png" media="(prefers-color-scheme: light)" />
         <link rel="icon" href="/logo-white.png" media="(prefers-color-scheme: dark)" />
       </head>
-      <body className={`${inter.className} font-sans antialiased relative bg-white`}>
-        {/* Grain Structure Background Pattern - Full Page */}
-        <div className="fixed inset-0 opacity-[0.08] overflow-hidden pointer-events-none z-0">
-          <svg className="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <pattern id="hexagons" x="0" y="0" width="100" height="86.6" patternUnits="userSpaceOnUse">
-                <polygon points="50,0 93.3,25 93.3,75 50,100 6.7,75 6.7,25" fill="none" stroke="currentColor" strokeWidth="0.4"/>
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#hexagons)" className="text-gray-400"/>
-          </svg>
+      <body className="font-sans antialiased bg-white">
+        <div className="build-page-hidden">
+          <Header blogSearchItems={getBlogSearchItems()} />
         </div>
-        <div className="relative z-10">
-          <div className="build-page-hidden">
-            <Header blogSearchItems={getBlogSearchItems()} />
-          </div>
-          <main className="min-h-screen pt-24 build-page-main">{children}</main>
-          <div className="build-page-hidden">
-            <Footer />
-            <ReturnToTop />
-          </div>
+        <main className="min-h-screen pt-16 build-page-main">{children}</main>
+        <div className="build-page-hidden">
+          <Footer />
+          <ReturnToTop />
         </div>
       </body>
     </html>

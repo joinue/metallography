@@ -45,7 +45,7 @@ export default function FAQAccordion({ items, className = '' }: FAQAccordionProp
               id={`faq-question-${index}`}
               aria-label={`${item.question}. Click to ${openIndex === index ? 'collapse' : 'expand'} answer.`}
             >
-              <h3 className="text-lg font-semibold text-gray-900 pr-4">
+              <h3 className="text-base font-semibold text-gray-900 pr-4 m-0">
                 {item.question}
               </h3>
               <ChevronDown

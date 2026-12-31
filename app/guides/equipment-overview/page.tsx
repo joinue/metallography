@@ -89,7 +89,7 @@ export default function EquipmentOverviewGuide() {
                 examples of PACE Technologies equipment. While specific models and features vary by manufacturer, the 
                 fundamental equipment types and their purposes remain consistent across the industry.
               </p>
-              <div className="bg-blue-50 border-l-4 border-blue-600 p-4 my-6 rounded">
+              <div className="bg-primary-50 border-l-4 border-primary-600 p-4 my-6 rounded">
                 <p className="text-sm text-gray-700">
                   <strong>Note:</strong> Equipment selection depends on your specific needs, sample volume, material types, 
                   and budget. This guide provides general information to help you understand what equipment is available 
@@ -724,7 +724,7 @@ export default function EquipmentOverviewGuide() {
                 </Link>
               </div>
 
-              <div className="bg-blue-50 border-l-4 border-blue-600 p-4 my-6 rounded">
+              <div className="bg-primary-50 border-l-4 border-primary-600 p-4 my-6 rounded">
                 <p className="text-sm text-gray-700 mb-2">
                   <strong>Choosing Between Polishing Methods:</strong> Manual systems offer flexibility and are cost-effective 
                   for low-volume work. Semi-automated systems provide consistency and reduce operator time. Controlled removal 
@@ -1047,7 +1047,7 @@ export default function EquipmentOverviewGuide() {
                 </p>
                 <Link 
                   href="/builder"
-                  className="inline-block bg-white text-primary-600 px-6 py-3 rounded-full font-semibold hover:bg-gray-100 transition-all duration-200 shadow-lg hover:shadow-xl"
+                  className="inline-block bg-white text-primary-600 px-6 py-3 rounded-md font-semibold hover:bg-gray-100 transition-all duration-200"
                 >
                   Build Your Lab →
                 </Link>

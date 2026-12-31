@@ -93,7 +93,7 @@ export default function MicrostructureQuizPage() {
             {' / Microstructure Quiz'}
           </nav>
 
-          <div className="bg-white border-2 border-gray-200 rounded-lg p-8 text-center">
+          <div className="bg-white border border-gray-200 rounded-lg p-8 text-center">
             <Trophy className="w-12 h-12 mx-auto text-amber-500 mb-3" />
             <h1 className="text-3xl md:text-4xl font-bold mb-2">Quiz complete</h1>
             <p className="text-gray-600 mb-6">
@@ -186,7 +186,7 @@ export default function MicrostructureQuizPage() {
         </div>
 
         {/* Question card */}
-        <div className="bg-white border-2 border-gray-200 rounded-lg p-4 md:p-6">
+        <div className="bg-white border border-gray-200 rounded-lg p-4 md:p-6">
           <div className="relative aspect-[4/3] md:aspect-[3/2] bg-gray-100 rounded-lg overflow-hidden mb-4">
             <Image
               src={`/images/microstructures/${encodeURIComponent(current.imageFilename)}`}

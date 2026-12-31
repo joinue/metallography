@@ -55,7 +55,7 @@ export default function HardnessConverterPage() {
           </div>
 
           {/* Input panel */}
-          <div className="bg-white border-2 border-gray-200 rounded-lg p-6 md:p-8 mb-6">
+          <div className="bg-white border border-gray-200 rounded-lg p-6 md:p-8 mb-6">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 items-end">
               {/* Value input */}
               <div className="md:col-span-2">
@@ -140,17 +140,17 @@ export default function HardnessConverterPage() {
 
               {/* Tensile strength estimate */}
               {(result.tensileMpa != null || result.tensileKsi != null) && (
-                <div className="bg-blue-50 border-l-4 border-blue-500 p-4 rounded mb-6">
+                <div className="bg-primary-50 border-l-4 border-primary-500 p-4 rounded mb-6">
                   <div className="flex items-start gap-2">
-                    <Info className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
+                    <Info className="w-5 h-5 text-primary-600 flex-shrink-0 mt-0.5" />
                     <div>
-                      <p className="text-sm font-semibold text-blue-900 mb-1">
+                      <p className="text-sm font-semibold text-primary-900 mb-1">
                         Approximate tensile strength (steels only)
                       </p>
-                      <p className="text-sm text-blue-800">
+                      <p className="text-sm text-primary-800">
                         ≈ <strong>{result.tensileMpa} MPa</strong> ({result.tensileKsi} ksi)
                       </p>
-                      <p className="text-xs text-blue-700 mt-2">
+                      <p className="text-xs text-primary-700 mt-2">
                         Per ASTM A370 / SAE J417. Valid only for unalloyed and low-alloy carbon steels;
                         does not apply to austenitic stainless, tool steels at very high hardness, or non-ferrous alloys.
                       </p>

@@ -147,15 +147,6 @@ export default function GlossaryPage() {
     return grouped
   }, [filteredTerms])
 
-  const categoryColors: Record<string, string> = {
-    'Microstructure': 'bg-blue-100 text-blue-700 border-blue-200',
-    'Sample Preparation': 'bg-green-100 text-green-700 border-green-200',
-    'Equipment': 'bg-purple-100 text-purple-700 border-purple-200',
-    'Material Science': 'bg-orange-100 text-orange-700 border-orange-200',
-    'Analysis': 'bg-pink-100 text-pink-700 border-pink-200',
-    'General': 'bg-gray-100 text-gray-700 border-gray-200',
-  }
-
   return (
     <div className="py-12">
       <div className="container-custom">
@@ -210,7 +201,7 @@ export default function GlossaryPage() {
               }}
               className={`px-3 py-1.5 rounded-md font-medium text-xs transition-colors ${
                 selectedCategory === 'All'
-                  ? 'bg-primary-600 text-white shadow-sm'
+                  ? 'bg-primary-600 text-white'
                   : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
               }`}
             >
@@ -225,7 +216,7 @@ export default function GlossaryPage() {
                 }}
                 className={`px-3 py-1.5 rounded-md font-medium text-xs transition-colors ${
                   selectedCategory === category
-                    ? 'bg-primary-600 text-white shadow-sm'
+                    ? 'bg-primary-600 text-white'
                     : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                 }`}
               >
@@ -247,7 +238,7 @@ export default function GlossaryPage() {
                   }}
                   className={`px-2.5 py-1 rounded text-xs font-medium transition-colors ${
                     selectedLetter === letter
-                      ? 'bg-primary-600 text-white shadow-sm'
+                      ? 'bg-primary-600 text-white'
                       : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                   }`}
                 >
@@ -271,7 +262,7 @@ export default function GlossaryPage() {
             <div className="flex flex-wrap gap-2 items-center">
               <span className="text-sm text-gray-600">Active filters:</span>
               {selectedCategory !== 'All' && (
-                <span className="px-3 py-1 bg-primary-100 text-primary-700 rounded-full text-sm font-medium flex items-center gap-2">
+                <span className="px-3 py-1 bg-primary-100 text-primary-700 rounded text-sm font-medium flex items-center gap-2">
                   {selectedCategory}
                   <button
                     onClick={() => setSelectedCategory('All')}
@@ -282,7 +273,7 @@ export default function GlossaryPage() {
                 </span>
               )}
               {selectedLetter && (
-                <span className="px-3 py-1 bg-primary-100 text-primary-700 rounded-full text-sm font-medium flex items-center gap-2">
+                <span className="px-3 py-1 bg-primary-100 text-primary-700 rounded text-sm font-medium flex items-center gap-2">
                   Letter: {selectedLetter}
                   <button
                     onClick={() => setSelectedLetter(null)}
@@ -293,7 +284,7 @@ export default function GlossaryPage() {
                 </span>
               )}
               {searchQuery && (
-                <span className="px-3 py-1 bg-primary-100 text-primary-700 rounded-full text-sm font-medium flex items-center gap-2">
+                <span className="px-3 py-1 bg-primary-100 text-primary-700 rounded text-sm font-medium flex items-center gap-2">
                   Search: "{searchQuery}"
                   <button
                     onClick={() => setSearchQuery('')}
@@ -330,14 +321,14 @@ export default function GlossaryPage() {
                     <div
                       key={term.term}
                       id={termId}
-                      className="bg-white border border-gray-200 rounded-lg p-4 hover:border-primary-400 hover:shadow-sm transition-all scroll-mt-24 group"
+                      className="bg-white border border-gray-200 rounded-lg p-4 hover:border-gray-400 transition-all scroll-mt-24 group"
                     >
-                      <div className="flex items-start justify-between gap-2 mb-2">
-                        <h3 className="text-lg font-bold text-gray-900 group-hover:text-primary-600 transition-colors flex-1">
+                      <div className="flex items-baseline justify-between gap-3 mb-2">
+                        <h3 className="text-lg font-semibold mb-0 text-gray-900 group-hover:text-primary-600 transition-colors flex-1">
                           {term.term}
                         </h3>
-                        <span className={`px-2 py-0.5 rounded text-xs font-semibold border flex-shrink-0 ${categoryColors[term.category]}`}>
-                          {term.category.split(' ')[0]}
+                        <span className="text-xs text-gray-500 flex-shrink-0">
+                          {term.category}
                         </span>
                       </div>
                       
@@ -359,11 +350,9 @@ export default function GlossaryPage() {
                       />
 
                       {term.example && (
-                        <div className="bg-blue-50 border-l-2 border-blue-500 p-2 rounded mb-2">
-                          <p className="text-xs text-gray-700">
-                            <strong className="text-blue-900">Ex:</strong> {term.example}
-                          </p>
-                        </div>
+                        <p className="text-xs text-gray-600 border-l-2 border-gray-300 pl-3 mb-3">
+                          Example: {term.example}
+                        </p>
                       )}
 
                       {term.relatedTerms && term.relatedTerms.length > 0 && (

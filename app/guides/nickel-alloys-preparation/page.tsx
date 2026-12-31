@@ -247,8 +247,8 @@ export default function NickelAlloysGuide() {
                 microstructures with multiple phases including gamma prime (γ'), carbides, and other precipitates 
                 that require careful preparation to reveal.
               </p>
-              <div className="bg-blue-50 border-l-4 border-blue-500 p-4 my-6 rounded">
-                <p className="text-sm text-blue-900">
+              <div className="bg-primary-50 border-l-4 border-primary-500 p-4 my-6 rounded">
+                <p className="text-sm text-primary-900">
                   <strong>Key Challenge:</strong> Nickel and cobalt superalloys are typically very hard and work-harden easily. 
                   They require slow cutting speeds, careful grinding, and extended polishing times to avoid 
                   introducing deformation artifacts. Cobalt alloys like <MaterialTooltip materialName="Cobalt-Chromium Alloy (Stellite 6)">Stellite</MaterialTooltip> are particularly hard (450+ HB) 
@@ -493,8 +493,8 @@ export default function NickelAlloysGuide() {
                 <li><strong>Cloth Selection:</strong> Harder cloths for coarse steps, softer for fine steps</li>
               </ul>
 
-              <div className="bg-blue-50 border-l-4 border-blue-500 p-4 my-6 rounded">
-                <p className="text-sm text-blue-900">
+              <div className="bg-primary-50 border-l-4 border-primary-500 p-4 my-6 rounded">
+                <p className="text-sm text-primary-900">
                   <strong>Superalloy Consideration:</strong> Nickel superalloys with gamma prime (γ') precipitates
                   require careful polishing to avoid pullout. Use light pressure and extend polishing times at
                   each step. Final polish with colloidal silica is essential to reveal fine precipitates.

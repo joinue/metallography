@@ -145,7 +145,7 @@ export default function BuilderResults({ recommendations, isGenerating, formData
 
   if (isGenerating) {
     return (
-      <div className="bg-white rounded-lg shadow-lg p-8 border border-gray-200 text-center">
+      <div className="bg-white rounded-lg p-8 border border-gray-200 text-center">
         <Loader2 className="w-8 h-8 animate-spin text-primary-600 mx-auto mb-4" />
         <p className="text-gray-600">Generating recommendations...</p>
       </div>
@@ -392,7 +392,7 @@ export default function BuilderResults({ recommendations, isGenerating, formData
 
   return (
     <div id="recommendations-section" className="space-y-4">
-      <div className="bg-white rounded-lg shadow-lg p-4 sm:p-6 border border-gray-200">
+      <div className="bg-white rounded-lg p-4 sm:p-6 border border-gray-200">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6 gap-4">
           <div>
             <h2 className="text-xl sm:text-2xl font-bold mb-2">Recommended Equipment & Consumables</h2>
@@ -425,7 +425,7 @@ export default function BuilderResults({ recommendations, isGenerating, formData
             const isOpen = openSections[stage] || false
 
             return (
-              <div key={stage} className="bg-white rounded-lg shadow border border-gray-200 overflow-hidden">
+              <div key={stage} className="bg-white rounded-lg border border-gray-200 overflow-hidden">
                 <button
                   onClick={() => toggleSection(stage)}
                   className="w-full px-4 sm:px-6 py-4 flex items-center justify-between text-left hover:bg-gray-50 transition-colors touch-manipulation active:bg-gray-100"

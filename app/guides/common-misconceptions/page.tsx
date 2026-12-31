@@ -82,7 +82,7 @@ export default function CommonMisconceptionsGuide() {
                 This guide addresses common misconceptions that beginners often encounter. By learning what not to do 
                 and why, you can save time, avoid frustration, and produce better results more quickly.
               </p>
-              <div className="bg-blue-50 border-l-4 border-blue-600 p-4 my-6 rounded">
+              <div className="bg-primary-50 border-l-4 border-primary-600 p-4 my-6 rounded">
                 <p className="text-sm text-gray-700">
                   <strong>Remember:</strong> Making mistakes is part of learning. The goal isn't to never make mistakes, 
                   but to learn from them and avoid repeating the same ones. Even experienced metallographers continue 

@@ -184,8 +184,8 @@ export default function GuideSideNav({ sections }: GuideSideNavProps) {
         onClick={() => setIsOpen(!isOpen)}
         className={`
           hidden xl:flex 3xl:hidden fixed top-1/2 -translate-y-1/2 z-50
-          w-10 h-16 rounded-r-full bg-primary-600 hover:bg-primary-700
-          shadow-lg border-r-2 border-primary-700
+          w-8 h-14 rounded-r-md bg-white hover:bg-gray-50
+          border border-l-0 border-gray-300
           transition-all duration-300 ease-in-out
           items-center justify-center
           ${isOpen ? 'left-72' : 'left-0'}
@@ -194,16 +194,16 @@ export default function GuideSideNav({ sections }: GuideSideNavProps) {
         aria-expanded={isOpen}
       >
         {isOpen ? (
-          <ChevronLeft className="w-5 h-5 text-white" aria-hidden="true" />
+          <ChevronLeft className="w-5 h-5 text-gray-700" aria-hidden="true" />
         ) : (
-          <ChevronRight className="w-5 h-5 text-white" aria-hidden="true" />
+          <ChevronRight className="w-5 h-5 text-gray-700" aria-hidden="true" />
         )}
       </button>
 
       {/* Overlay - Only on xl screens when open */}
       {isOpen && (
         <div
-          className="hidden xl:block 3xl:hidden fixed inset-0 bg-black/20 backdrop-blur-sm z-40"
+          className="hidden xl:block 3xl:hidden fixed inset-0 bg-black/20 z-40"
           onClick={() => setIsOpen(false)}
           aria-hidden="true"
         />
@@ -225,7 +225,7 @@ export default function GuideSideNav({ sections }: GuideSideNavProps) {
       >
         <div className="h-full flex items-center pointer-events-auto">
           <div className="w-full py-8 pr-6">
-            <div className="bg-gradient-to-br from-white to-gray-50 rounded-xl shadow-lg border border-gray-200/50 p-5 backdrop-blur-sm overflow-y-auto custom-scrollbar mx-auto"
+            <div className="bg-white rounded-md border border-gray-200 p-5 overflow-y-auto custom-scrollbar mx-auto"
               style={{
                 maxHeight: navBottom !== null 
                   ? `calc(100vh - ${96 + (navBottom || 0)}px)` 
@@ -242,9 +242,9 @@ export default function GuideSideNav({ sections }: GuideSideNavProps) {
               
               {/* Progress Bar */}
               <div className="relative">
-                <div className="h-1.5 bg-gray-200/60 rounded-full overflow-hidden">
+                <div className="h-1 bg-gray-200 overflow-hidden">
                   <div
-                    className="h-full bg-gradient-to-r from-primary-500 to-primary-600 transition-all duration-300 ease-out rounded-full"
+                    className="h-full bg-primary-600 transition-all duration-300 ease-out"
                     style={{ width: `${progress}%` }}
                     role="progressbar"
                     aria-valuenow={Math.round(progress)}
@@ -271,7 +271,7 @@ export default function GuideSideNav({ sections }: GuideSideNavProps) {
                           transition-all duration-200 w-full
                           ${
                             isActive
-                              ? 'bg-primary-50 text-primary-700 font-semibold shadow-sm'
+                              ? 'bg-primary-50 text-primary-700 font-semibold'
                               : 'text-gray-700 hover:text-primary-600 hover:bg-gray-50'
                           }
                         `}

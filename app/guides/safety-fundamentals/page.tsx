@@ -355,7 +355,7 @@ export default function SafetyFundamentalsGuide() {
                 for the task at hand.
               </p>
 
-              <div className="bg-blue-50 border-l-4 border-blue-600 p-4 my-4 rounded">
+              <div className="bg-primary-50 border-l-4 border-primary-600 p-4 my-4 rounded">
                 <p className="text-sm text-gray-700 mb-2">
                   <strong>PPE by task — quick reference:</strong>
                 </p>
@@ -415,7 +415,7 @@ export default function SafetyFundamentalsGuide() {
                 <li><strong>Respirators:</strong> May be required for specific operations (requires fit testing and training)</li>
                 <li><strong>Proper ventilation:</strong> Ensure adequate general ventilation in laboratory</li>
               </ul>
-              <div className="bg-blue-50 border-l-4 border-blue-600 p-4 my-4 rounded">
+              <div className="bg-primary-50 border-l-4 border-primary-600 p-4 my-4 rounded">
                 <p className="text-sm text-gray-700">
                   <strong>Note:</strong> Respiratory protection requires proper training and fit testing. Consult with 
                   your safety officer before using respirators. Fume hoods are generally preferred over respirators 

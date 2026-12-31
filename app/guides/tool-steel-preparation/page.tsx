@@ -305,8 +305,8 @@ export default function ToolSteelGuide() {
                 to the very high hardness. Carbide preservation is critical - use appropriate cloths and techniques to 
                 avoid pullout.
               </p>
-              <div className="bg-blue-50 border-l-4 border-blue-500 p-4 my-6 rounded">
-                <p className="text-sm text-blue-900">
+              <div className="bg-primary-50 border-l-4 border-primary-500 p-4 my-6 rounded">
+                <p className="text-sm text-primary-900">
                   <strong>Key Principle:</strong> Carbides are hard, brittle phases that can be pulled out during 
                   polishing, leaving voids in the microstructure. Use appropriate cloth hardness and extended times 
                   to preserve carbides while achieving a good surface finish.

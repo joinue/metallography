@@ -195,7 +195,7 @@ export default function AstmReferenceClient({ standards: astmStandards }: { stan
           </div>
 
           <div ref={guideRef} className="card">
-            <div className="bg-blue-50 border-l-4 border-blue-500 p-4 rounded mb-6">
+            <div className="bg-primary-50 border-l-4 border-primary-500 p-4 rounded mb-6">
               <p className="text-sm text-gray-700">
                 <strong>Note:</strong> This is a quick reference guide only. Always refer to the complete ASTM standard documents for detailed procedures, requirements, and specifications. ASTM standards are regularly updated - verify you are using the most current version.
               </p>

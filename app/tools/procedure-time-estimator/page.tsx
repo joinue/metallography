@@ -352,7 +352,7 @@ export default function ProcedureTimeEstimator() {
                 </div>
               </div>
 
-              <div className="mt-6 p-4 bg-blue-50 rounded">
+              <div className="mt-6 p-4 bg-primary-50 rounded">
                 <p className="text-sm text-gray-700">
                   <strong>Note:</strong> These are estimates based on typical preparation procedures. Actual times 
                   may vary based on sample size, operator experience, equipment condition, and material-specific 

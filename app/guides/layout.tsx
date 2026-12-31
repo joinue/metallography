@@ -16,7 +16,7 @@ export default function GuidesLayout({
     <div className="relative">
       {/* Floating print/PDF button — hidden when printing via @media print */}
       <div
-        className="hidden md:flex fixed top-24 right-4 z-30"
+        className="hidden md:flex fixed top-20 right-4 z-30"
         data-print="hide"
       >
         <PrintGuideButton />

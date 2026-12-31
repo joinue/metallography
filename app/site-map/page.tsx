@@ -81,10 +81,9 @@ export default function SitemapPage() {
           {/* Home */}
           <section className="scroll-mt-24">
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-1 h-8 bg-primary-600 rounded-full"></div>
               <h2 className="text-3xl font-bold text-gray-900">Main Pages</h2>
             </div>
-            <div className="bg-white border-2 border-gray-200 rounded-lg p-6">
+            <div className="bg-white border border-gray-200 rounded-lg p-6">
               <ul className="space-y-3">
                 <li>
                   <Link href="/" className="flex items-center gap-2 text-lg font-semibold text-primary-600 hover:text-primary-700 transition-colors group">
@@ -118,7 +117,7 @@ export default function SitemapPage() {
               <h2 className="text-3xl font-bold text-gray-900">Guides</h2>
               <span className="text-sm text-gray-500">({guides.length} guides)</span>
             </div>
-            <div className="bg-white border-2 border-gray-200 rounded-lg p-6">
+            <div className="bg-white border border-gray-200 rounded-lg p-6">
               <Link href="/guides" className="inline-flex items-center gap-2 text-lg font-semibold text-primary-600 hover:text-primary-700 transition-colors mb-6 group">
                 <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 All Guides
@@ -128,7 +127,7 @@ export default function SitemapPage() {
                   <Link
                     key={guide.slug}
                     href={`/guides/${guide.slug}`}
-                    className="block p-4 rounded-lg border border-gray-200 hover:border-primary-400 hover:bg-primary-50 transition-all group"
+                    className="block p-4 rounded-lg border border-gray-200 hover:border-gray-400 hover:bg-primary-50 transition-all group"
                   >
                     <h3 className="font-semibold text-gray-900 group-hover:text-primary-600 transition-colors mb-1">
                       {guide.title}
@@ -147,7 +146,7 @@ export default function SitemapPage() {
               <h2 className="text-3xl font-bold text-gray-900">Resources</h2>
               <span className="text-sm text-gray-500">({resources.length} resources)</span>
             </div>
-            <div className="bg-white border-2 border-gray-200 rounded-lg p-6">
+            <div className="bg-white border border-gray-200 rounded-lg p-6">
               <Link href="/resources" className="inline-flex items-center gap-2 text-lg font-semibold text-primary-600 hover:text-primary-700 transition-colors mb-6 group">
                 <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 All Resources
@@ -157,7 +156,7 @@ export default function SitemapPage() {
                   <Link
                     key={resource.slug}
                     href={`/resources/${resource.slug}`}
-                    className="block p-4 rounded-lg border border-gray-200 hover:border-primary-400 hover:bg-primary-50 transition-all group"
+                    className="block p-4 rounded-lg border border-gray-200 hover:border-gray-400 hover:bg-primary-50 transition-all group"
                   >
                     <h3 className="font-semibold text-gray-900 group-hover:text-primary-600 transition-colors mb-1">
                       {resource.title}
@@ -176,7 +175,7 @@ export default function SitemapPage() {
               <h2 className="text-3xl font-bold text-gray-900">Tools & Calculators</h2>
               <span className="text-sm text-gray-500">({tools.length} tools)</span>
             </div>
-            <div className="bg-white border-2 border-gray-200 rounded-lg p-6">
+            <div className="bg-white border border-gray-200 rounded-lg p-6">
               <Link href="/tools" className="inline-flex items-center gap-2 text-lg font-semibold text-primary-600 hover:text-primary-700 transition-colors mb-6 group">
                 <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 All Tools
@@ -186,7 +185,7 @@ export default function SitemapPage() {
                   <Link
                     key={tool.slug}
                     href={`/tools/${tool.slug}`}
-                    className="block p-4 rounded-lg border border-gray-200 hover:border-primary-400 hover:bg-primary-50 transition-all group"
+                    className="block p-4 rounded-lg border border-gray-200 hover:border-gray-400 hover:bg-primary-50 transition-all group"
                   >
                     <h3 className="font-semibold text-gray-900 group-hover:text-primary-600 transition-colors mb-1">
                       {tool.title}
@@ -204,7 +203,7 @@ export default function SitemapPage() {
               <Database className="w-8 h-8 text-primary-600" />
               <h2 className="text-3xl font-bold text-gray-900">Databases</h2>
             </div>
-            <div className="bg-white border-2 border-gray-200 rounded-lg p-6">
+            <div className="bg-white border border-gray-200 rounded-lg p-6">
               <div className="space-y-4">
                 <div>
                   <Link href="/materials" className="flex items-center gap-2 text-lg font-semibold text-primary-600 hover:text-primary-700 transition-colors group mb-2">
@@ -252,7 +251,7 @@ export default function SitemapPage() {
               <Wrench className="w-8 h-8 text-primary-600" />
               <h2 className="text-3xl font-bold text-gray-900">External Tools & Resources</h2>
             </div>
-            <div className="bg-white border-2 border-gray-200 rounded-lg p-6">
+            <div className="bg-white border border-gray-200 rounded-lg p-6">
               <ul className="space-y-3">
                 <li>
                   <Link 

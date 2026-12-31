@@ -4,14 +4,16 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useState, useEffect, useMemo } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
-import { Calendar, Clock, ArrowRight, Tag, Search, X, ChevronLeft, ChevronRight, Star, Newspaper } from 'lucide-react'
+import { Search, X } from 'lucide-react'
 import type { BlogPost } from '@/lib/blog'
+import { formatPostDate } from '@/lib/format-date'
 
 interface BlogClientProps {
   initialPosts: BlogPost[]
 }
 
 const ITEMS_PER_PAGE = 12
+const MAX_TOPICS = 12
 
 export default function BlogClient({ initialPosts }: BlogClientProps) {
   const searchParams = useSearchParams()
@@ -41,14 +43,16 @@ export default function BlogClient({ initialPosts }: BlogClientProps) {
     return ['All', ...Array.from(cats).sort()]
   }, [initialPosts])
 
-  const allTags = useMemo(() => {
-    const tagSet = new Set<string>()
+  // Most-used tags first
+  const topics = useMemo(() => {
+    const counts = new Map<string, number>()
     initialPosts.forEach(post => {
-      if (post.tags && Array.isArray(post.tags)) {
-        post.tags.forEach(tag => tagSet.add(tag))
-      }
+      post.tags?.forEach(tag => counts.set(tag, (counts.get(tag) || 0) + 1))
     })
-    return Array.from(tagSet).sort()
+    return Array.from(counts.entries())
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .slice(0, MAX_TOPICS)
+      .map(([tag]) => tag)
   }, [initialPosts])
 
   // Filter posts
@@ -81,17 +85,25 @@ export default function BlogClient({ initialPosts }: BlogClientProps) {
     return filtered
   }, [initialPosts, selectedCategory, selectedTag, searchQuery])
 
-  // Featured posts (posts flagged featured, falling back to the most recent)
-  const featuredPosts = useMemo(() => {
+  const hasActiveFilters = selectedCategory !== 'All' || selectedTag !== '' || searchQuery.trim() !== ''
+
+  // The unfiltered index opens with one lead story and up to three more
+  // featured posts. Those are left out of the list below so nothing repeats.
+  const { lead, highlights, listPosts } = useMemo(() => {
+    if (hasActiveFilters) return { lead: undefined, highlights: [], listPosts: filteredPosts }
     const flagged = filteredPosts.filter(post => post.featured)
-    return (flagged.length > 0 ? flagged : filteredPosts).slice(0, 3)
-  }, [filteredPosts])
+    const pool = flagged.length > 0 ? flagged : filteredPosts
+    const lead = pool.find(post => post.image) || pool[0]
+    const highlights = pool.filter(post => post !== lead).slice(0, 3)
+    const shown = new Set([lead, ...highlights])
+    return { lead, highlights, listPosts: filteredPosts.filter(post => !shown.has(post)) }
+  }, [filteredPosts, hasActiveFilters])
 
   // Pagination
-  const totalPages = Math.ceil(filteredPosts.length / ITEMS_PER_PAGE)
-  const startIndex = (currentPage - 1) * ITEMS_PER_PAGE
-  const endIndex = startIndex + ITEMS_PER_PAGE
-  const paginatedPosts = filteredPosts.slice(startIndex, endIndex)
+  const totalPages = Math.max(1, Math.ceil(listPosts.length / ITEMS_PER_PAGE))
+  const page = Math.min(Math.max(currentPage || 1, 1), totalPages)
+  const startIndex = (page - 1) * ITEMS_PER_PAGE
+  const paginatedPosts = listPosts.slice(startIndex, startIndex + ITEMS_PER_PAGE)
 
   // Reset to page 1 when filters change (but not on initial mount)
   useEffect(() => {
@@ -143,362 +155,204 @@ export default function BlogClient({ initialPosts }: BlogClientProps) {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
-  const formatDate = (dateString: string | null | undefined) => {
-    if (!dateString) return new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
-    const date = new Date(dateString)
-    return date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
-  }
-
-  const hasActiveFilters = selectedCategory !== 'All' || selectedTag || searchQuery.trim()
-
   return (
     <>
-      {/* Compact Search and Filters Row */}
-      <div className="mb-4 space-y-3">
-        {/* Search and Category in one row on larger screens */}
-        <div className="flex flex-col sm:flex-row gap-3">
-          <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
-            <input
-              type="text"
-              placeholder="Search posts..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none text-gray-900 placeholder-gray-400"
-            />
-            {searchQuery && (
-              <button
-                onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            )}
-          </div>
-          <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-hide sm:flex-wrap sm:overflow-visible">
-            {categories.map(category => (
-              <button
-                key={category}
-                onClick={() => handleCategoryChange(category)}
-                className={`px-3 py-1.5 rounded-full font-medium text-xs sm:text-sm transition-colors duration-200 whitespace-nowrap flex-shrink-0 ${
-                  selectedCategory === category
-                    ? 'bg-primary-600 text-white'
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                }`}
-              >
-                {category}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Active Filters and Results Count - Compact */}
-        {(hasActiveFilters || filteredPosts.length > 0) && (
-          <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-gray-600">
-            {hasActiveFilters && (
-              <>
-                {selectedCategory !== 'All' && (
-                  <span className="px-2 py-0.5 bg-primary-100 text-primary-700 rounded-full font-medium flex items-center gap-1">
-                    {selectedCategory}
-                    <button
-                      onClick={() => handleCategoryChange('All')}
-                      className="hover:text-primary-900"
-                    >
-                      <X className="w-3 h-3" />
-                    </button>
-                  </span>
-                )}
-                {selectedTag && (
-                  <span className="px-2 py-0.5 bg-primary-100 text-primary-700 rounded-full font-medium flex items-center gap-1">
-                    {selectedTag}
-                    <button
-                      onClick={() => handleTagClick(selectedTag)}
-                      className="hover:text-primary-900"
-                    >
-                      <X className="w-3 h-3" />
-                    </button>
-                  </span>
-                )}
-                {searchQuery && (
-                  <span className="px-2 py-0.5 bg-primary-100 text-primary-700 rounded-full font-medium flex items-center gap-1">
-                    "{searchQuery}"
-                    <button
-                      onClick={() => setSearchQuery('')}
-                      className="hover:text-primary-900"
-                    >
-                      <X className="w-3 h-3" />
-                    </button>
-                  </span>
-                )}
-                <button
-                  onClick={clearFilters}
-                  className="text-primary-600 hover:text-primary-700 font-medium underline"
-                >
-                  Clear all
-                </button>
-                <span className="text-gray-400">•</span>
-              </>
-            )}
-            {filteredPosts.length > 0 && (
-              <span>
-                {filteredPosts.length} post{filteredPosts.length !== 1 ? 's' : ''}
-              </span>
-            )}
-            {filteredPosts.length === 0 && !hasActiveFilters && (
-              <span>No blog posts found.</span>
-            )}
-          </div>
-        )}
-      </div>
-
-      {/* Featured Posts Section - Compact, only on first page with no filters */}
-      {currentPage === 1 && !hasActiveFilters && featuredPosts.length > 0 && (
-        <div className="mb-6">
-          <div className="flex items-center gap-2 mb-3">
-            <Star className="w-4 h-4 text-primary-600 flex-shrink-0 mt-0.5" />
-            <h2 className="text-lg font-bold text-gray-900">Featured</h2>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
-            {featuredPosts.map((post) => (
-              <FeaturedPostCard key={post.slug} post={post} formatDate={formatDate} />
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* Blog Posts */}
-      {paginatedPosts.length > 0 ? (
-        <>
-          <div className="space-y-4 md:space-y-6 mb-8">
-            {paginatedPosts.map((post) => (
-              <BlogPostCard key={post.slug} post={post} formatDate={formatDate} onTagClick={handleTagClick} />
-            ))}
-          </div>
-
-          {/* Pagination */}
-          {totalPages > 1 && (
-            <div className="flex items-center justify-center gap-2 mb-12">
-              <button
-                onClick={() => goToPage(currentPage - 1)}
-                disabled={currentPage === 1}
-                className="px-4 py-2 border border-gray-300 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 flex items-center gap-2"
-              >
-                <ChevronLeft className="w-4 h-4" />
-                Previous
-              </button>
-              
-              <div className="flex gap-1">
-                {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => {
-                  // Show first page, last page, current page, and pages around current
-                  if (
-                    page === 1 ||
-                    page === totalPages ||
-                    (page >= currentPage - 1 && page <= currentPage + 1)
-                  ) {
-                    return (
-                      <button
-                        key={page}
-                        onClick={() => goToPage(page)}
-                        className={`px-4 py-2 border rounded-lg ${
-                          currentPage === page
-                            ? 'bg-primary-600 text-white border-primary-600'
-                            : 'border-gray-300 hover:bg-gray-50'
-                        }`}
-                      >
-                        {page}
-                      </button>
-                    )
-                  } else if (page === currentPage - 2 || page === currentPage + 2) {
-                    return <span key={page} className="px-2">...</span>
-                  }
-                  return null
-                })}
-              </div>
-
-              <button
-                onClick={() => goToPage(currentPage + 1)}
-                disabled={currentPage === totalPages}
-                className="px-4 py-2 border border-gray-300 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 flex items-center gap-2"
-              >
-                Next
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
-          )}
-        </>
-      ) : (
-        <div className="text-center py-12">
-          <p className="text-gray-600 mb-4">No blog posts found matching your criteria.</p>
-          {hasActiveFilters && (
+      {/* Categories and search */}
+      <div className="flex flex-col-reverse md:flex-row md:items-end md:justify-between gap-4 md:gap-8 border-b border-gray-200 mb-8 md:mb-10">
+        <div className="flex gap-6 overflow-x-auto scrollbar-hide">
+          {categories.map(category => (
             <button
-              onClick={clearFilters}
-              className="btn-primary"
+              key={category}
+              onClick={() => handleCategoryChange(category)}
+              aria-pressed={selectedCategory === category}
+              className={`py-3 -mb-px border-b-2 text-sm whitespace-nowrap transition-colors ${
+                selectedCategory === category
+                  ? 'border-gray-900 text-gray-900 font-semibold'
+                  : 'border-transparent text-gray-600 hover:text-gray-900'
+              }`}
             >
-              Clear Filters
+              {category}
+            </button>
+          ))}
+        </div>
+        <div className="relative w-full md:w-64 md:mb-2 flex-shrink-0">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" aria-hidden="true" />
+          <input
+            type="text"
+            placeholder="Search posts..."
+            aria-label="Search posts"
+            value={searchQuery}
+            onChange={(e) => {
+              setSearchQuery(e.target.value)
+              setCurrentPage(1)
+            }}
+            className="w-full pl-9 pr-9 py-2 text-sm border border-gray-300 rounded-md focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none text-gray-900 placeholder-gray-500"
+          />
+          {searchQuery && (
+            <button
+              onClick={() => setSearchQuery('')}
+              aria-label="Clear search"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+            >
+              <X className="w-4 h-4" />
             </button>
           )}
         </div>
-      )}
+      </div>
 
-      {/* Popular Tags */}
-      {allTags.length > 0 && !hasActiveFilters && (
-        <div className="mt-12 pt-8 border-t border-gray-200">
-          <h3 className="text-lg font-semibold mb-4 text-gray-900">Popular Tags</h3>
-          <div className="flex flex-wrap gap-2">
-            {allTags.slice(0, 20).map((tag) => (
-              <button
-                key={tag}
-                onClick={() => handleTagClick(tag)}
-                className={`px-3 py-1.5 rounded-full text-sm transition-colors ${
-                  selectedTag === tag
-                    ? 'bg-primary-600 text-white'
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                }`}
-              >
-                {tag}
-              </button>
-            ))}
-          </div>
+      {/* Lead story */}
+      {page === 1 && lead && (
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12 pb-10 md:pb-12 mb-10 md:mb-12 border-b border-gray-200">
+          <LeadPost post={lead} className={highlights.length > 0 ? 'lg:col-span-2' : 'lg:col-span-3'} />
+          {highlights.length > 0 && (
+            <div className="divide-y divide-gray-200 border-t border-gray-200 lg:border-t-0">
+              {highlights.map(post => (
+                <article key={post.slug} className="py-5 lg:first:pt-0 last:pb-0">
+                  <PostMeta post={post} />
+                  <h2 className="text-lg font-semibold leading-snug mt-0 mb-0">
+                    <Link href={`/blog/${post.slug}`} className="text-gray-900 hover:text-primary-600 transition-colors">
+                      {post.title}
+                    </Link>
+                  </h2>
+                  <p className="text-sm text-gray-600 leading-relaxed line-clamp-2 mt-2 mb-0">{post.excerpt}</p>
+                </article>
+              ))}
+            </div>
+          )}
         </div>
       )}
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-12">
+        <div className="lg:col-span-2">
+          {hasActiveFilters && (
+            <p className="text-sm text-gray-600 mb-6" aria-live="polite">
+              {filteredPosts.length} post{filteredPosts.length !== 1 ? 's' : ''}
+              {selectedCategory !== 'All' && <> in {selectedCategory}</>}
+              {selectedTag && <> tagged “{selectedTag}”</>}
+              {searchQuery.trim() && <> matching “{searchQuery.trim()}”</>}
+              {' · '}
+              <button onClick={clearFilters} className="text-primary-600 hover:text-primary-700 underline underline-offset-2">
+                Show all posts
+              </button>
+            </p>
+          )}
+
+          {paginatedPosts.length > 0 ? (
+            <div className="divide-y divide-gray-200">
+              {paginatedPosts.map(post => (
+                <PostRow key={post.slug} post={post} />
+              ))}
+            </div>
+          ) : (
+            hasActiveFilters && <p className="text-gray-600">Nothing matches yet. Try a different word or category.</p>
+          )}
+
+          {totalPages > 1 && (
+            <nav className="flex items-center justify-between border-t border-gray-200 mt-8 pt-6 text-sm" aria-label="Blog pages">
+              <button
+                onClick={() => goToPage(page - 1)}
+                disabled={page === 1}
+                className="font-medium text-primary-600 hover:text-primary-700 disabled:text-gray-400 disabled:cursor-not-allowed"
+              >
+                Newer posts
+              </button>
+              <span className="text-gray-600">
+                Page {page} of {totalPages}
+              </span>
+              <button
+                onClick={() => goToPage(page + 1)}
+                disabled={page === totalPages}
+                className="font-medium text-primary-600 hover:text-primary-700 disabled:text-gray-400 disabled:cursor-not-allowed"
+              >
+                Older posts
+              </button>
+            </nav>
+          )}
+        </div>
+
+        <aside className="space-y-10">
+          {topics.length > 0 && (
+            <div>
+              <h2 className="text-sm font-semibold mt-0 mb-3 text-gray-900">Topics</h2>
+              <ul className="ml-0 mb-0">
+                {topics.map(tag => (
+                  <li key={tag} className="mb-0">
+                    <button
+                      onClick={() => handleTagClick(tag)}
+                      aria-pressed={selectedTag === tag}
+                      className={`py-1 text-sm text-left transition-colors ${
+                        selectedTag === tag
+                          ? 'text-gray-900 font-semibold'
+                          : 'text-gray-600 hover:text-primary-600'
+                      }`}
+                    >
+                      {tag}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          <div className="border-t border-gray-200 pt-6">
+            <h2 className="text-sm font-semibold mt-0 mb-2 text-gray-900">Contribute</h2>
+            <p className="text-sm text-gray-600 mb-0">
+              Have a metallography tip, case study, or technique to share?{' '}
+              <Link href="/contact" className="text-primary-600 hover:text-primary-700 underline underline-offset-2">
+                Contact us
+              </Link>
+              .
+            </p>
+          </div>
+        </aside>
+      </div>
     </>
   )
 }
 
-function PostImagePlaceholder() {
+function PostMeta({ post }: { post: BlogPost }) {
   return (
-    <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-gray-100 to-gray-200">
-      <Newspaper className="w-8 h-8 text-gray-300" />
-    </div>
+    <p className="text-sm text-gray-500 mb-1.5">
+      {post.category} · <time dateTime={post.published_at}>{formatPostDate(post.published_at)}</time>
+    </p>
   )
 }
 
-function FeaturedPostCard({ post, formatDate }: { post: BlogPost; formatDate: (date: string | null | undefined) => string }) {
+function LeadPost({ post, className }: { post: BlogPost; className: string }) {
   return (
-    <Link
-      href={`/blog/${post.slug}`}
-      className="group bg-white border border-gray-200 rounded-lg overflow-hidden hover:border-gray-300 hover:shadow-md transition-all duration-200"
-    >
-      <div className="relative w-full h-32 bg-gray-100">
-        {post.image ? (
-          <Image
-            src={post.image}
-            alt={post.title}
-            fill
-            className="object-cover group-hover:scale-105 transition-transform duration-300"
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          />
-        ) : (
-          <PostImagePlaceholder />
-        )}
-      </div>
-      <div className="p-3">
-        <div className="flex items-center gap-2 text-xs text-gray-500 mb-1.5">
-          <span className="px-2 py-0.5 bg-primary-50 text-primary-700 rounded-full font-semibold text-xs">
-            {post.category}
-          </span>
-        </div>
-        <h3 className="text-sm font-bold mb-1 text-gray-900 group-hover:text-primary-600 transition-colors line-clamp-2">
-          {post.title}
-        </h3>
-        <p className="text-xs text-gray-600 line-clamp-2">
-          {post.excerpt}
-        </p>
-      </div>
-    </Link>
-  )
-}
-
-function BlogPostCard({ 
-  post, 
-  formatDate, 
-  onTagClick 
-}: { 
-  post: BlogPost
-  formatDate: (date: string | null | undefined) => string
-  onTagClick: (tag: string) => void
-}) {
-  return (
-    <article className="group bg-white border border-gray-200 rounded-lg overflow-hidden hover:border-gray-300 hover:shadow-md transition-all duration-200">
-      <div className="flex flex-col sm:flex-row">
-        {/* Image */}
-        <Link href={`/blog/${post.slug}`} className="relative w-full sm:w-40 md:w-48 h-40 sm:h-auto flex-shrink-0 bg-gray-100 block">
-          {post.image ? (
-            <Image
-              src={post.image}
-              alt={post.title}
-              fill
-              className="object-cover group-hover:scale-105 transition-transform duration-300"
-              sizes="(max-width: 640px) 100vw, 192px"
-            />
-          ) : (
-            <PostImagePlaceholder />
-          )}
+    <article className={className}>
+      {post.image && (
+        <Link href={`/blog/${post.slug}`} tabIndex={-1} aria-hidden="true" className="relative block aspect-[16/9] mb-5 rounded overflow-hidden bg-gray-100">
+          <Image src={post.image} alt="" fill priority className="object-cover" sizes="(max-width: 1024px) 100vw, 800px" />
         </Link>
-        
-        {/* Content */}
-        <div className="flex-1 p-3 md:p-4">
-          {/* Meta Information */}
-          <div className="flex flex-wrap items-center gap-2 text-xs text-gray-500 mb-1.5">
-            <span className="px-2 py-0.5 bg-primary-50 text-primary-700 rounded-full text-xs font-semibold">
-              {post.category}
-            </span>
-            <div className="flex items-center gap-1">
-              <Calendar className="w-3 h-3" />
-              <time dateTime={post.published_at}>
-                {formatDate(post.published_at)}
-              </time>
-            </div>
-            {post.read_time && (
-              <div className="flex items-center gap-1">
-                <Clock className="w-3 h-3" />
-                <span>{post.read_time}</span>
-              </div>
-            )}
-          </div>
-          
-          {/* Title */}
-          <Link href={`/blog/${post.slug}`}>
-            <h2 className="text-base md:text-lg font-bold mb-1.5 text-gray-900 group-hover:text-primary-600 transition-colors line-clamp-2">
-              {post.title}
-            </h2>
-          </Link>
-          
-          {/* Excerpt */}
-          <p className="text-sm text-gray-600 mb-2 line-clamp-2 leading-snug">
-            {post.excerpt}
-          </p>
-
-          {/* Tags */}
-          {post.tags && post.tags.length > 0 && (
-            <div className="flex flex-wrap items-center gap-1.5 mb-2">
-              <Tag className="w-3 h-3 text-gray-400" />
-              {post.tags.slice(0, 3).map((tag) => (
-                <button
-                  key={tag}
-                  onClick={(e) => {
-                    e.preventDefault()
-                    onTagClick(tag)
-                  }}
-                  className="px-1.5 py-0.5 bg-gray-100 text-gray-600 rounded text-xs hover:bg-gray-200 transition-colors"
-                >
-                  {tag}
-                </button>
-              ))}
-              {post.tags.length > 3 && (
-                <span className="text-xs text-gray-400">+{post.tags.length - 3}</span>
-              )}
-            </div>
-          )}
-          
-          {/* Read More Link */}
-          <Link href={`/blog/${post.slug}`} className="text-primary-600 font-semibold text-xs inline-flex items-center gap-1 group-hover:gap-1.5 transition-all">
-            Read More
-            <ArrowRight className="w-3 h-3" />
-          </Link>
-        </div>
-      </div>
+      )}
+      <PostMeta post={post} />
+      <h2 className="text-2xl md:text-3xl font-bold leading-tight mt-0 mb-3">
+        <Link href={`/blog/${post.slug}`} className="text-gray-900 hover:text-primary-600 transition-colors">
+          {post.title}
+        </Link>
+      </h2>
+      <p className="text-gray-600 leading-relaxed mb-0">{post.excerpt}</p>
     </article>
   )
 }
 
+function PostRow({ post }: { post: BlogPost }) {
+  return (
+    <article className="flex gap-5 sm:gap-8 py-6 first:pt-0">
+      <div className="flex-1 min-w-0">
+        <PostMeta post={post} />
+        <h2 className="text-lg md:text-xl font-semibold leading-snug mt-0 mb-2">
+          <Link href={`/blog/${post.slug}`} className="text-gray-900 hover:text-primary-600 transition-colors">
+            {post.title}
+          </Link>
+        </h2>
+        <p className="text-sm md:text-base text-gray-600 leading-relaxed line-clamp-2 mb-0">{post.excerpt}</p>
+      </div>
+      {post.image && (
+        <Link href={`/blog/${post.slug}`} tabIndex={-1} aria-hidden="true" className="relative block w-24 sm:w-40 aspect-[4/3] self-start flex-shrink-0 rounded overflow-hidden bg-gray-100">
+          <Image src={post.image} alt="" fill className="object-cover" sizes="160px" />
+        </Link>
+      )}
+    </article>
+  )
+}

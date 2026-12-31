@@ -2,7 +2,6 @@
 
 import Script from 'next/script'
 import { Mail, MessageSquare } from 'lucide-react'
-import AnimateOnScroll from '@/components/AnimateOnScroll'
 
 export default function ContactPage() {
 
@@ -15,23 +14,21 @@ export default function ContactPage() {
       <div className="py-12">
         <div className="container-custom">
         {/* Header Section */}
-        <AnimateOnScroll animation="fadeInUp" duration={700} className="text-center mb-12">
+        <div className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl font-bold mb-4 text-gray-900">Contact Us</h1>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
             Have questions, feedback, or need assistance? We'd love to hear from you. 
             Get in touch and we'll respond as soon as possible.
           </p>
-        </AnimateOnScroll>
+        </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
           {/* Contact Information Cards */}
           <div className="lg:col-span-1 space-y-6">
-            <AnimateOnScroll animation="fadeInUp" delay={100} duration={600}>
+            <div>
               <div className="card">
                 <div className="flex items-start gap-4">
-                  <div className="p-3 bg-primary-100 rounded-lg">
-                    <Mail className="w-6 h-6 text-primary-600" />
-                  </div>
+                  <Mail className="w-5 h-5 mt-1 text-gray-500 flex-shrink-0" aria-hidden="true" />
                   <div>
                     <h3 className="text-lg font-semibold mb-2 text-gray-900">Email Us</h3>
                     <p className="text-gray-600 text-sm mb-2">
@@ -46,14 +43,12 @@ export default function ContactPage() {
                   </div>
                 </div>
               </div>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={200} duration={600}>
+            <div>
               <div className="card">
                 <div className="flex items-start gap-4">
-                  <div className="p-3 bg-primary-100 rounded-lg">
-                    <MessageSquare className="w-6 h-6 text-primary-600" />
-                  </div>
+                  <MessageSquare className="w-5 h-5 mt-1 text-gray-500 flex-shrink-0" aria-hidden="true" />
                   <div>
                     <h3 className="text-lg font-semibold mb-2 text-gray-900">General Inquiries</h3>
                     <p className="text-gray-600 text-sm">
@@ -62,10 +57,10 @@ export default function ContactPage() {
                   </div>
                 </div>
               </div>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={300} duration={600}>
-              <div className="card bg-gradient-to-br from-primary-50 to-primary-100 border-primary-200">
+            <div>
+              <div className="card bg-gray-50">
                 <h3 className="text-lg font-semibold mb-3 text-gray-900">Related Resources</h3>
                 <p className="text-gray-600 text-sm mb-4">
                   Before contacting us, you might find answers in our comprehensive guides and resources.
@@ -75,40 +70,40 @@ export default function ContactPage() {
                     href="/guides" 
                     className="block text-primary-600 hover:text-primary-700 font-medium text-sm"
                   >
-                    Browse Guides →
+                    Browse Guides
                   </a>
                   <a 
                     href="/resources" 
                     className="block text-primary-600 hover:text-primary-700 font-medium text-sm"
                   >
-                    View Resources →
+                    View Resources
                   </a>
                   <a 
                     href="/resources/troubleshooting-guide" 
                     className="block text-primary-600 hover:text-primary-700 font-medium text-sm"
                   >
-                    Troubleshooting Guide →
+                    Troubleshooting Guide
                   </a>
                 </div>
               </div>
-            </AnimateOnScroll>
+            </div>
           </div>
 
           {/* Contact Form */}
           <div className="lg:col-span-2">
-            <AnimateOnScroll animation="fadeInUp" delay={100} duration={600}>
+            <div>
               <div className="card">
                 <h2 className="text-2xl font-bold mb-6 text-gray-900">Send us a Message</h2>
                 
                 {/* HubSpot Form */}
                 <div className="hs-form-frame" data-region="na1" data-form-id="5cd9b8f2-0379-446e-be73-9c822e478231" data-portal-id="21334047"></div>
               </div>
-            </AnimateOnScroll>
+            </div>
           </div>
         </div>
 
         {/* Additional Information Section */}
-        <AnimateOnScroll animation="fadeInUp" delay={400} duration={600} className="mt-16">
+        <div className="mt-16">
           <div className="bg-gray-50 rounded-lg p-8">
             <h2 className="text-2xl font-bold mb-4 text-gray-900">Frequently Asked Questions</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
@@ -138,7 +133,7 @@ export default function ContactPage() {
               </div>
             </div>
           </div>
-        </AnimateOnScroll>
+        </div>
       </div>
     </div>
     </>

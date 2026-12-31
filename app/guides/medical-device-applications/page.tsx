@@ -2,7 +2,6 @@ import { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import GuideSideNav from '@/components/GuideSideNav';
-import AnimateOnScroll from '@/components/AnimateOnScroll';
 import GlossaryTermTooltip from '@/components/GlossaryTermTooltip';
 import MaterialTooltip from '@/components/MaterialTooltip';
 import ProductLink from '@/components/ProductLink';
@@ -76,7 +75,7 @@ export default function MedicalDeviceApplicationsPage() {
 
           {/* Content */}
           <div className="prose prose-lg max-w-none">
-            <AnimateOnScroll animation="fadeInUp" delay={0}>
+            <div>
               <section id="introduction" className="scroll-mt-24 mb-12">
                 <h2>Introduction to Medical Device Metallography</h2>
                 <p>
@@ -91,8 +90,8 @@ export default function MedicalDeviceApplicationsPage() {
                   and cobalt-chromium alloys), surface finish characterization, implant material evaluation, 
                   and compliance with medical device regulations.
                 </p>
-                <div className="bg-blue-50 border-l-4 border-blue-500 p-4 my-6">
-                  <p className="text-blue-800">
+                <div className="bg-primary-50 border-l-4 border-primary-500 p-4 my-6">
+                  <p className="text-primary-800">
                     <strong>Critical Considerations:</strong> Medical device metallography requires strict 
                     contamination control, detailed documentation for regulatory compliance, specialized 
                     techniques for surface analysis, and understanding of biocompatibility requirements. 
@@ -100,9 +99,9 @@ export default function MedicalDeviceApplicationsPage() {
                   </p>
                 </div>
               </section>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={100}>
+            <div>
               <section id="biocompatible-preparation" className="scroll-mt-24 mb-12">
                 <h2>Biocompatible Material Preparation</h2>
                 <p>
@@ -118,7 +117,7 @@ export default function MedicalDeviceApplicationsPage() {
                   corrosion resistance, and strength-to-weight ratio. Common alloys include commercially 
                   pure titanium (CP Ti) and <MaterialTooltip materialName="Titanium Grade 5 (Ti-6Al-4V)">Ti-6Al-4V</MaterialTooltip>.
                 </p>
-                <AnimateOnScroll animation="fadeInUp" delay={150}>
+                <div>
                   <div className="my-6 rounded-lg overflow-hidden max-w-2xl mx-auto">
                     <Image
                       src="/images/microstructures/Titanium+ZrB2, 400X (DIC).JPG"
@@ -131,7 +130,7 @@ export default function MedicalDeviceApplicationsPage() {
                     />
                     <p className="text-sm text-gray-600 mt-2 italic text-center">Titanium alloy microstructure, 400X magnification (DIC). Proper preparation reveals alpha and beta phases critical for implant performance.</p>
                   </div>
-                </AnimateOnScroll>
+                </div>
 
                 <h4>Preparation Considerations</h4>
                 <ul>
@@ -180,7 +179,7 @@ export default function MedicalDeviceApplicationsPage() {
                   and biocompatibility. The "L" designation indicates low carbon content, which minimizes 
                   sensitization.
                 </p>
-                <AnimateOnScroll animation="fadeInUp" delay={150}>
+                <div>
                   <div className="my-6 rounded-lg overflow-hidden max-w-2xl mx-auto">
                     <Image
                       src="/images/microstructures/431 Stainless steel, Kallings no. 2, 400X.JPG"
@@ -193,7 +192,7 @@ export default function MedicalDeviceApplicationsPage() {
                     />
                     <p className="text-sm text-gray-600 mt-2 italic text-center">Stainless steel microstructure, Kalling's No. 2 etchant, 400X magnification. Proper austenitic structure is essential for medical device biocompatibility.</p>
                   </div>
-                </AnimateOnScroll>
+                </div>
 
                 <h4>Preparation Considerations</h4>
                 <ul>
@@ -286,9 +285,9 @@ export default function MedicalDeviceApplicationsPage() {
                   <li>Consider using disposable consumables for critical samples</li>
                 </ul>
               </section>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={200}>
+            <div>
               <section id="surface-finish-requirements" className="scroll-mt-24 mb-12">
                 <h2>Surface Finish Requirements</h2>
                 <p>
@@ -401,9 +400,9 @@ export default function MedicalDeviceApplicationsPage() {
                   to identify contamination types.
                 </p>
               </section>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={300}>
+            <div>
               <section id="implant-characterization" className="scroll-mt-24 mb-12">
                 <h2>Implant Material Characterization</h2>
                 <p>
@@ -457,7 +456,7 @@ export default function MedicalDeviceApplicationsPage() {
                   <li>Pore shape and connectivity</li>
                   <li>Pore uniformity assessment</li>
                 </ul>
-                <AnimateOnScroll animation="fadeInUp" delay={150}>
+                <div>
                   <div className="my-6 rounded-lg overflow-hidden max-w-2xl mx-auto">
                     <Image
                       src="/images/microstructures/Polymer-graphite composite , 200X.JPG"
@@ -470,7 +469,7 @@ export default function MedicalDeviceApplicationsPage() {
                     />
                     <p className="text-sm text-gray-600 mt-2 italic text-center">Porous composite structure, 200X magnification. Proper preparation preserves pore structure for accurate analysis in medical implants.</p>
                   </div>
-                </AnimateOnScroll>
+                </div>
 
                 <h4>Preparation Challenges</h4>
                 <ul>
@@ -555,9 +554,9 @@ export default function MedicalDeviceApplicationsPage() {
                   <li>Proper heat treatment (for alloys)</li>
                 </ul>
               </section>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={400}>
+            <div>
               <section id="regulatory-compliance" className="scroll-mt-24 mb-12">
                 <h2>Regulatory Compliance Considerations</h2>
                 <p>
@@ -709,9 +708,9 @@ export default function MedicalDeviceApplicationsPage() {
                   <li>Updated documentation</li>
                 </ul>
               </section>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={500}>
+            <div>
               <section id="sample-preparation" className="scroll-mt-24 mb-12">
                 <h2>Specialized Sample Preparation Techniques</h2>
                 <p>
@@ -730,7 +729,7 @@ export default function MedicalDeviceApplicationsPage() {
                   <li>Document sectioning location and orientation</li>
                   <li>Maintain cleanliness to avoid contamination</li>
                 </ul>
-                <AnimateOnScroll animation="fadeInUp" delay={150}>
+                <div>
                   <div className="my-6 rounded-lg overflow-hidden max-w-xl mx-auto">
                     <Link 
                       href="https://www.metallographic.com/metallographic-equipment/precision-wafering.html"
@@ -750,7 +749,7 @@ export default function MedicalDeviceApplicationsPage() {
                     </Link>
                     <p className="text-sm text-gray-600 mt-2 italic text-center">Precision wafering equipment for low-damage sectioning of medical device samples. Essential for preserving delicate implant structures.</p>
                   </div>
-                </AnimateOnScroll>
+                </div>
                 <ProductLink 
                   productName="Precision Wafering Equipment"
                   href="https://www.metallographic.com/metallographic-equipment/precision-wafering.html"
@@ -768,7 +767,7 @@ export default function MedicalDeviceApplicationsPage() {
                   <li>Use mounting materials compatible with intended analysis</li>
                   <li>Ensure mounting doesn't introduce contamination</li>
                 </ul>
-                <AnimateOnScroll animation="fadeInUp" delay={150}>
+                <div>
                   <div className="my-6 rounded-lg overflow-hidden max-w-xl mx-auto">
                     <Link 
                       href="https://www.metallographic.com/metallographic-equipment/castable-mounting.html"
@@ -788,7 +787,7 @@ export default function MedicalDeviceApplicationsPage() {
                     </Link>
                     <p className="text-sm text-gray-600 mt-2 italic text-center">Vacuum mounting system for porous implant samples. Ensures proper resin infiltration without introducing artifacts.</p>
                   </div>
-                </AnimateOnScroll>
+                </div>
                 <ProductLink 
                   productName="Castable Mounting Systems"
                   href="https://www.metallographic.com/metallographic-equipment/castable-mounting.html"
@@ -807,7 +806,7 @@ export default function MedicalDeviceApplicationsPage() {
                   <li>Maintain flat surfaces for accurate measurements</li>
                   <li>Use clean, filtered polishing media</li>
                 </ul>
-                <AnimateOnScroll animation="fadeInUp" delay={150}>
+                <div>
                   <div className="my-6 rounded-lg overflow-hidden max-w-xl mx-auto">
                     <Link 
                       href="https://shop.metallographic.com/collections/polishing"
@@ -827,7 +826,7 @@ export default function MedicalDeviceApplicationsPage() {
                     </Link>
                     <p className="text-sm text-gray-600 mt-2 italic text-center">Diamond polishing compounds for medical device samples. Clean, filtered media is essential to avoid contamination.</p>
                   </div>
-                </AnimateOnScroll>
+                </div>
                 <ProductLink 
                   productName="Diamond Polishing Compounds"
                   href="https://shop.metallographic.com/collections/polishing"
@@ -860,9 +859,9 @@ export default function MedicalDeviceApplicationsPage() {
                   <li>Consider disposable consumables for critical samples</li>
                 </ul>
               </section>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={600}>
+            <div>
               <section id="standards-references" className="scroll-mt-24 mb-12">
                 <h2>Standards and References</h2>
                 
@@ -904,9 +903,9 @@ export default function MedicalDeviceApplicationsPage() {
                   <li>Regulatory guidance documents</li>
                 </ul>
               </section>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={700}>
+            <div>
               <section id="conclusion" className="scroll-mt-24 mb-12">
                 <h2>Conclusion</h2>
                 <p>
@@ -932,7 +931,7 @@ export default function MedicalDeviceApplicationsPage() {
                   </p>
                 </div>
               </section>
-            </AnimateOnScroll>
+            </div>
           </div>
         </div>
       </div>

@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { getStandardBySlug, getAllStandards, getStandardsByCategory } from '@/lib/content'
 import type { Metadata } from 'next'
-import { ExternalLink, BookOpen, FileText, Tag } from 'lucide-react'
+import { ExternalLink } from 'lucide-react'
 
 interface StandardPageProps {
   params: Promise<{
@@ -75,23 +75,6 @@ export async function generateMetadata({ params }: StandardPageProps): Promise<M
   }
 }
 
-const categoryColors: Record<string, string> = {
-  'Preparation': 'bg-blue-100 text-blue-700 border-blue-200',
-  'Etching': 'bg-purple-100 text-purple-700 border-purple-200',
-  'Analysis': 'bg-green-100 text-green-700 border-green-200',
-  'Testing': 'bg-orange-100 text-orange-700 border-orange-200',
-  'Documentation': 'bg-pink-100 text-pink-700 border-pink-200',
-  'Calibration': 'bg-yellow-100 text-yellow-700 border-yellow-200',
-  'Reference': 'bg-gray-100 text-gray-700 border-gray-200',
-}
-
-const organizationColors: Record<string, string> = {
-  'ASTM': 'bg-red-100 text-red-700 border-red-200',
-  'ISO': 'bg-blue-100 text-blue-700 border-blue-200',
-  'SAE': 'bg-green-100 text-green-700 border-green-200',
-  'ASME': 'bg-purple-100 text-purple-700 border-purple-200',
-}
-
 export default async function StandardPage({ params }: StandardPageProps) {
   const { slug } = await params
   const standard = getStandardBySlug(slug)
@@ -115,43 +98,14 @@ export default async function StandardPage({ params }: StandardPageProps) {
 
         {/* Header */}
         <header className="mb-8">
-          <div className="flex items-start justify-between mb-4">
-            <div className="flex-1">
-              <h1 className="text-4xl font-bold mb-2">{standard.standard}</h1>
-              <p className="text-2xl text-gray-700 mb-4">{standard.title}</p>
-            </div>
-            {standard.organization && (
-              <span className={`ml-4 px-4 py-2 rounded-lg text-sm font-semibold border ${
-                organizationColors[standard.organization] || 'bg-gray-100 text-gray-700 border-gray-200'
-              }`}>
-                {standard.organization}
-              </span>
-            )}
-          </div>
-
-          {/* Category and Tags */}
-          <div className="flex flex-wrap items-center gap-3">
-            {standard.category && (
-              <span className={`px-4 py-2 rounded-lg text-sm font-semibold border ${
-                categoryColors[standard.category] || 'bg-gray-100 text-gray-700 border-gray-200'
-              }`}>
-                {standard.category}
-              </span>
-            )}
-            {standard.tags && standard.tags.length > 0 && (
-              <div className="flex flex-wrap gap-2">
-                {standard.tags.map((tag, idx) => (
-                  <span
-                    key={idx}
-                    className="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs font-medium flex items-center gap-1"
-                  >
-                    <Tag className="w-3 h-3" />
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            )}
-          </div>
+          <h1 className="text-3xl md:text-4xl font-bold mb-2">{standard.standard}</h1>
+          <p className="text-xl text-gray-700 mb-3">{standard.title}</p>
+          <p className="text-sm text-gray-500 mb-0">
+            {[standard.organization, standard.category].filter(Boolean).join(' · ')}
+          </p>
+          {standard.tags && standard.tags.length > 0 && (
+            <p className="text-sm text-gray-500 mt-1 mb-0">Tags: {standard.tags.join(', ')}</p>
+          )}
         </header>
 
         {/* Main Content */}
@@ -159,9 +113,8 @@ export default async function StandardPage({ params }: StandardPageProps) {
           {/* Main Content Column */}
           <div className="lg:col-span-2 space-y-6">
             {/* Description */}
-            <div className="bg-white border-2 border-gray-200 rounded-lg p-6">
-              <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
-                <FileText className="w-5 h-5 text-primary-600" />
+            <div className="bg-white border border-gray-200 rounded-lg p-6">
+              <h2 className="text-xl font-semibold mb-4">
                 Description
               </h2>
               <p className="text-gray-700 leading-relaxed">{standard.description}</p>
@@ -169,9 +122,8 @@ export default async function StandardPage({ params }: StandardPageProps) {
 
             {/* Scope */}
             {standard.scope && (
-              <div className="bg-white border-2 border-gray-200 rounded-lg p-6">
-                <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
-                  <BookOpen className="w-5 h-5 text-primary-600" />
+              <div className="bg-white border border-gray-200 rounded-lg p-6">
+                <h2 className="text-xl font-semibold mb-4">
                   Scope
                 </h2>
                 <p className="text-gray-700 leading-relaxed">{standard.scope}</p>
@@ -180,7 +132,7 @@ export default async function StandardPage({ params }: StandardPageProps) {
 
             {/* Key Procedures */}
             {standard.key_procedures && standard.key_procedures.length > 0 && (
-              <div className="bg-white border-2 border-gray-200 rounded-lg p-6">
+              <div className="bg-white border border-gray-200 rounded-lg p-6">
                 <h2 className="text-xl font-semibold mb-4">Key Procedures</h2>
                 <ul className="space-y-2">
                   {standard.key_procedures.map((procedure, idx) => (
@@ -195,7 +147,7 @@ export default async function StandardPage({ params }: StandardPageProps) {
 
             {/* Applicable Materials */}
             {standard.applicable_materials && standard.applicable_materials.length > 0 && (
-              <div className="bg-white border-2 border-gray-200 rounded-lg p-6">
+              <div className="bg-white border border-gray-200 rounded-lg p-6">
                 <h2 className="text-xl font-semibold mb-4">Applicable Materials</h2>
                 <div className="flex flex-wrap gap-2">
                   {standard.applicable_materials.map((material, idx) => (
@@ -214,7 +166,7 @@ export default async function StandardPage({ params }: StandardPageProps) {
           {/* Sidebar */}
           <div className="space-y-6">
             {/* Links */}
-            <div className="bg-white border-2 border-gray-200 rounded-lg p-6">
+            <div className="bg-white border border-gray-200 rounded-lg p-6">
               <h3 className="text-lg font-semibold mb-4">Standard Information</h3>
               <div className="space-y-3">
                 {standard.official_url && (
@@ -249,7 +201,7 @@ export default async function StandardPage({ params }: StandardPageProps) {
 
             {/* Related Topics */}
             {standard.related_topics && standard.related_topics.length > 0 && (
-              <div className="bg-white border-2 border-gray-200 rounded-lg p-6">
+              <div className="bg-white border border-gray-200 rounded-lg p-6">
                 <h3 className="text-lg font-semibold mb-4">Related Topics</h3>
                 <div className="flex flex-wrap gap-2">
                   {standard.related_topics.map((topic, idx) => (
@@ -266,7 +218,7 @@ export default async function StandardPage({ params }: StandardPageProps) {
 
             {/* Related Standards */}
             {relatedStandards.length > 0 && (
-              <div className="bg-white border-2 border-gray-200 rounded-lg p-6">
+              <div className="bg-white border border-gray-200 rounded-lg p-6">
                 <h3 className="text-lg font-semibold mb-4">Related Standards</h3>
                 <div className="space-y-2">
                   {relatedStandards.map((related) => (

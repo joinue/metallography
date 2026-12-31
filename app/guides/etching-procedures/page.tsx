@@ -121,7 +121,7 @@ export default function EtchingProceduresGuide() {
                   attack creates height differences (relief) or changes in reflectivity, producing contrast 
                   that reveals the microstructure.
                 </p>
-                <div className="bg-blue-50 border-l-4 border-blue-600 p-4 my-6 rounded">
+                <div className="bg-primary-50 border-l-4 border-primary-600 p-4 my-6 rounded">
                   <p className="text-sm text-gray-700 mb-2">
                     <strong>Guide Structure:</strong> This guide covers the fundamentals of etching, from 
                     understanding <a href="#purpose-of-etching" className="text-primary-600 hover:underline font-semibold">why we etch</a> to 
@@ -570,7 +570,7 @@ export default function EtchingProceduresGuide() {
                   oxalic acid at 5 V, 30-60 s) is an alternative for difficult alloys.
                 </p>
 
-                <div className="bg-blue-50 border-l-4 border-blue-600 p-4 my-6 rounded">
+                <div className="bg-primary-50 border-l-4 border-primary-600 p-4 my-6 rounded">
                   <p className="text-sm text-gray-700">
                     For detailed material-specific etching procedures, see our material-specific guides:
                     <Link href="/guides/stainless-steel-preparation" className="text-primary-600 hover:underline font-semibold"> Stainless Steel</Link>, 
@@ -806,7 +806,7 @@ export default function EtchingProceduresGuide() {
               </section>
 
               {/* CTA Section */}
-              <div className="mt-16 bg-gradient-to-br from-primary-50 to-primary-100 rounded-lg p-8 text-center">
+              <div className="mt-16 bg-gray-50 rounded-lg p-8 text-center">
                 <h2 className="text-3xl font-bold mb-4 text-gray-900">Find the Right Etchant for Your Material</h2>
                 <p className="text-lg mb-6 text-gray-700">
                   Browse our etchant quick reference for common reagents, or shop pre-mixed etchants.

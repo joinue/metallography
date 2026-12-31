@@ -479,7 +479,7 @@ export default function BuilderPageLayout() {
       {/* Back Button */}
       <button
         onClick={handleBack}
-        className="fixed top-4 left-4 z-40 w-10 h-10 rounded-full bg-white shadow-lg border border-gray-200 flex items-center justify-center text-gray-700 hover:text-primary-600 hover:bg-gray-50 transition-all focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+        className="fixed top-4 left-4 z-40 w-10 h-10 rounded-md bg-white border border-gray-200 flex items-center justify-center text-gray-700 hover:text-primary-600 hover:bg-gray-50 transition-all focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
         aria-label="Go back to previous page"
       >
         <ArrowLeft className="w-5 h-5" />
@@ -498,13 +498,13 @@ export default function BuilderPageLayout() {
 
           {/* Info Banner - Only show on Step 1 */}
           {step === 1 && (
-            <div className="mb-4 bg-blue-50 border-l-4 border-blue-400 rounded-lg p-3">
+            <div className="mb-4 bg-primary-50 border-l-4 border-primary-400 rounded-lg p-3">
               <div className="flex items-start gap-2">
-                <Info className="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5" />
+                <Info className="w-4 h-4 text-primary-600 flex-shrink-0 mt-0.5" />
                 <div className="flex-1 min-w-0">
-                  <p className="text-xs text-blue-800 leading-relaxed">
+                  <p className="text-xs text-primary-800 leading-relaxed">
                     <span className="font-semibold">General Recommendations:</span> This tool provides general equipment types and consumables appropriate for your use case. For specific product recommendations, use this tool and send your results to one of our experts or{' '}
-                    <Link href="/quote" className="font-semibold text-blue-700 underline hover:text-blue-900">
+                    <Link href="/quote" className="font-semibold text-primary-700 underline hover:text-primary-900">
                       request a quote
                     </Link>
                     .
@@ -584,7 +584,7 @@ export default function BuilderPageLayout() {
               <div className="mt-6 flex flex-col sm:flex-row justify-center gap-3">
                 <button
                   onClick={() => setShowExpertReview(true)}
-                  className="px-6 py-3 text-sm rounded-full font-semibold bg-primary-600 text-white hover:bg-primary-700 transition-all duration-200 shadow-md hover:shadow-lg"
+                  className="px-6 py-3 text-sm rounded-md font-semibold bg-primary-600 text-white hover:bg-primary-700 transition-all duration-200"
                 >
                   Get Expert Review
                 </button>
@@ -617,7 +617,7 @@ export default function BuilderPageLayout() {
                     setRecommendations([])
                     handleStepChange(1)
                   }}
-                  className="px-6 py-3 text-sm rounded-full font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all duration-200"
+                  className="px-6 py-3 text-sm rounded-md font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all duration-200"
                 >
                   Start Over
                 </button>
@@ -642,7 +642,7 @@ export default function BuilderPageLayout() {
           {showScrollTop && (
             <button
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-              className="fixed bottom-6 right-6 z-30 w-12 h-12 rounded-full bg-primary-600 text-white shadow-lg hover:bg-primary-700 transition-all flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+              className="fixed bottom-6 right-6 z-30 w-12 h-12 rounded-md bg-primary-600 text-white hover:bg-primary-700 transition-all flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
               aria-label="Scroll to top"
             >
               <ArrowLeft className="w-5 h-5 transform rotate-90" />
@@ -693,7 +693,7 @@ export default function BuilderPageLayout() {
                 </button>
                 <button
                   onClick={handleSendToExpertBeforeBack}
-                  className="px-6 py-2 text-sm rounded-lg font-semibold bg-primary-600 text-white hover:bg-primary-700 shadow-md hover:shadow-lg transition-all duration-200"
+                  className="px-6 py-2 text-sm rounded-lg font-semibold bg-primary-600 text-white hover:bg-primary-700 transition-all duration-200"
                 >
                   Yes, Send to Expert
                 </button>
@@ -870,7 +870,7 @@ export default function BuilderPageLayout() {
                     disabled={!canSubmitReview()}
                     className={`px-6 py-2 text-sm rounded-lg font-semibold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500 ${
                       canSubmitReview()
-                        ? 'bg-primary-600 text-white hover:bg-primary-700 shadow-md hover:shadow-lg'
+                        ? 'bg-primary-600 text-white hover:bg-primary-700'
                         : 'bg-gray-300 text-gray-500 cursor-not-allowed'
                     }`}
                   >
@@ -879,8 +879,8 @@ export default function BuilderPageLayout() {
                 </div>
               </form>
               
-              <div className="mt-4 p-3 bg-blue-50 border border-blue-200 rounded-lg">
-                <p className="text-xs text-blue-800">
+              <div className="mt-4 p-3 bg-primary-50 border border-primary-200 rounded-lg">
+                <p className="text-xs text-primary-800">
                   <strong>Note:</strong> Clicking "Open Email Client" will open your default email application with a pre-filled message 
                   {hasFormData() 
                     ? ' containing all your lab builder information. You can review and edit the email before sending it to our sales team.'

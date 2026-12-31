@@ -734,7 +734,7 @@ export default function CommonEtchantsGuidePage() {
             <h2 className="text-2xl font-semibold mb-4">Preview</h2>
 
             <div className="space-y-6">
-              <div className="bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
+              <div className="bg-primary-50 border-l-4 border-primary-500 p-4 rounded">
                 <p className="text-sm text-gray-700">
                   <strong>Note:</strong> Etchants marked with <span className="text-primary-600 font-semibold">(Available as pre-mixed solution)</span> are available commercially as pre-mixed solutions.
                   Other etchants are commonly used in practice and can be prepared in-house.

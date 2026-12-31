@@ -226,7 +226,7 @@ export default function MoldCompatibilityChecker() {
                 </div>
               </div>
 
-              <div className="mt-6 p-4 bg-blue-50 rounded">
+              <div className="mt-6 p-4 bg-primary-50 rounded">
                 <p className="text-sm text-gray-700">
                   <strong>Note:</strong> Clearance requirements (2mm on each side) ensure proper mounting material 
                   flow and prevent edge issues. For irregularly shaped samples, use the largest cross-sectional 
@@ -271,7 +271,7 @@ export default function MoldCompatibilityChecker() {
           </div>
 
           <div className="mt-6 bg-primary-600 text-white rounded-lg p-6 text-center">
-            <h3 className="text-lg font-semibold mb-2">Shop Mounting Equipment</h3>
+            <h3 className="text-lg font-semibold mb-2 text-white">Shop Mounting Equipment</h3>
             <p className="text-primary-100 text-sm mb-4">
               Purchase mounting presses and molds from our online shop.
             </p>
@@ -279,7 +279,7 @@ export default function MoldCompatibilityChecker() {
               href="https://metallographic.com/metallographic-equipment/compression-mounting.html"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-white text-primary-600 px-6 py-2.5 rounded-full font-semibold hover:bg-gray-100 transition-all duration-200 inline-block text-sm shadow-lg hover:shadow-xl hover:scale-105"
+              className="bg-white text-primary-600 px-6 py-2.5 rounded-md font-semibold hover:bg-gray-100 transition-all duration-200 inline-block text-sm hover:scale-105"
             >
               Shop Mounting Equipment →
             </a>

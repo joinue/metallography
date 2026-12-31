@@ -2,87 +2,13 @@
 
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
-import { Search, Filter, X, ChevronDown, ChevronLeft, ChevronRight, Settings, Layers } from 'lucide-react'
+import { Search, Filter, X, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react'
 import { filterMaterials } from '@/lib/materials-client'
 import type { MaterialSummary } from '@/lib/content-types'
 
 const ITEMS_PER_PAGE = 24
 
 // Color mapping for material categories based on microstructure/appearance
-function getCategoryBadgeColors(category: string): { bg: string; text: string; border: string } {
-  const categoryLower = category.toLowerCase()
-  
-  if (categoryLower.includes('carbon steel') || categoryLower.includes('steel')) {
-    return {
-      bg: 'bg-slate-100',
-      text: 'text-slate-700',
-      border: 'border-slate-300'
-    }
-  }
-  if (categoryLower.includes('stainless')) {
-    return {
-      bg: 'bg-gray-100',
-      text: 'text-gray-700',
-      border: 'border-gray-300'
-    }
-  }
-  if (categoryLower.includes('aluminum') || categoryLower.includes('aluminium')) {
-    return {
-      bg: 'bg-blue-50',
-      text: 'text-blue-700',
-      border: 'border-blue-200'
-    }
-  }
-  if (categoryLower.includes('titanium')) {
-    return {
-      bg: 'bg-cyan-50',
-      text: 'text-cyan-700',
-      border: 'border-cyan-200'
-    }
-  }
-  if (categoryLower.includes('nickel')) {
-    return {
-      bg: 'bg-indigo-50',
-      text: 'text-indigo-700',
-      border: 'border-indigo-200'
-    }
-  }
-  if (categoryLower.includes('copper') || categoryLower.includes('brass') || categoryLower.includes('bronze')) {
-    return {
-      bg: 'bg-amber-50',
-      text: 'text-amber-700',
-      border: 'border-amber-200'
-    }
-  }
-  if (categoryLower.includes('magnesium')) {
-    return {
-      bg: 'bg-lime-50',
-      text: 'text-lime-700',
-      border: 'border-lime-200'
-    }
-  }
-  if (categoryLower.includes('composite')) {
-    return {
-      bg: 'bg-orange-50',
-      text: 'text-orange-700',
-      border: 'border-orange-200'
-    }
-  }
-  if (categoryLower.includes('ceramic')) {
-    return {
-      bg: 'bg-stone-50',
-      text: 'text-stone-700',
-      border: 'border-stone-200'
-    }
-  }
-  // Default fallback
-  return {
-    bg: 'bg-primary-50',
-    text: 'text-primary-700',
-    border: 'border-primary-200'
-  }
-}
-
 export default function MaterialsClient({ materials }: { materials: MaterialSummary[] }) {
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedCategory, setSelectedCategory] = useState<string>('All')
@@ -217,7 +143,7 @@ export default function MaterialsClient({ materials }: { materials: MaterialSumm
                 <Filter className="w-4 h-4 text-gray-600" />
                 <span className="font-medium text-gray-700">Filters</span>
                 {selectedCategory !== 'All' && (
-                  <span className="px-2 py-0.5 bg-primary-600 text-white text-xs font-semibold rounded-full">
+                  <span className="px-2 py-0.5 bg-primary-600 text-white text-xs font-semibold rounded">
                     1
                   </span>
                 )}
@@ -272,7 +198,7 @@ export default function MaterialsClient({ materials }: { materials: MaterialSumm
           {/* Active Filters Summary - Mobile */}
           {selectedCategory !== 'All' && (
             <div className="md:hidden flex flex-wrap gap-2">
-              <span className="inline-flex items-center gap-1 px-3 py-1 bg-primary-100 text-primary-700 rounded-full text-sm font-medium">
+              <span className="inline-flex items-center gap-1 px-3 py-1 bg-primary-100 text-primary-700 rounded text-sm font-medium">
                 {selectedCategory}
                 <button
                   onClick={() => updateCategory('All')}
@@ -336,29 +262,17 @@ export default function MaterialsClient({ materials }: { materials: MaterialSumm
                 <Link
                   key={material.id}
                   href={`/materials/${material.slug || material.id}`}
-                  className="bg-white border-2 border-gray-200 rounded-lg p-4 md:p-6 hover:border-gray-300 hover:shadow-lg transition-all duration-200 group"
+                  className="bg-white border border-gray-200 rounded-md p-4 md:p-5 hover:border-gray-400 transition-colors group"
                 >
-                  {/* Category badge */}
-                  <div className="mb-3">
-                    {(() => {
-                      const colors = getCategoryBadgeColors(material.category)
-                      return (
-                        <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium ${colors.bg} ${colors.text} border ${colors.border}`}>
-                          {material.category}
-                        </span>
-                      )
-                    })()}
-                  </div>
-
-                  <h3 className="text-xl font-semibold mb-3 text-gray-900 group-hover:text-primary-600 transition-colors">
+                  <p className="text-xs text-gray-500 mb-1">{material.category}</p>
+                  <h3 className="text-lg font-semibold mt-0 mb-3 text-gray-900 group-hover:text-primary-600 transition-colors">
                     {material.name}
                   </h3>
                   
-                  <div className="space-y-2 text-sm mb-4">
+                  <div className="space-y-2 text-sm">
                     {material.hardness && (
                       <div className="flex items-center justify-between gap-3">
                         <span className="text-gray-500 flex items-center gap-1.5">
-                          <Settings className="w-3.5 h-3.5 text-gray-400" />
                           Hardness:
                         </span>
                         <span className="font-medium text-gray-900">{material.hardness}</span>
@@ -366,18 +280,10 @@ export default function MaterialsClient({ materials }: { materials: MaterialSumm
                     )}
                     <div className="flex items-center justify-between gap-3">
                       <span className="text-gray-500 flex items-center gap-1.5 flex-shrink-0">
-                        <Layers className="w-3.5 h-3.5 text-gray-400" />
                         Microstructure:
                       </span>
                       <span className="font-medium text-gray-900 text-right">{material.microstructure}</span>
                     </div>
-                  </div>
-
-                  <div className="mt-4 pt-4 border-t border-gray-200">
-                    <span className="text-primary-600 font-medium text-sm inline-flex items-center gap-1 group-hover:gap-2 transition-all">
-                      View Details
-                      <ChevronRight className="w-4 h-4" />
-                    </span>
                   </div>
                 </Link>
               ))}
@@ -392,7 +298,7 @@ export default function MaterialsClient({ materials }: { materials: MaterialSumm
                   className={`px-4 py-2 rounded-lg border transition-colors flex items-center gap-1 ${
                     currentPage === 1
                       ? 'bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed'
-                      : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50 hover:border-primary-400'
+                      : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50 hover:border-gray-400'
                   }`}
                 >
                   <ChevronLeft className="w-4 h-4" />
@@ -454,7 +360,7 @@ export default function MaterialsClient({ materials }: { materials: MaterialSumm
                           className={`px-4 py-2 rounded-lg border transition-colors ${
                             currentPage === page
                               ? 'bg-primary-600 text-white border-primary-600 font-semibold'
-                              : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50 hover:border-primary-400'
+                              : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50 hover:border-gray-400'
                           }`}
                         >
                           {page}
@@ -470,7 +376,7 @@ export default function MaterialsClient({ materials }: { materials: MaterialSumm
                   className={`px-4 py-2 rounded-lg border transition-colors flex items-center gap-1 ${
                     currentPage === totalPages
                       ? 'bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed'
-                      : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50 hover:border-primary-400'
+                      : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50 hover:border-gray-400'
                   }`}
                 >
                   <span className="hidden sm:inline">Next</span>

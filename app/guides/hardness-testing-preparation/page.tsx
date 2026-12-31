@@ -92,7 +92,7 @@ export default function HardnessTestingPreparationGuide() {
                 can lead to inaccurate readings, inconsistent results, and invalid test data. This guide covers the 
                 specific requirements for preparing samples for various hardness testing methods.
               </p>
-              <div className="bg-blue-50 border-l-4 border-blue-600 p-4 my-6 rounded">
+              <div className="bg-primary-50 border-l-4 border-primary-600 p-4 my-6 rounded">
                 <p className="text-sm text-gray-700 mb-2">
                   <strong>Key Principle:</strong> Hardness testing requires a flat, smooth, scratch-free surface that 
                   accurately represents the material being tested. The preparation must not alter the material's 
@@ -533,7 +533,7 @@ export default function HardnessTestingPreparationGuide() {
                 <li><strong>Depth range:</strong> Prepare surface to allow testing through the entire case depth</li>
               </ul>
 
-              <div className="bg-blue-50 border-l-4 border-blue-600 p-4 my-6 rounded">
+              <div className="bg-primary-50 border-l-4 border-primary-600 p-4 my-6 rounded">
                 <p className="text-sm text-gray-700 mb-2">
                   <strong>Knoop Testing:</strong> Knoop microhardness testing is often preferred for case depth 
                   measurements because the elongated indenter allows testing closer to edges and provides better 

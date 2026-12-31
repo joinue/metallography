@@ -5,23 +5,6 @@ import Link from 'next/link'
 import { Search, BookOpen, ExternalLink, Filter, X, ChevronDown } from 'lucide-react'
 import type { Standard } from '@/lib/content-types'
 
-const categoryColors: Record<string, string> = {
-  'Preparation': 'bg-blue-100 text-blue-700',
-  'Etching': 'bg-purple-100 text-purple-700',
-  'Analysis': 'bg-green-100 text-green-700',
-  'Testing': 'bg-orange-100 text-orange-700',
-  'Documentation': 'bg-pink-100 text-pink-700',
-  'Calibration': 'bg-yellow-100 text-yellow-700',
-  'Reference': 'bg-gray-100 text-gray-700',
-}
-
-const organizationColors: Record<string, string> = {
-  'ASTM': 'bg-red-100 text-red-700',
-  'ISO': 'bg-blue-100 text-blue-700',
-  'SAE': 'bg-green-100 text-green-700',
-  'ASME': 'bg-purple-100 text-purple-700',
-}
-
 export default function StandardsClient({ standards }: { standards: Standard[] }) {
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedCategory, setSelectedCategory] = useState<string>('All')
@@ -186,7 +169,7 @@ export default function StandardsClient({ standards }: { standards: Standard[] }
                 <Filter className="w-4 h-4 text-gray-600" />
                 <span className="font-medium text-gray-700">Filters</span>
                 {((selectedOrganization !== 'All') || (selectedCategory !== 'All')) && (
-                  <span className="px-2 py-0.5 bg-primary-600 text-white text-xs font-semibold rounded-full">
+                  <span className="px-2 py-0.5 bg-primary-600 text-white text-xs font-semibold rounded">
                     {[selectedOrganization !== 'All' ? 1 : 0, selectedCategory !== 'All' ? 1 : 0].reduce((a, b) => a + b, 0)}
                   </span>
                 )}
@@ -283,7 +266,7 @@ export default function StandardsClient({ standards }: { standards: Standard[] }
           {((selectedOrganization !== 'All') || (selectedCategory !== 'All')) && (
             <div className="md:hidden flex flex-wrap gap-2">
               {selectedOrganization !== 'All' && (
-                <span className="inline-flex items-center gap-1 px-3 py-1 bg-primary-100 text-primary-700 rounded-full text-sm font-medium">
+                <span className="inline-flex items-center gap-1 px-3 py-1 bg-primary-100 text-primary-700 rounded text-sm font-medium">
                   {selectedOrganization}
                   <button
                     onClick={() => setSelectedOrganization('All')}
@@ -294,7 +277,7 @@ export default function StandardsClient({ standards }: { standards: Standard[] }
                 </span>
               )}
               {selectedCategory !== 'All' && (
-                <span className="inline-flex items-center gap-1 px-3 py-1 bg-primary-100 text-primary-700 rounded-full text-sm font-medium">
+                <span className="inline-flex items-center gap-1 px-3 py-1 bg-primary-100 text-primary-700 rounded text-sm font-medium">
                   {selectedCategory}
                   <button
                     onClick={() => setSelectedCategory('All')}
@@ -319,65 +302,36 @@ export default function StandardsClient({ standards }: { standards: Standard[] }
         {filteredStandards.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
             {filteredStandards.map(standard => (
-              <Link
+              <article
                 key={standard.id}
-                href={`/standards/${standard.slug || standard.id}`}
-                className="bg-white border-2 border-gray-200 rounded-lg p-4 md:p-6 hover:border-primary-400 hover:shadow-lg transition-all duration-200 group"
+                className="relative bg-white border border-gray-200 rounded-md p-4 md:p-5 hover:border-gray-400 transition-colors group flex flex-col"
               >
-                <div className="flex items-start justify-between gap-2 mb-2">
-                  <h3 className="text-lg md:text-xl font-semibold text-gray-900 group-hover:text-primary-600 transition-colors flex-1">
+                <h3 className="text-lg font-semibold mb-1">
+                  {/* The link covers the whole card; the official-page link sits above it */}
+                  <Link
+                    href={`/standards/${standard.slug || standard.id}`}
+                    className="text-gray-900 group-hover:text-primary-600 transition-colors after:absolute after:inset-0"
+                  >
                     {standard.standard}
-                  </h3>
-                  {standard.organization && (
-                    <span className={`px-2 py-0.5 md:px-2 md:py-1 rounded text-xs font-semibold flex-shrink-0 ${
-                      organizationColors[standard.organization] || 'bg-gray-100 text-gray-700'
-                    }`}>
-                      {standard.organization}
-                    </span>
-                  )}
-                </div>
-                
-                <p className="text-sm font-medium text-gray-700 mb-2 line-clamp-2">
-                  {standard.title}
-                </p>
-                
-                <p className="text-sm text-gray-600 mb-3 line-clamp-2 md:line-clamp-3">
-                  {standard.description}
-                </p>
-
-                <div className="flex items-center gap-2 mb-3 flex-wrap">
-                  {standard.category && (
-                    <span className={`px-2 py-0.5 md:px-3 md:py-1 rounded-full text-xs font-semibold ${
-                      categoryColors[standard.category] || 'bg-gray-100 text-gray-700'
-                    }`}>
-                      {standard.category}
-                    </span>
-                  )}
-                  {standard.tags && standard.tags.length > 0 && (
-                    <span className="text-xs text-gray-500">
-                      {standard.tags.length} tag{standard.tags.length !== 1 ? 's' : ''}
-                    </span>
-                  )}
-                </div>
-
-                <div className="pt-3 border-t border-gray-200 flex items-center justify-between">
-                  <span className="text-primary-600 font-medium text-sm group-hover:underline">
-                    View Details →
-                  </span>
+                  </Link>
+                </h3>
+                <p className="text-sm font-medium text-gray-700 mb-2 line-clamp-2">{standard.title}</p>
+                <p className="text-sm text-gray-600 mb-3 line-clamp-2 md:line-clamp-3">{standard.description}</p>
+                <div className="mt-auto flex items-center justify-between text-xs text-gray-500">
+                  <span>{[standard.organization, standard.category].filter(Boolean).join(' · ')}</span>
                   {standard.official_url && (
-                    <Link
+                    <a
                       href={standard.official_url}
-                      onClick={(e) => e.stopPropagation()}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-gray-400 hover:text-primary-600 transition-colors"
-                      title="Official standard page"
+                      className="relative z-10 text-gray-500 hover:text-primary-600 transition-colors inline-flex items-center gap-1"
                     >
-                      <ExternalLink className="w-4 h-4" />
-                    </Link>
+                      Official page
+                      <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                    </a>
                   )}
                 </div>
-              </Link>
+              </article>
             ))}
           </div>
         ) : (

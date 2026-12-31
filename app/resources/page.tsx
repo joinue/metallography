@@ -3,8 +3,7 @@
 import Link from 'next/link'
 import { useState, useEffect, Suspense } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
-import { Search, FileText, BarChart3, BookOpen, AlertCircle, ChevronRight, Scale, Shield, Eye, PlayCircle, NotebookPen } from 'lucide-react'
-import AnimatedCard from '@/components/AnimatedCard'
+import { Search, FileText, BarChart3, BookOpen, AlertCircle, Scale, Shield, Eye, PlayCircle, NotebookPen } from 'lucide-react'
 
 // Resource categories in order
 const categoryOrder = ['Checklists & Quick References', 'Reference Charts', 'Preparation Guides', 'Video Resources', 'Troubleshooting']
@@ -225,10 +224,10 @@ function ResourcesPageContent() {
               <button
                 key={category}
                 onClick={() => handleCategoryChange(category)}
-                className={`px-4 sm:px-5 py-2 sm:py-2.5 rounded-full font-semibold text-xs sm:text-sm transition-colors duration-200 whitespace-nowrap flex-shrink-0 ${
+                className={`px-3 sm:px-4 py-2 rounded-md font-medium text-sm transition-colors duration-200 whitespace-nowrap flex-shrink-0 ${
                   selectedCategory === category
-                    ? 'bg-primary-600 text-white'
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                    ? 'bg-gray-900 text-white'
+                    : 'text-gray-700 hover:bg-gray-100'
                 }`}
               >
                 {category}
@@ -247,9 +246,9 @@ function ResourcesPageContent() {
               
               return (
                 <section key={category} className="scroll-mt-24">
-                  <div className="flex items-center gap-2 sm:gap-3 mb-2 sm:mb-3 md:mb-4">
-                    <h2 className="text-xl sm:text-2xl font-bold text-gray-900">{category}</h2>
-                    <span className="text-xs sm:text-sm text-gray-500">({categoryResources.length} {categoryResources.length === 1 ? 'resource' : 'resources'})</span>
+                  <div className="flex items-baseline gap-3 mt-10 mb-1">
+                    <h2 className="text-xl sm:text-2xl font-bold text-gray-900 m-0">{category}</h2>
+                    <span className="text-xs sm:text-sm text-gray-500">{categoryResources.length} {categoryResources.length === 1 ? 'resource' : 'resources'}</span>
                   </div>
                   {category === 'Checklists & Quick References' && (
                     <p className="text-xs sm:text-sm text-gray-600 mb-3 sm:mb-4 md:mb-5 max-w-3xl">
@@ -277,7 +276,7 @@ function ResourcesPageContent() {
                     </p>
                   )}
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-                    {categoryResources.map((resource, index) => {
+                    {categoryResources.map((resource) => {
                       // Handle special cases: standards, glossary (externalUrl)
                       const href = (resource as any).externalUrl 
                         ? (resource as any).externalUrl 
@@ -285,34 +284,18 @@ function ResourcesPageContent() {
                           ? '/standards' 
                           : `/resources/${resource.slug}`
                       return (
-                      <AnimatedCard key={resource.slug} index={index} animation="fadeInUp" duration={500}>
-                        <Link 
+                      <Link key={resource.slug} 
                           href={href}
-                          className="card hover:border-gray-300 group p-4 sm:p-6"
+                          className="card group p-4 sm:p-5"
                         >
-                        <div className="flex items-start justify-between mb-2 sm:mb-3">
-                          <div className="flex items-center gap-2 flex-wrap">
-                            {resource.icon && (
-                              <resource.icon className="w-4 h-4 sm:w-5 sm:h-5 text-primary-600 flex-shrink-0" />
-                            )}
-                            <span className="text-xs font-semibold text-primary-600 uppercase tracking-wide bg-primary-50 px-2 py-1 rounded">
-                              {resource.type}
-                            </span>
-                          </div>
-                          <span className="text-xs text-gray-500">Free</span>
-                        </div>
-                        <h3 className="text-lg sm:text-xl font-semibold mb-2 sm:mb-3 text-gray-900 group-hover:text-primary-600 transition-colors">
+                        <p className="text-xs text-gray-500 mb-1">{resource.type}</p>
+                        <h3 className="text-lg font-semibold mt-0 mb-1 text-gray-900 group-hover:text-primary-600 transition-colors">
                           {resource.title}
                         </h3>
-                        <p className="text-gray-600 text-sm leading-relaxed mb-3 sm:mb-4">
+                        <p className="text-gray-600 text-sm leading-relaxed mb-0">
                           {resource.description}
                         </p>
-                        <span className="text-primary-600 font-semibold text-xs sm:text-sm inline-flex items-center gap-1 group-hover:gap-2 transition-all">
-                          View Resource
-                          <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4" />
-                        </span>
                         </Link>
-                      </AnimatedCard>
                       )
                     })}
                   </div>
@@ -323,7 +306,7 @@ function ResourcesPageContent() {
         ) : (
           // Show filtered resources in grid when a specific category is selected
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-4 sm:mb-8 md:mb-12">
-            {filteredResources.map((resource, index) => {
+            {filteredResources.map((resource) => {
               // Handle special cases: standards, glossary (externalUrl)
               const href = (resource as any).externalUrl 
                 ? (resource as any).externalUrl 
@@ -331,34 +314,18 @@ function ResourcesPageContent() {
                   ? '/standards' 
                   : `/resources/${resource.slug}`
               return (
-              <AnimatedCard key={resource.slug} index={index} animation="fadeInUp" duration={500}>
-                <Link 
+              <Link key={resource.slug} 
                   href={href}
-                  className="card hover:border-gray-300 group p-4 sm:p-6"
+                  className="card group p-4 sm:p-5"
                 >
-                <div className="flex items-start justify-between mb-2 sm:mb-3">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    {resource.icon && (
-                      <resource.icon className="w-4 h-4 sm:w-5 sm:h-5 text-primary-600 flex-shrink-0" />
-                    )}
-                    <span className="text-xs font-semibold text-primary-600 uppercase tracking-wide bg-primary-50 px-2 py-1 rounded">
-                      {resource.type}
-                    </span>
-                  </div>
-                  <span className="text-xs text-gray-500">Free</span>
-                </div>
-                <h3 className="text-lg sm:text-xl font-semibold mb-2 sm:mb-3 text-gray-900 group-hover:text-primary-600 transition-colors">
+                <p className="text-xs text-gray-500 mb-1">{resource.type}</p>
+                <h3 className="text-lg font-semibold mt-0 mb-1 text-gray-900 group-hover:text-primary-600 transition-colors">
                   {resource.title}
                 </h3>
-                <p className="text-gray-600 text-sm leading-relaxed mb-3 sm:mb-4">
+                <p className="text-gray-600 text-sm leading-relaxed mb-0">
                   {resource.description}
                 </p>
-                <span className="text-primary-600 font-semibold text-xs sm:text-sm inline-flex items-center gap-1 group-hover:gap-2 transition-all">
-                  View Resource
-                  <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4" />
-                </span>
                 </Link>
-              </AnimatedCard>
               )
             })}
           </div>

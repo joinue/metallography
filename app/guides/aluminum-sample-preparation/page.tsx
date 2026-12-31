@@ -3,7 +3,6 @@ import Image from 'next/image'
 import ProductLink from '@/components/ProductLink'
 import GuideSideNav from '@/components/GuideSideNav'
 import Link from 'next/link'
-import AnimateOnScroll from '@/components/AnimateOnScroll'
 import MaterialTooltip from '@/components/MaterialTooltip'
 import { getGuideMetadata, getGuideStructuredData, getGuideBySlug } from '@/lib/guide-seo'
 
@@ -75,7 +74,7 @@ export default function AluminumGuide() {
 
           {/* Content */}
           <div className="prose prose-lg max-w-none">
-            <AnimateOnScroll animation="fadeInUp" delay={0}>
+            <div>
               <section id="introduction" className="scroll-mt-24">
                 <h2>Introduction</h2>
                 <p>
@@ -86,7 +85,7 @@ export default function AluminumGuide() {
                   artifacts such as deformation, scratches, or contamination. This guide will walk you 
                   through the complete preparation process.
                 </p>
-                <AnimateOnScroll animation="fadeInUp" delay={100}>
+                <div>
                   <div className="my-6 rounded-lg overflow-hidden max-w-2xl mx-auto">
                     <Image
                       src="/images/microstructures/Aluminum-silicon, Kellers, 400X.JPG"
@@ -99,16 +98,16 @@ export default function AluminumGuide() {
                     />
                     <p className="text-sm text-gray-600 mt-2 italic text-center">Aluminum-silicon alloy, Keller's reagent, 400X magnification. This image demonstrates the proper microstructure revealed through correct preparation techniques.</p>
                   </div>
-                </AnimateOnScroll>
+                </div>
                 <p>
                   Aluminum can be challenging due to its softness and tendency to deform easily. The key 
                   is to use appropriate abrasives, maintain light pressure, and avoid over-polishing which 
                   can introduce relief and smearing.
                 </p>
               </section>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={50}>
+            <div>
               <section id="sectioning" className="scroll-mt-24">
                 <h2>Sectioning</h2>
                 <p>
@@ -121,7 +120,7 @@ export default function AluminumGuide() {
                   For the lowest possible damage layer, a precision (low-speed) saw with a thin blade and
                   controlled load is also an option.
                 </p>
-                <AnimateOnScroll animation="fadeInUp" delay={100}>
+                <div>
                   <div className="my-6 rounded-lg overflow-hidden max-w-xl mx-auto">
                     <Link 
                       href="https://shop.metallographic.com/collections/abrasive-blades"
@@ -141,7 +140,7 @@ export default function AluminumGuide() {
                     </Link>
                     <p className="text-sm text-gray-600 mt-2 italic text-center">Soft-bond abrasive cut-off blades formulated for soft non-ferrous metals (aluminum, copper, brass). Thin blades (0.5-1.0 mm) minimize heat generation and deformation.</p>
                   </div>
-                </AnimateOnScroll>
+                </div>
               <ul>
                 <li>Use a <strong>soft-bond abrasive blade formulated for soft non-ferrous metals</strong> (aluminum, copper, brass). Do <em>not</em> substitute a hard non-ferrous (titanium-class) blade or any steel-class blade — the bond chemistry is wrong and the blade will glaze or load.</li>
                 <li>Use a thin abrasive cut-off wheel (0.5-1.0 mm thickness)</li>
@@ -156,9 +155,9 @@ export default function AluminumGuide() {
                   description="Soft-bond abrasive blades formulated for soft non-ferrous metals — aluminum, copper, and brass"
                 />
               </section>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={50}>
+            <div>
               <section id="mounting" className="scroll-mt-24">
                 <h2>Mounting</h2>
               <p>
@@ -182,9 +181,9 @@ export default function AluminumGuide() {
                 <li>Cold mounting avoids heat that could affect aluminum microstructure</li>
               </ol>
               </section>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={50}>
+            <div>
               <section id="grinding" className="scroll-mt-24">
                 <h2>Grinding</h2>
               <p>
@@ -205,7 +204,7 @@ export default function AluminumGuide() {
                 for embedded particles after fine grinding. The sequence below uses SiC as the most widely
                 stocked option:
               </p>
-                <AnimateOnScroll animation="fadeInUp" delay={100}>
+                <div>
                   <div className="my-6 rounded-lg overflow-hidden max-w-xl mx-auto">
                     <Link 
                       href="https://shop.metallographic.com/collections/sic-grinding"
@@ -225,7 +224,7 @@ export default function AluminumGuide() {
                     </Link>
                     <p className="text-sm text-gray-600 mt-2 italic text-center">Silicon carbide (SiC) grinding papers in various grit sizes (240, 400, 600) for progressive grinding. Rotate sample 90° between each grit to ensure complete scratch removal.</p>
                   </div>
-                </AnimateOnScroll>
+                </div>
               <h3>Grinding Sequence</h3>
               <ol>
                 <li><strong>240 grit:</strong> Planar step — remove sectioning damage and establish flatness (30-60 seconds, or until plane). Avoid coarser starting grits on aluminum; they drive deformation deep into the soft surface. Reserve them for heavy sectioning damage on large castings.</li>
@@ -247,9 +246,9 @@ export default function AluminumGuide() {
                   description="Premium SiC papers in all grit sizes for consistent grinding"
                 />
               </section>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={50}>
+            <div>
               <section id="polishing" className="scroll-mt-24">
                 <h2>Polishing</h2>
               <p>
@@ -258,7 +257,7 @@ export default function AluminumGuide() {
                 lighter pressure than for harder metals, and match cloth hardness to the step — hard
                 woven cloths early, soft napped cloths only at the end — to control smearing and relief.
               </p>
-                <AnimateOnScroll animation="fadeInUp" delay={100}>
+                <div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6 max-w-2xl mx-auto">
                     <div className="rounded-lg overflow-hidden">
                       <Link 
@@ -299,7 +298,7 @@ export default function AluminumGuide() {
                       <p className="text-xs text-gray-600 mt-2 italic text-center">Start diamond polishing on a hard woven cloth and reserve softer napped cloths for the final steps to limit smearing and relief.</p>
                     </div>
                   </div>
-                </AnimateOnScroll>
+                </div>
               <h3>Diamond Polishing</h3>
               <ol>
                 <li><strong>9 μm diamond:</strong> 3-4 minutes on a hard woven cloth. A soft napped cloth at this stage will smear aluminum and create relief — save soft cloths for later steps.</li>
@@ -320,9 +319,9 @@ export default function AluminumGuide() {
                 are slightly more forgiving but still require careful pressure control.
               </p>
               </section>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={50}>
+            <div>
               <section id="etching" className="scroll-mt-24">
                 <h2>Etching</h2>
               <p>
@@ -332,7 +331,7 @@ export default function AluminumGuide() {
                 <MaterialTooltip materialName="7075 Aluminum">7075</MaterialTooltip>, Keller's reagent is typically the first choice. 
                 Common etchants include Keller's reagent, Weck's reagent, and various electrolytic solutions.
               </p>
-                <AnimateOnScroll animation="fadeInUp" delay={100}>
+                <div>
                   <div className="my-6 rounded-lg overflow-hidden max-w-2xl mx-auto">
                     <Image
                       src="/images/microstructures/Aluminum-silicon, Kellers, 400X.JPG"
@@ -343,7 +342,7 @@ export default function AluminumGuide() {
                     />
                     <p className="text-sm text-gray-600 mt-2 italic text-center">Aluminum-silicon alloy etched with Keller's reagent, 400X magnification. Proper etching reveals grain boundaries and phase structure without over-etching artifacts.</p>
                   </div>
-                </AnimateOnScroll>
+                </div>
               <h3>Common Etchants for Aluminum</h3>
               <ul>
                 <li><strong>Keller's Reagent:</strong> General purpose, reveals grain boundaries and second phases (1% HF, 1.5% HCl, 2.5% HNO₃, 95% H₂O — equivalently 2 mL HF, 3 mL HCl, 5 mL HNO₃ in 190 mL H₂O). <strong>HF safety:</strong> work in a fume hood, wear HF-rated gloves and face shield, and keep calcium gluconate gel on hand.</li>
@@ -351,7 +350,7 @@ export default function AluminumGuide() {
                 <li><strong>Barker's Reagent:</strong> Electrolytic anodizing (not a chemical etch) for grain orientation contrast under polarized light. 5 ml HBF₄ in 200 ml H₂O at 20 V for 60-120 s.</li>
                 <li><strong>Graff & Sargent's Reagent:</strong> For age-hardened alloys</li>
               </ul>
-                <AnimateOnScroll animation="fadeInUp" delay={150}>
+                <div>
                   <div className="my-6 rounded-lg overflow-hidden max-w-xl mx-auto">
                     <Link 
                       href="https://shop.metallographic.com/collections/etchants"
@@ -371,7 +370,7 @@ export default function AluminumGuide() {
                     </Link>
                     <p className="text-sm text-gray-600 mt-2 italic text-center">Etching solutions and reagents for aluminum. Common etchants include Keller's Reagent, Weck's Reagent, and electrolytic solutions. Etching time typically ranges from 5-30 seconds depending on the etchant and alloy.</p>
                   </div>
-                </AnimateOnScroll>
+                </div>
               <h3>Etching Procedure</h3>
               <ol>
                 <li>Ensure sample is clean and dry</li>
@@ -391,9 +390,9 @@ export default function AluminumGuide() {
                   description="Pre-mixed and custom etching solutions for aluminum"
                 />
               </section>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={50}>
+            <div>
               <section id="troubleshooting" className="scroll-mt-24">
                 <h2>Troubleshooting</h2>
               <h3>Common Issues and Solutions</h3>
@@ -407,10 +406,10 @@ export default function AluminumGuide() {
                 <li><strong>Pitting after etching:</strong> Etchant too strong or etching time too long. Dilute etchant or reduce time.</li>
               </ul>
               </section>
-            </AnimateOnScroll>
+            </div>
 
             {/* CTA Section */}
-            <AnimateOnScroll animation="fadeInUp" delay={50}>
+            <div>
               <div className="bg-primary-50 border-l-4 border-primary-600 p-6 mt-12 rounded">
               <h2 className="text-2xl font-semibold mb-4">Explore More Procedures</h2>
               <p className="mb-4">
@@ -441,10 +440,10 @@ export default function AluminumGuide() {
                 </Link>
               </div>
               </div>
-            </AnimateOnScroll>
+            </div>
 
             {/* Related Guides */}
-            <AnimateOnScroll animation="fadeInUp" delay={50}>
+            <div>
               <div className="mt-12 pt-8 border-t border-gray-200">
               <h2 className="text-2xl font-semibold mb-4">Related Guides</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -462,7 +461,7 @@ export default function AluminumGuide() {
                 </Link>
               </div>
               </div>
-            </AnimateOnScroll>
+            </div>
           </div>
         </div>
       </div>

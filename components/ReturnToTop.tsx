@@ -38,18 +38,11 @@ export default function ReturnToTop() {
         fixed bottom-8 right-8 z-40
         hidden md:flex
         items-center justify-center
-        w-12 h-12
-        bg-white/90 backdrop-blur-sm
-        border border-gray-200/80
-        rounded-full
-        shadow-lg shadow-gray-900/10
-        text-gray-700
-        hover:bg-white
-        hover:shadow-xl hover:shadow-gray-900/20
-        hover:scale-110
-        active:scale-95
-        transition-all duration-300 ease-in-out
-        ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'}
+        w-10 h-10
+        bg-white border border-gray-300 rounded-md
+        text-gray-700 hover:border-gray-400 hover:bg-gray-50
+        transition-opacity
+        ${isVisible ? 'opacity-100' : 'opacity-0 pointer-events-none'}
       `}
       aria-label="Return to top"
     >

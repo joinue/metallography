@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import AnimateOnScroll from '@/components/AnimateOnScroll'
 import FAQAccordion from '@/components/FAQAccordion'
 import { ExternalLink } from 'lucide-react'
 import type { Metadata } from 'next'
@@ -80,7 +79,7 @@ export default function MaterialsPrepPage() {
       <section className="py-12 sm:py-20 border-b border-gray-200">
         <div className="container-custom">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-14 items-center">
-            <AnimateOnScroll animation="fadeInUp" duration={700} threshold={0}>
+            <div>
               <div className="flex items-center gap-3 mb-6">
                 <Image
                   src="/images/materialsprep/logo.png"
@@ -122,16 +121,16 @@ export default function MaterialsPrepPage() {
                 writing: keeping a lab's prep knowledge intact across batches, operators, and
                 time.
               </p>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" duration={700} className="hidden lg:block">
+            <div className="hidden lg:block">
               <figure className="w-full mx-auto" style={{ maxWidth: '1129px' }}>
                 <Image
                   src="/images/materialsprep/screens/in-app-homepage.png"
                   alt="Materials Prep dashboard showing recent samples, work in flight, and Atlas activity for a failure analysis lab"
                   width={1129}
                   height={750}
-                  className="rounded-lg border border-gray-300 shadow-lg w-full h-auto"
+                  className="rounded-lg border border-gray-300 w-full h-auto"
                   sizes="(min-width: 1024px) 50vw, 0px"
                   priority
                 />
@@ -139,7 +138,7 @@ export default function MaterialsPrepPage() {
                   The lab's home view: recent samples, work in flight, and Atlas activity across the team.
                 </figcaption>
               </figure>
-            </AnimateOnScroll>
+            </div>
           </div>
         </div>
       </section>
@@ -147,7 +146,7 @@ export default function MaterialsPrepPage() {
       {/* 2. THE KNOWLEDGE PROBLEM */}
       <section className="py-12 sm:py-20">
         <div className="container-custom max-w-3xl">
-          <AnimateOnScroll animation="fadeInUp" duration={700}>
+          <div>
             <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-5">
               The recipes that actually work usually live in someone's head.
             </h2>
@@ -163,14 +162,14 @@ export default function MaterialsPrepPage() {
               hire asks "how did we prep this last time," the answer is usually a guess. Materials
               Prep is built for labs that want the answer to be a record.
             </p>
-          </AnimateOnScroll>
+          </div>
         </div>
       </section>
 
       {/* 3. WHAT MATERIALS PREP IS */}
       <section id="what-it-is" className="py-12 sm:py-20 bg-gray-50 border-y border-gray-200">
         <div className="container-custom max-w-3xl">
-          <AnimateOnScroll animation="fadeInUp" duration={700}>
+          <div>
             <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-5">
               What Materials Prep is
             </h2>
@@ -186,7 +185,7 @@ export default function MaterialsPrepPage() {
               on its own. The combination is what makes the lab's knowledge searchable, repeatable,
               and survivable across staff turnover.
             </p>
-          </AnimateOnScroll>
+          </div>
         </div>
       </section>
 
@@ -194,7 +193,7 @@ export default function MaterialsPrepPage() {
       <section className="py-12 sm:py-20">
         <div className="container-custom">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-14 items-center">
-            <AnimateOnScroll animation="fadeInUp" duration={700}>
+            <div>
               <div className="text-sm font-semibold text-primary-600 uppercase tracking-wider mb-3">
                 M.AI
               </div>
@@ -217,16 +216,16 @@ export default function MaterialsPrepPage() {
                 Mai is grounded in the lab's data. She does not replace the metallographer. She
                 makes the metallographer's prior work searchable in the moment they need it.
               </p>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={100} duration={700}>
+            <div>
               <figure className="w-full mx-auto" style={{ maxWidth: '619px' }}>
                 <Image
                   src="/images/materialsprep/screens/mai-chat-screenshot.png"
                   alt="M.AI prep assistant building a 6061-T6 recipe drawn from the lab's existing aluminum procedure, with a step-by-step preparation table"
                   width={619}
                   height={538}
-                  className="rounded-lg border border-gray-300 shadow-lg w-full h-auto"
+                  className="rounded-lg border border-gray-300 w-full h-auto"
                   sizes="(min-width: 1024px) 50vw, 100vw"
                 />
                 <figcaption className="mt-3 text-sm text-gray-600 leading-relaxed">
@@ -239,14 +238,14 @@ export default function MaterialsPrepPage() {
                   alt="Materials Prep etchants browser with filters applied, showing the PACE etchant catalog Mai pulls from"
                   width={1123}
                   height={808}
-                  className="rounded-lg border border-gray-300 shadow-lg w-full h-auto"
+                  className="rounded-lg border border-gray-300 w-full h-auto"
                   sizes="(min-width: 1024px) 50vw, 100vw"
                 />
                 <figcaption className="mt-3 text-sm text-gray-600 leading-relaxed">
                   The PACE etchant catalog Mai consults when proposing reagents. Browseable directly when an operator wants to compare options before adopting one into a recipe.
                 </figcaption>
               </figure>
-            </AnimateOnScroll>
+            </div>
           </div>
         </div>
       </section>
@@ -255,7 +254,7 @@ export default function MaterialsPrepPage() {
       <section className="py-12 sm:py-20 bg-gray-50 border-y border-gray-200">
         <div className="container-custom">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-14 items-center">
-            <AnimateOnScroll animation="fadeInUp" duration={700} className="lg:order-2">
+            <div className="lg:order-2">
               <div className="text-sm font-semibold text-primary-600 uppercase tracking-wider mb-3">
                 Batches & samples
               </div>
@@ -277,23 +276,23 @@ export default function MaterialsPrepPage() {
                 Filter by material, by operator, by equipment, by etchant, by date. Attach
                 micrographs and SEM images. Mark a batch as a reference for future work.
               </p>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={100} duration={700} className="lg:order-1">
+            <div className="lg:order-1">
               <figure className="w-full mx-auto" style={{ maxWidth: '1039px' }}>
                 <Image
                   src="/images/materialsprep/screens/sample-detail.png"
                   alt="Materials Prep sample detail for SAMP-263 showing the linked recipe, in-flight study, and a prep journal capturing each step with operator, method, and consumables"
                   width={1039}
                   height={766}
-                  className="rounded-lg border border-gray-300 shadow-lg w-full h-auto"
+                  className="rounded-lg border border-gray-300 w-full h-auto"
                   sizes="(min-width: 1024px) 50vw, 100vw"
                 />
                 <figcaption className="mt-3 text-sm text-gray-600 leading-relaxed">
                   A sample record with the linked recipe, in-flight study, and prep journal capturing each step (operator, method, consumables, notes).
                 </figcaption>
               </figure>
-            </AnimateOnScroll>
+            </div>
           </div>
         </div>
       </section>
@@ -302,7 +301,7 @@ export default function MaterialsPrepPage() {
       <section className="py-12 sm:py-20">
         <div className="container-custom">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-14 items-center">
-            <AnimateOnScroll animation="fadeInUp" duration={700}>
+            <div>
               <div className="text-sm font-semibold text-primary-600 uppercase tracking-wider mb-3">
                 Recipe library
               </div>
@@ -324,23 +323,23 @@ export default function MaterialsPrepPage() {
               <p className="text-lg text-gray-700 leading-relaxed">
                 Nothing leaves a lab unless the lab publishes it.
               </p>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={100} duration={700}>
+            <div>
               <figure className="w-full mx-auto" style={{ maxWidth: '1138px' }}>
                 <Image
                   src="/images/materialsprep/screens/recipes-list.png"
                   alt="Materials Prep recipes index showing the lab's recipe book with validation status, plus a doorway to the cross-org MP Recipe Library"
                   width={1138}
                   height={485}
-                  className="rounded-lg border border-gray-300 shadow-lg w-full h-auto"
+                  className="rounded-lg border border-gray-300 w-full h-auto"
                   sizes="(min-width: 1024px) 50vw, 100vw"
                 />
                 <figcaption className="mt-3 text-sm text-gray-600 leading-relaxed">
                   The lab's recipe book with validation status, plus a doorway to the cross-org MP Recipe Library.
                 </figcaption>
               </figure>
-            </AnimateOnScroll>
+            </div>
           </div>
         </div>
       </section>
@@ -349,7 +348,7 @@ export default function MaterialsPrepPage() {
       <section className="py-12 sm:py-20 bg-gray-50 border-y border-gray-200">
         <div className="container-custom">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-14 items-center">
-            <AnimateOnScroll animation="fadeInUp" duration={700} className="lg:order-2">
+            <div className="lg:order-2">
               <div className="text-sm font-semibold text-primary-600 uppercase tracking-wider mb-3">
                 Atlas
               </div>
@@ -371,23 +370,23 @@ export default function MaterialsPrepPage() {
                 Most micrograph collections show the result without the recipe. Atlas keeps the
                 two together.
               </p>
-            </AnimateOnScroll>
+            </div>
 
-            <AnimateOnScroll animation="fadeInUp" delay={100} duration={700} className="lg:order-1">
+            <div className="lg:order-1">
               <figure className="w-full mx-auto" style={{ maxWidth: '1136px' }}>
                 <Image
                   src="/images/materialsprep/screens/atlas.png"
                   alt="Materials Prep Atlas browse view: a row of micrograph thumbnails labeled with alloy, condition, etchant, and the recipe used to reveal each structure"
                   width={1136}
                   height={409}
-                  className="rounded-lg border border-gray-300 shadow-lg w-full h-auto"
+                  className="rounded-lg border border-gray-300 w-full h-auto"
                   sizes="(min-width: 1024px) 50vw, 100vw"
                 />
                 <figcaption className="mt-3 text-sm text-gray-600 leading-relaxed">
                   Atlas browse view: each thumbnail carries the alloy, condition, etchant, and the recipe used to reveal it.
                 </figcaption>
               </figure>
-            </AnimateOnScroll>
+            </div>
           </div>
         </div>
       </section>
@@ -395,16 +394,16 @@ export default function MaterialsPrepPage() {
       {/* 8. WHO IT'S FOR */}
       <section className="py-12 sm:py-20">
         <div className="container-custom max-w-4xl">
-          <AnimateOnScroll animation="fadeInUp" duration={700} className="mb-10">
+          <div className="mb-10">
             <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Who it's for</h2>
             <p className="text-lg text-gray-700 leading-relaxed">
               If anyone in the lab currently writes prep details on a clipboard or in a OneNote
               no one else opens, this is the kind of tool it's built for.
             </p>
-          </AnimateOnScroll>
+          </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <AnimateOnScroll animation="fadeInUp" delay={50} duration={500}>
+            <div>
               <div className="card h-full">
                 <h3 className="text-lg font-semibold text-gray-900 mb-2">Prep technicians</h3>
                 <p className="text-gray-600 text-sm leading-relaxed">
@@ -412,8 +411,8 @@ export default function MaterialsPrepPage() {
                   time and repeat it.
                 </p>
               </div>
-            </AnimateOnScroll>
-            <AnimateOnScroll animation="fadeInUp" delay={100} duration={500}>
+            </div>
+            <div>
               <div className="card h-full">
                 <h3 className="text-lg font-semibold text-gray-900 mb-2">Metallographers</h3>
                 <p className="text-gray-600 text-sm leading-relaxed">
@@ -421,8 +420,8 @@ export default function MaterialsPrepPage() {
                   produced each one. Cite past batches in reports.
                 </p>
               </div>
-            </AnimateOnScroll>
-            <AnimateOnScroll animation="fadeInUp" delay={150} duration={500}>
+            </div>
+            <div>
               <div className="card h-full">
                 <h3 className="text-lg font-semibold text-gray-900 mb-2">Lab managers</h3>
                 <p className="text-gray-600 text-sm leading-relaxed">
@@ -430,8 +429,8 @@ export default function MaterialsPrepPage() {
                   a new hire a working recipe book on day one.
                 </p>
               </div>
-            </AnimateOnScroll>
-            <AnimateOnScroll animation="fadeInUp" delay={200} duration={500}>
+            </div>
+            <div>
               <div className="card h-full">
                 <h3 className="text-lg font-semibold text-gray-900 mb-2">Failure analysis engineers</h3>
                 <p className="text-gray-600 text-sm leading-relaxed">
@@ -439,7 +438,7 @@ export default function MaterialsPrepPage() {
                   operator. Defensible records for QA and customer reviews.
                 </p>
               </div>
-            </AnimateOnScroll>
+            </div>
           </div>
         </div>
       </section>
@@ -447,7 +446,7 @@ export default function MaterialsPrepPage() {
       {/* 9. HOW IT FITS */}
       <section className="py-12 sm:py-20 bg-gray-50 border-y border-gray-200">
         <div className="container-custom max-w-3xl">
-          <AnimateOnScroll animation="fadeInUp" duration={700}>
+          <div>
             <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-5">
               It sits next to the equipment a lab already runs.
             </h2>
@@ -460,19 +459,19 @@ export default function MaterialsPrepPage() {
               Labs bring their own consumables, etchants, and SOPs. The product is built to
               capture how a lab works, not to dictate it.
             </p>
-          </AnimateOnScroll>
+          </div>
         </div>
       </section>
 
       {/* 10. FAQ */}
       <section className="py-12 sm:py-20">
         <div className="container-custom max-w-3xl">
-          <AnimateOnScroll animation="fadeInUp" duration={700} className="mb-8">
+          <div className="mb-8">
             <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-3">
               Common questions
             </h2>
-          </AnimateOnScroll>
-          <AnimateOnScroll animation="fadeInUp" delay={100} duration={600}>
+          </div>
+          <div>
             <FAQAccordion
               items={[
                 {
@@ -507,14 +506,14 @@ export default function MaterialsPrepPage() {
                 },
               ]}
             />
-          </AnimateOnScroll>
+          </div>
         </div>
       </section>
 
       {/* 11. CLOSING CTA */}
       <section className="py-12 sm:py-20">
         <div className="container-custom">
-          <AnimateOnScroll animation="fadeInUp" duration={700} className="max-w-4xl mx-auto">
+          <div className="max-w-4xl mx-auto">
             <div className="card text-center">
               <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-3">
                 See Materials Prep
@@ -537,7 +536,7 @@ export default function MaterialsPrepPage() {
                 </Link>
               </div>
             </div>
-          </AnimateOnScroll>
+          </div>
         </div>
       </section>
     </>

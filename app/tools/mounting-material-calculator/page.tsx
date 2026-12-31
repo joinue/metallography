@@ -278,7 +278,7 @@ export default function MountingMaterialCalculator() {
                   </div>
                 </div>
 
-                <div className="mt-4 p-4 bg-blue-50 rounded">
+                <div className="mt-4 p-4 bg-primary-50 rounded">
                   <p className="text-sm text-gray-700">
                     <strong>Note:</strong> This calculation includes a safety margin to account for material loss 
                     and {mountingType === 'castable' ? 'shrinkage during curing' : 'handling during compression'}. 
@@ -310,7 +310,7 @@ export default function MountingMaterialCalculator() {
           </div>
 
           <div className="mt-6 bg-primary-600 text-white rounded-lg p-6 text-center">
-            <h3 className="text-lg font-semibold mb-2">Shop Mounting Materials</h3>
+            <h3 className="text-lg font-semibold mb-2 text-white">Shop Mounting Materials</h3>
             <p className="text-primary-100 text-sm mb-4">
               Purchase compression and castable mounting resins from our online shop.
             </p>
@@ -318,7 +318,7 @@ export default function MountingMaterialCalculator() {
               href="https://shop.metallographic.com/collections/mounting"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-white text-primary-600 px-6 py-2.5 rounded-full font-semibold hover:bg-gray-100 transition-all duration-200 inline-block text-sm shadow-lg hover:shadow-xl hover:scale-105"
+              className="bg-white text-primary-600 px-6 py-2.5 rounded-md font-semibold hover:bg-gray-100 transition-all duration-200 inline-block text-sm hover:scale-105"
             >
               Shop Mounting Materials →
             </a>
