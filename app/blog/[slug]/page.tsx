@@ -5,7 +5,6 @@ import Image from 'next/image'
 import { Calendar, Clock, ArrowLeft, Share2, Twitter, Facebook, Linkedin, Mail } from 'lucide-react'
 import { getAllPosts, getPostBySlug, getRelatedPosts } from '@/lib/blog'
 import RelatedPosts from '@/components/RelatedPosts'
-import ViewTracker from './ViewTracker'
 
 export function generateStaticParams() {
   return getAllPosts().map((post) => ({
@@ -136,7 +135,6 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   return (
     <>
-      <ViewTracker slug={slug} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleStructuredData) }}

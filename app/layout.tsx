@@ -1,12 +1,10 @@
 import type { Metadata, Viewport } from 'next'
 import { Inter } from 'next/font/google'
-import { Suspense } from 'react'
 import './globals.css'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import { getBlogSearchItems } from '@/lib/blog'
 import ReturnToTop from '@/components/ReturnToTop'
-import PageViewTracker from '@/components/PageViewTracker'
 
 const inter = Inter({ 
   subsets: ['latin'],
@@ -128,9 +126,6 @@ export default function RootLayout({
           </svg>
         </div>
         <div className="relative z-10">
-          <Suspense fallback={null}>
-          <PageViewTracker />
-          </Suspense>
           <div className="build-page-hidden">
             <Header blogSearchItems={getBlogSearchItems()} />
           </div>

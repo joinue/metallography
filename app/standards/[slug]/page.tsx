@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { getStandardBySlug, getAllStandards, getStandardsByCategory, type Standard } from '@/lib/supabase'
+import { getStandardBySlug, getAllStandards, getStandardsByCategory } from '@/lib/content'
 import type { Metadata } from 'next'
 import { ExternalLink, BookOpen, FileText, Tag } from 'lucide-react'
 
@@ -10,23 +10,18 @@ interface StandardPageProps {
   }>
 }
 
-export async function generateStaticParams() {
-  try {
-    const standards = await getAllStandards()
-    return standards
-      .filter((standard) => standard.slug)
-      .map((standard) => ({
-        slug: standard.slug!,
-      }))
-  } catch (error) {
-    console.error('Error generating static params:', error)
-    return []
-  }
+// Every page is generated at build time; any other slug is a 404.
+export const dynamicParams = false
+
+export function generateStaticParams() {
+  return getAllStandards()
+    .filter(standard => standard.slug)
+    .map(standard => ({ slug: standard.slug! }))
 }
 
 export async function generateMetadata({ params }: StandardPageProps): Promise<Metadata> {
   const { slug } = await params
-  const standard = await getStandardBySlug(slug)
+  const standard = getStandardBySlug(slug)
   
   if (!standard) {
     return {
@@ -99,22 +94,16 @@ const organizationColors: Record<string, string> = {
 
 export default async function StandardPage({ params }: StandardPageProps) {
   const { slug } = await params
-  const standard = await getStandardBySlug(slug)
+  const standard = getStandardBySlug(slug)
 
   if (!standard) {
     notFound()
   }
 
   // Get related standards in the same category
-  let relatedStandards: Standard[] = []
-  try {
-    const categoryStandards = await getStandardsByCategory(standard.category)
-    relatedStandards = categoryStandards
-      .filter(s => s.id !== standard.id)
-      .slice(0, 6)
-  } catch (error) {
-    console.error('Error loading related standards:', error)
-  }
+  const relatedStandards = getStandardsByCategory(standard.category)
+    .filter(s => s.id !== standard.id)
+    .slice(0, 6)
 
   return (
     <div className="py-12">

@@ -4,7 +4,8 @@ import { useState, useEffect, useRef, useMemo } from 'react'
 import { Search, X, BookOpen, FileText, Calculator, ChevronRight, Hash, Database, Newspaper } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { getAllMaterials, type Material } from '@/lib/supabase'
+import { loadMaterialSummaries } from '@/lib/materials-client'
+import type { MaterialSummary } from '@/lib/content-types'
 import type { BlogSearchItem } from '@/lib/blog'
 
 // Search data structure
@@ -325,10 +326,6 @@ const buildSearchIndex = (): SearchItem[] => {
 
 const baseSearchIndex = buildSearchIndex()
 
-// Cache key for materials
-const MATERIALS_CACHE_KEY = 'global-search-materials'
-const MATERIALS_CACHE_EXPIRY = 1000 * 60 * 30 // 30 minutes
-
 interface GlobalSearchProps {
   isOpen: boolean
   onClose: () => void
@@ -340,7 +337,6 @@ export default function GlobalSearch({ isOpen, onClose, blogPosts = [] }: Global
   const [query, setQuery] = useState('')
   const [results, setResults] = useState<SearchItem[]>([])
   const [selectedIndex, setSelectedIndex] = useState(0)
-  const [materials, setMaterials] = useState<Material[]>([])
   const [materialItems, setMaterialItems] = useState<SearchItem[]>([])
   const [isLoadingMaterials, setIsLoadingMaterials] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -365,41 +361,12 @@ export default function GlobalSearch({ isOpen, onClose, blogPosts = [] }: Global
     [blogItems, materialItems]
   )
 
-  // Load materials with caching
+  // Load the materials index the first time search is opened
   useEffect(() => {
     async function loadMaterials() {
-      // Check cache first
-      try {
-        const cached = sessionStorage.getItem(MATERIALS_CACHE_KEY)
-        if (cached) {
-          const { data, timestamp } = JSON.parse(cached)
-          const age = Date.now() - timestamp
-          if (age < MATERIALS_CACHE_EXPIRY) {
-            setMaterials(data)
-            buildMaterialSearchIndex(data)
-            return
-          }
-        }
-      } catch (e) {
-        // Cache invalid, continue to fetch
-      }
-
       setIsLoadingMaterials(true)
       try {
-        const allMaterials = await getAllMaterials()
-        setMaterials(allMaterials)
-        
-        // Cache the materials
-        try {
-          sessionStorage.setItem(MATERIALS_CACHE_KEY, JSON.stringify({
-            data: allMaterials,
-            timestamp: Date.now(),
-          }))
-        } catch (e) {
-          // SessionStorage might be disabled, continue without cache
-        }
-        
-        buildMaterialSearchIndex(allMaterials)
+        buildMaterialSearchIndex(await loadMaterialSummaries())
       } catch (error) {
         console.error('Error loading materials for search:', error)
         // Continue with base search index if materials fail to load
@@ -408,7 +375,7 @@ export default function GlobalSearch({ isOpen, onClose, blogPosts = [] }: Global
       }
     }
 
-    function buildMaterialSearchIndex(allMaterials: Material[]) {
+    function buildMaterialSearchIndex(allMaterials: MaterialSummary[]) {
       // Add materials to search index with tabs
       const materialItems: SearchItem[] = []
       

@@ -3,7 +3,8 @@
 import { useState, useRef, useEffect } from 'react'
 import Link from 'next/link'
 import { Info, X } from 'lucide-react'
-import { searchMaterials, type Material } from '@/lib/supabase'
+import { filterMaterials, loadMaterialSummaries } from '@/lib/materials-client'
+import type { MaterialSummary } from '@/lib/content-types'
 
 // Global tracking of materials that have been shown (per page load)
 const shownMaterials = new Set<string>()
@@ -23,7 +24,7 @@ export default function MaterialTooltip({
 }: MaterialTooltipProps) {
   const [isVisible, setIsVisible] = useState(false)
   const [position, setPosition] = useState<'top' | 'bottom'>('top')
-  const [material, setMaterial] = useState<Material | null>(null)
+  const [material, setMaterial] = useState<MaterialSummary | null>(null)
   const [isLoading, setIsLoading] = useState(false)
   const [isMobile, setIsMobile] = useState(false)
   const tooltipRef = useRef<HTMLDivElement>(null)
@@ -49,7 +50,7 @@ export default function MaterialTooltip({
         const normalizedName = materialName.trim()
         
         // Search for materials matching the name
-        const results = await searchMaterials(normalizedName)
+        const results = filterMaterials(await loadMaterialSummaries(), normalizedName)
         
         // Try to find exact match first (case-insensitive)
         let found = results.find(

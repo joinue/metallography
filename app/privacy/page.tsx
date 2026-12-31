@@ -69,61 +69,9 @@ export default function PrivacyPage() {
           </section>
 
           <section className="mb-8">
-            <h2 className="text-2xl font-semibold mb-4 text-gray-900">Website Analytics and Page View Tracking</h2>
+            <h2 className="text-2xl font-semibold mb-4 text-gray-900">Website Analytics</h2>
             <p className="text-gray-700 leading-relaxed mb-4">
-              We collect basic website analytics to understand usage patterns and improve our content and user experience. This tracking is done without using cookies.
-            </p>
-            <p className="text-gray-700 leading-relaxed mb-4">
-              <strong>What we collect:</strong>
-            </p>
-            <ul className="list-disc pl-6 mb-4 text-gray-700 space-y-2">
-              <li><strong>Page views:</strong> Which pages you visit on our website</li>
-              <li><strong>IP address:</strong> Used to determine approximate geographic location (country, region, city) for analytics purposes</li>
-              <li><strong>Device information:</strong> Device type (desktop, mobile, tablet), browser type, and operating system</li>
-              <li><strong>Referrer information:</strong> The website that referred you to our site (if applicable)</li>
-              <li><strong>Session information:</strong> Temporary session identifiers stored only in your browser's session storage (cleared when you close your browser)</li>
-            </ul>
-            <p className="text-gray-700 leading-relaxed mb-4">
-              <strong>How we use this information:</strong>
-            </p>
-            <ul className="list-disc pl-6 mb-4 text-gray-700 space-y-2">
-              <li>To understand which content is most popular and useful to our visitors</li>
-              <li>To analyze traffic patterns and improve site navigation</li>
-              <li>To understand the geographic distribution of our audience</li>
-              <li>To optimize our website for different devices and browsers</li>
-            </ul>
-            <p className="text-gray-700 leading-relaxed mb-4">
-              <strong>Important notes:</strong>
-            </p>
-            <ul className="list-disc pl-6 mb-4 text-gray-700 space-y-2">
-              <li>We do not use cookies for this tracking - we use browser session storage which is automatically cleared when you close your browser</li>
-              <li>We do not create persistent tracking identifiers that follow you across sessions</li>
-              <li>IP addresses are used only for geographic analysis and are not linked to your personal identity</li>
-              <li>We automatically filter out known bots and crawlers</li>
-              <li>This data is stored in our database for analytics purposes but is not shared with third parties</li>
-            </ul>
-          </section>
-
-          <section className="mb-8">
-            <h2 className="text-2xl font-semibold mb-4 text-gray-900">Newsletter Subscriptions</h2>
-            <p className="text-gray-700 leading-relaxed mb-4">
-              When you subscribe to our newsletter, we collect:
-            </p>
-            <ul className="list-disc pl-6 mb-4 text-gray-700 space-y-2">
-              <li><strong>Email address</strong> (required) - To send you newsletter updates</li>
-              <li><strong>IP address</strong> - For spam prevention and security</li>
-              <li><strong>Subscription source</strong> - Where on our website you subscribed</li>
-            </ul>
-            <p className="text-gray-700 leading-relaxed mb-4">
-              <strong>How we use this information:</strong>
-            </p>
-            <ul className="list-disc pl-6 mb-4 text-gray-700 space-y-2">
-              <li>To send you newsletter updates and blog post notifications</li>
-              <li>To prevent spam and abuse</li>
-              <li>To understand which parts of our site drive newsletter subscriptions</li>
-            </ul>
-            <p className="text-gray-700 leading-relaxed mb-4">
-              <strong>Unsubscribing:</strong> You can unsubscribe from our newsletter at any time by clicking the unsubscribe link in any newsletter email, or by contacting us directly.
+              We do not run page view tracking on this website, and we do not use analytics cookies. Our hosting provider may process standard technical request data, such as IP addresses, to deliver the site and keep it secure.
             </p>
           </section>
 
@@ -151,7 +99,7 @@ export default function PrivacyPage() {
           <section className="mb-8 p-6 bg-gray-50 rounded-lg border border-gray-200">
             <h2 className="text-xl font-semibold mb-3 text-gray-900">Summary</h2>
             <p className="text-gray-700 leading-relaxed mb-3">
-              <strong>In short:</strong> You can browse our website freely without providing any personal information. We collect basic analytics data (page views, approximate location, device info) to improve our site, but we don't use cookies and don't create persistent tracking identifiers. We only collect personal data (name, email, message) when you voluntarily submit it through our contact form or newsletter subscription, and we use this information solely to respond to your inquiry or send you updates. We do not share or sell your data to third parties.
+              <strong>In short:</strong> You can browse our website freely without providing any personal information. We do not track page views or create persistent tracking identifiers. We only collect personal data (name, email, message) when you voluntarily submit it through our contact form, and we use this information solely to respond to your inquiry. We do not share or sell your data to third parties.
             </p>
             <p className="text-gray-700 leading-relaxed">
               If you have any questions about how we handle your data, please <a href="/contact" className="text-primary-600 hover:text-primary-700 font-medium underline">contact us</a>.

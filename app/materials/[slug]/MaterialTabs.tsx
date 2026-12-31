@@ -19,7 +19,7 @@ import {
   CheckSquare,
   ExternalLink,
 } from 'lucide-react'
-import type { Material } from '@/lib/supabase'
+import type { Material } from '@/lib/content-types'
 
 interface MaterialTabsProps {
   material: Material

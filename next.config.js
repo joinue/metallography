@@ -14,13 +14,6 @@ const nextConfig = {
     // - Hero image: quality={50} (app/page.tsx:353)
     // - Background: quality={60} (app/page.tsx:847)  
     // - About page: quality={70} (app/about/page.tsx:273)
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: '*.supabase.co',
-        pathname: '/storage/v1/object/public/**',
-      },
-    ],
   },
   // Target modern browsers to reduce legacy JavaScript polyfills
   compiler: {
@@ -34,10 +27,9 @@ const nextConfig = {
     // Optimize package imports to reduce bundle size
     optimizePackageImports: ['lucide-react'],
   },
-  // The blog is file-based (content/blog/*.md, read via lib/blog.ts). Static
-  // pages read the files at build time, but dynamic routes (e.g. the
-  // force-dynamic sitemap, which lists blog URLs) read them at request time,
-  // so the markdown must be traced into the serverless bundles on Vercel.
+  // The blog is file-based (content/blog/*.md, read via lib/blog.ts). Pages
+  // read the files at build time; tracing them into the serverless bundles
+  // keeps any on-demand render of a blog route working on Vercel.
   outputFileTracingIncludes: {
     '/**': ['./content/blog/**/*'],
   },

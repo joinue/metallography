@@ -370,27 +370,6 @@ function ResourcesPageContent() {
           </div>
         )}
 
-        {/* Newsletter Signup */}
-        <div className="mt-8 sm:mt-12 md:mt-16 bg-gradient-to-br from-primary-50 to-primary-100 rounded-lg p-6 sm:p-8 text-center">
-          <h2 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">Get New Resources Delivered</h2>
-          <p className="text-sm sm:text-base text-gray-700 mb-4 sm:mb-6 px-2 sm:px-0">
-            Subscribe to our newsletter and receive new guides, resources, and tips directly in your inbox.
-          </p>
-          <form className="flex flex-col sm:flex-row gap-3 sm:gap-4 max-w-md mx-auto px-4 sm:px-0">
-            <input
-              type="email"
-              placeholder="Enter your email"
-              className="flex-1 px-4 py-2.5 sm:py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary-500 text-sm sm:text-base"
-            />
-            <button type="submit" className="btn-primary whitespace-nowrap w-full sm:w-auto">
-              Subscribe
-            </button>
-          </form>
-          <p className="text-xs text-gray-600 mt-3 sm:mt-4">
-            We respect your privacy. Unsubscribe at any time.
-          </p>
-        </div>
-
         {/* CTA Section */}
         <div className="mt-8 sm:mt-12 bg-gray-50 rounded-lg p-6 sm:p-8 text-center">
           <h2 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">Need More Help?</h2>

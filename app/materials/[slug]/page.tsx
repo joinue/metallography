@@ -1,9 +1,8 @@
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { getMaterialBySlug, getAllMaterials } from '@/lib/supabase'
+import { getMaterialBySlug, getAllMaterials } from '@/lib/content'
 import type { Metadata } from 'next'
 import MaterialTabs from './MaterialTabs'
-import AdminEditButton from './AdminEditButton'
 
 interface MaterialPageProps {
   params: Promise<{
@@ -11,23 +10,18 @@ interface MaterialPageProps {
   }>
 }
 
-export async function generateStaticParams() {
-  try {
-    const materials = await getAllMaterials()
-    return materials
-      .filter((material) => material.slug) // Only include materials with slugs
-      .map((material) => ({
-        slug: material.slug!,
-      }))
-  } catch (error) {
-    console.error('Error generating static params:', error)
-    return []
-  }
+// Every page is generated at build time; any other slug is a 404.
+export const dynamicParams = false
+
+export function generateStaticParams() {
+  return getAllMaterials()
+    .filter(material => material.slug)
+    .map(material => ({ slug: material.slug! }))
 }
 
 export async function generateMetadata({ params }: MaterialPageProps): Promise<Metadata> {
   const { slug } = await params
-  const material = await getMaterialBySlug(slug)
+  const material = getMaterialBySlug(slug)
   
   if (!material) {
     return {
@@ -82,7 +76,7 @@ export async function generateMetadata({ params }: MaterialPageProps): Promise<M
 
 export default async function MaterialPage({ params }: MaterialPageProps) {
   const { slug } = await params
-  const material = await getMaterialBySlug(slug)
+  const material = getMaterialBySlug(slug)
 
   if (!material) {
     notFound()
@@ -103,7 +97,6 @@ export default async function MaterialPage({ params }: MaterialPageProps) {
               <h1 className="text-3xl font-bold mb-1">{material.name}</h1>
               <p className="text-lg text-gray-600">{material.category}</p>
             </div>
-            <AdminEditButton materialId={material.id} />
           </div>
         </header>
 

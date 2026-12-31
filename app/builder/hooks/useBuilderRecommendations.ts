@@ -1,4 +1,4 @@
-import type { Material } from '@/lib/supabase'
+import type { MaterialSummary } from '@/lib/content-types'
 
 export interface BuilderFormData {
   // Step 1: Process Stages
@@ -10,7 +10,7 @@ export interface BuilderFormData {
   sampleSize: string
   sampleShape: string
   applications: string[]
-  selectedMaterial?: Material | null // Optional: specific material from database
+  selectedMaterial?: MaterialSummary | null // Optional: specific material from database
   
   // Step 3: General Workflow
   throughput: string

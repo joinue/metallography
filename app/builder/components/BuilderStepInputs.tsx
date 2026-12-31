@@ -2,8 +2,8 @@
 
 import { useState, useEffect } from 'react'
 import { ChevronRight, ArrowLeft, X, Loader2 } from 'lucide-react'
-import { getAllMaterials } from '@/lib/supabase'
-import type { Material } from '@/lib/supabase'
+import { loadMaterialSummaries } from '@/lib/materials-client'
+import type { MaterialSummary } from '@/lib/content-types'
 import { BuilderFormData } from '../hooks/useBuilderRecommendations'
 import StageSpecificQuestions from './StageSpecificQuestions'
 
@@ -80,18 +80,18 @@ export default function BuilderStepInputs({
   isGenerating,
 }: BuilderStepInputsProps) {
   const [materialSelectionMode, setMaterialSelectionMode] = useState<'general' | 'specific'>('general')
-  const [materials, setMaterials] = useState<Material[]>([])
+  const [materials, setMaterials] = useState<MaterialSummary[]>([])
   const [materialSearchQuery, setMaterialSearchQuery] = useState('')
-  const [filteredMaterials, setFilteredMaterials] = useState<Material[]>([])
+  const [filteredMaterials, setFilteredMaterials] = useState<MaterialSummary[]>([])
   const [showMaterialDropdown, setShowMaterialDropdown] = useState(false)
   const [materialInputFocused, setMaterialInputFocused] = useState(false)
-  const [selectedMaterial, setSelectedMaterial] = useState<Material | null>(null)
+  const [selectedMaterial, setSelectedMaterial] = useState<MaterialSummary | null>(null)
 
   // Load materials on mount
   useEffect(() => {
     async function loadMaterials() {
       try {
-        const allMaterials = await getAllMaterials()
+        const allMaterials = await loadMaterialSummaries()
         setMaterials(allMaterials)
         setFilteredMaterials(allMaterials.slice(0, 20))
       } catch (error) {
@@ -140,7 +140,7 @@ export default function BuilderStepInputs({
     }
   }
 
-  const handleMaterialSelect = (material: Material) => {
+  const handleMaterialSelect = (material: MaterialSummary) => {
     setSelectedMaterial(material)
     // Update formData with material info including the full material object
     onFormDataChange({

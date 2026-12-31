@@ -1,13 +1,9 @@
 import { MetadataRoute } from 'next'
 import { guides } from '@/data/guides'
-import { getAllMaterials, getAllStandards } from '@/lib/supabase'
+import { getAllMaterials, getAllStandards } from '@/lib/content'
 import { getAllPosts } from '@/lib/blog'
 
-// Force dynamic rendering to ensure database queries work
-export const dynamic = 'force-dynamic'
-export const revalidate = 3600 // Revalidate every hour
-
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://metallography.org'
   const now = new Date()
   
@@ -24,21 +20,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Blog posts come from markdown files in content/blog/ at build time
   const blogPosts = getAllPosts()
 
-  // Fetch dynamic content
-  let materials: Awaited<ReturnType<typeof getAllMaterials>> = []
-  let standards: Awaited<ReturnType<typeof getAllStandards>> = []
-
-  try {
-    materials = await getAllMaterials()
-  } catch (error) {
-    console.error('Error fetching materials for sitemap:', error)
-  }
-
-  try {
-    standards = await getAllStandards()
-  } catch (error) {
-    console.error('Error fetching standards for sitemap:', error)
-  }
+  const materials = getAllMaterials()
+  const standards = getAllStandards()
 
   // Helper function to safely parse dates
   const safeDate = (dateString: string | null | undefined): Date => {

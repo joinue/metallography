@@ -3,7 +3,6 @@ import Link from 'next/link'
 import { Suspense } from 'react'
 import { getAllPosts } from '@/lib/blog'
 import BlogClient from '@/components/BlogClient'
-import NewsletterSubscription from '@/components/NewsletterSubscription'
 
 export const metadata: Metadata = {
   title: 'Metallography Blog | Tips, Techniques & Industry News | Metallography.org',
@@ -118,9 +117,6 @@ export default function BlogPage() {
           <Suspense fallback={<div className="py-8">Loading blog posts...</div>}>
             <BlogClient initialPosts={blogPosts} />
           </Suspense>
-
-          {/* Newsletter Subscription */}
-          <NewsletterSubscription />
 
           {/* CTA Section */}
           <div className="mt-8 sm:mt-12 md:mt-20">

@@ -23,20 +23,7 @@ Free educational resources and guides for metallographic sample preparation. Thi
 npm install
 ```
 
-### Environment Variables
-
-Create a `.env.local` file in the root directory with the following variables:
-
-```env
-# Supabase (required)
-NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
-
-# Supabase Admin (required for admin operations like user management)
-# Find this in Supabase Dashboard > Settings > API > service_role key
-# WARNING: Never expose this key to the client side!
-SUPABASE_SERVICE_ROLE_KEY=your_service_role_key
-```
+No environment variables or database are required.
 
 ### Development
 
@@ -63,6 +50,9 @@ npm start
 │   ├── resources/           # Resource downloads
 │   ├── tools/               # Tools and calculators
 │   └── blog/                # Blog articles
+├── content/blog/            # Blog posts (markdown)
+├── data/                    # Materials, standards, guides, glossary
+├── lib/content.ts           # Materials and standards data layer
 ├── components/
 │   ├── Header.tsx           # Navigation header
 │   ├── Footer.tsx           # Site footer
@@ -71,11 +61,21 @@ npm start
 └── public/                  # Static assets
 ```
 
+## Editing Content
+
+All content lives in this repo, and changes go live when they reach `master`.
+
+- **Blog posts**: add a markdown file to `content/blog/` (see its README)
+- **Materials**: edit `data/materials.json`
+- **Standards**: edit `data/standards.json`
+
+Records appear on the site in file order, and only when `status` is `published`.
+
 ## Key Features
 
 - **Responsive Design**: Mobile-first, works on all devices
 - **SEO Optimized**: Metadata, structured content, semantic HTML
-- **Conversion Elements**: CTAs, product links, newsletter signup
+- **Conversion Elements**: CTAs, product links
 - **Cross-linking**: Integration with materialsprep.com and shop.metallographic.com
 
 ## Content Strategy
@@ -109,8 +109,7 @@ npm start
 1. **Soft CTAs**: Educational content with natural product mentions
 2. **Procedure Tool**: Links to materialsprep.com for practical application
 3. **Product Recommendations**: Contextual product links within guides
-4. **Newsletter**: Email capture for lead nurturing
-5. **Shop Links**: Clear navigation to shop.metallographic.com
+4. **Shop Links**: Clear navigation to shop.metallographic.com
 
 ## Deployment
 
@@ -126,9 +125,7 @@ This site can be deployed to:
 3. Build out tool calculators
 4. Add blog content
 5. Set up analytics
-6. Configure email newsletter service
-7. Add search functionality
-8. Create more sample content pages
+6. Create more sample content pages
 
 ## License
 
